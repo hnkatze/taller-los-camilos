@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+.agents
+.atl
+.claude
+.codegraph
+.codex
+.impeccable
+data
+skills-lock.json
