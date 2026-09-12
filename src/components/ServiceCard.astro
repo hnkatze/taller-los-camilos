@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { whatsappLink } from '../config/business';
 
 interface Props {
 	title: string;
@@ -10,22 +11,18 @@ interface Props {
 
 const { title, description, icon, whatsappMessage } = Astro.props;
 
-const phone = "99505549";
 const defaultMessage = `Hola, me interesa el servicio de ${title}. ¿Me puede dar más información?`;
-const whatsappLink = `https://wa.me/504${phone}?text=${encodeURIComponent(whatsappMessage || defaultMessage)}`;
+const waLink = whatsappLink(whatsappMessage || defaultMessage);
 ---
 
-<div class="service-card relative bg-steel rounded-xl overflow-hidden border border-white/5 hover:border-welding-orange/30 transition-all duration-300 group">
-	<!-- Top accent bar -->
-	<div class="h-1 bg-gradient-to-r from-welding-orange to-forge-yellow" aria-hidden="true"></div>
-
+<div class="service-card relative bg-steel rounded-xl overflow-hidden border border-white/10 hover:border-welding-orange transition-all duration-300 group">
 	<div class="p-6">
 		<!-- Icon + Title row -->
 		<div class="flex items-center gap-4 mb-3">
-			<div class="shrink-0 w-12 h-12 bg-charcoal rounded-lg flex items-center justify-center group-hover:bg-welding-orange/15 transition-colors">
+			<div class="shrink-0 w-12 h-12 bg-charcoal rounded-lg flex items-center justify-center group-hover:bg-welding-orange transition-colors duration-300">
 				<Icon
 					name={icon}
-					class="w-6 h-6 text-welding-orange"
+					class="w-6 h-6 text-welding-orange group-hover:text-charcoal transition-colors duration-300"
 					aria-hidden="true"
 				/>
 			</div>
@@ -41,7 +38,7 @@ const whatsappLink = `https://wa.me/504${phone}?text=${encodeURIComponent(whatsa
 
 		<!-- CTA -->
 		<a
-			href={whatsappLink}
+			href={waLink}
 			target="_blank"
 			rel="noopener noreferrer"
 			class="inline-flex items-center gap-2 text-sm font-medium text-welding-orange hover:text-forge-yellow transition-colors group/cta"

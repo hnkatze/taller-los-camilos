@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import { getImage } from 'astro:assets';
+import heroImg from '../assets/hero-taller.jpg';
+import { phoneTel, phoneDisplay } from '../config/business';
 
 interface Props {
 	title?: string;
@@ -9,14 +13,15 @@ interface Props {
 
 const {
 	title = "Taller Los Camilos - Soldadura Profesional en Bonito Oriental, Honduras",
-	description = "Taller de soldadura en Bonito Oriental, Colón, Honduras. Especialistas en pailas ganaderas, reparación de maquinaria agrícola, soldadura de arco eléctrico, techados y básculas. Llámenos: 99505549"
+	description = `Taller de soldadura en Bonito Oriental, Colón, Honduras. Especialistas en pailas ganaderas, reparación de maquinaria agrícola, soldadura de arco eléctrico, techados y básculas. Llámenos: ${phoneDisplay}`
 } = Astro.props;
 
 // SEO Data
 const siteUrl = "https://tallerloscamilos.com"; // Cambiar cuando tengas dominio
 const siteName = "Taller Los Camilos";
-const phone = "+50499505549";
-const ogImage = "https://i.postimg.cc/wTcF56H5/4.jpg"; // Imagen de techo metálico para preview
+// Social preview: same self-hosted photo as the hero, resized for OG (1200px wide, JPEG for crawler compatibility)
+const ogImageOptimized = await getImage({ src: heroImg, width: 1200, format: "jpg" });
+const ogImage = new URL(ogImageOptimized.src, siteUrl).href;
 
 // Schema.org LocalBusiness JSON-LD
 const schemaData = {
@@ -25,7 +30,7 @@ const schemaData = {
 	"name": siteName,
 	"description": description,
 	"url": siteUrl,
-	"telephone": phone,
+	"telephone": phoneTel,
 	"address": {
 		"@type": "PostalAddress",
 		"addressLocality": "Bonito Oriental",
@@ -151,10 +156,11 @@ const schemaData = {
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(schemaData)} />
 	</head>
 	<body>
-		<main id="main-content">
+		<main id="main-content" class="pb-20 md:pb-0">
 			<slot />
 		</main>
 		<WhatsAppButton />
+		<MobileActionBar />
 	</body>
 </html>
 

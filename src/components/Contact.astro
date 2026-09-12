@@ -1,9 +1,9 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { phoneTel, phoneDisplay, whatsappLink } from '../config/business';
 
-const phone = "99505549";
-const whatsappLink = `https://wa.me/504${phone}`;
-const phoneLink = `tel:+504${phone}`;
+const waLink = whatsappLink();
+const phoneLink = `tel:${phoneTel}`;
 const mapsLink = "https://maps.app.goo.gl/7FSxQtjbjdvgrZr77";
 const mapsEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.123!2d-85.7247553!3d15.7461602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDQ0JzQ2LjIiTiA4NcKwNDMnMjkuMSJX!5e0!3m2!1ses!2shn!4v1";
 ---
@@ -12,7 +12,6 @@ const mapsEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.12
 	<div class="max-w-5xl mx-auto">
 		<!-- Heading: centered with forge-yellow accent -->
 		<div class="text-center mb-12 md:mb-16">
-			<p class="gsap-hidden font-heading text-sm md:text-base tracking-widest text-forge-yellow uppercase mb-3">Contáctenos</p>
 			<h2 class="gsap-hidden font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-smoke mb-4">
 				Estamos a su disposición
 			</h2>
@@ -32,7 +31,7 @@ const mapsEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.12
 						</div>
 						<div>
 							<p class="text-ash text-xs uppercase tracking-wide">Teléfono</p>
-							<p class="text-smoke text-lg font-medium group-hover:text-welding-orange transition-colors">{phone}</p>
+							<p class="text-smoke text-lg font-medium group-hover:text-welding-orange transition-colors">{phoneDisplay}</p>
 						</div>
 					</a>
 
@@ -77,7 +76,7 @@ const mapsEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.12
 
 					<!-- WhatsApp CTA (full width, prominent) -->
 					<a
-						href={whatsappLink}
+						href={waLink}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="flex items-center justify-center gap-3 w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-heading font-bold py-4 px-6 rounded-xl transition-colors mt-auto"
@@ -177,10 +176,9 @@ const mapsEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.12
 
 	function initContactAnimation() {
 		// -- Heading animations --
-		const subtitle = document.querySelector('#contacto .text-center p:first-child');
 		const heading = document.querySelector('#contacto .text-center h2');
-		const desc = document.querySelector('#contacto .text-center p:last-child');
-		const headingEls = [subtitle, heading, desc].filter(Boolean) as Element[];
+		const desc = document.querySelector('#contacto .text-center p');
+		const headingEls = [heading, desc].filter(Boolean) as Element[];
 
 		headingEls.forEach(el => reveal(el));
 

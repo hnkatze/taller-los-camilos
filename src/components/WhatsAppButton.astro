@@ -1,10 +1,11 @@
 ---
-const phone = "99505549";
-const whatsappLink = `https://wa.me/504${phone}`;
+import { whatsappLink } from '../config/business';
+
+const waLink = whatsappLink();
 ---
 
 <a
-	href={whatsappLink}
+	href={waLink}
 	target="_blank"
 	rel="noopener noreferrer"
 	class="whatsapp-float"
@@ -21,7 +22,8 @@ const whatsappLink = `https://wa.me/504${phone}`;
 		bottom: 24px;
 		right: 24px;
 		z-index: 1000;
-		display: flex;
+		/* Desktop only — on mobile the sticky MobileActionBar handles contact */
+		display: none;
 		align-items: center;
 		justify-content: center;
 		width: 60px;
@@ -49,12 +51,9 @@ const whatsappLink = `https://wa.me/504${phone}`;
 		}
 	}
 
-	@media (max-width: 640px) {
+	@media (min-width: 768px) {
 		.whatsapp-float {
-			bottom: 16px;
-			right: 16px;
-			width: 54px;
-			height: 54px;
+			display: flex;
 		}
 	}
 </style>
