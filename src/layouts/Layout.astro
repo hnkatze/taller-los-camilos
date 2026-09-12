@@ -161,6 +161,15 @@ const schemaData = {
 		</main>
 		<WhatsAppButton />
 		<MobileActionBar />
+		<script>
+			// GSAP fallback: if GSAP fails to load or initialize within 3 seconds,
+			// reveal all .gsap-hidden elements so content is never permanently invisible
+			setTimeout(() => {
+				document.querySelectorAll('.gsap-hidden').forEach(el => {
+					el.classList.remove('gsap-hidden');
+				});
+			}, 3000);
+		</script>
 	</body>
 </html>
 
@@ -172,13 +181,3 @@ const schemaData = {
 		min-height: 100%;
 	}
 </style>
-
-<script>
-	// GSAP fallback: if GSAP fails to load or initialize within 3 seconds,
-	// reveal all .gsap-hidden elements so content is never permanently invisible
-	setTimeout(() => {
-		document.querySelectorAll('.gsap-hidden').forEach(el => {
-			el.classList.remove('gsap-hidden');
-		});
-	}, 3000);
-</script>
