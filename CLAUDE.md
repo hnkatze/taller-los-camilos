@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is an Astro 5 project using the basics starter template. Astro is a static site generator that supports multiple UI frameworks and uses file-based routing.
+This is an Astro 6 project using the basics starter template. Astro is a static site generator that supports multiple UI frameworks and uses file-based routing.
 
 ## Commands
 

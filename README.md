@@ -2,7 +2,7 @@
 
 Professional landing page for a family-owned welding workshop based in Bonito Oriental, Colón, Honduras. The workshop, named in honor of owner Don Héctor's father and son — both named Camilo — specializes in welding services, cattle troughs, metal roofing, agricultural machinery repair, and cattle scales.
 
-[![Astro](https://img.shields.io/badge/Astro-5-BC52EE?logo=astro&logoColor=white)](https://astro.build)
+[![Astro](https://img.shields.io/badge/Astro-6-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock&logoColor=white)](https://gsap.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -19,7 +19,7 @@ A single-page marketing website designed to establish the workshop's online pres
 
 | Technology | Version | Purpose |
 |---|---|---|
-| [Astro](https://astro.build) | 5 | Static site generator, file-based routing |
+| [Astro](https://astro.build) | 6 | Static site generator, file-based routing |
 | [Tailwind CSS](https://tailwindcss.com) | 4 | Utility-first styling with `@theme` CSS variables |
 | [GSAP](https://gsap.com) + ScrollTrigger | 3 | Scroll-driven animations, counters, parallax |
 | [astro-icon](https://github.com/natemoo-re/astro-icon) | 1 | SVG icon component with Lucide icon set |
