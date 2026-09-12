@@ -5,7 +5,7 @@ const reasons = [
 	{
 		icon: "lucide:calendar-check",
 		title: "+15 Años con la Comunidad",
-		description: "Don Héctor y su familia llevan más de 15 años sirviendo a Bonito Oriental. No somos un taller nuevo — somos sus vecinos de toda la vida."
+		description: "Don Héctor y su familia llevan más de 15 años sirviendo a Bonito Oriental. No somos un taller nuevo, somos sus vecinos de toda la vida."
 	},
 	{
 		icon: "lucide:shield-check",
@@ -20,7 +20,7 @@ const reasons = [
 	{
 		icon: "lucide:heart-handshake",
 		title: "Trato Directo con el Dueño",
-		description: "Usted habla directamente con Don Héctor. Sin intermediarios, sin demoras — la confianza de un trato personal."
+		description: "Usted habla directamente con Don Héctor. Sin intermediarios ni demoras: la confianza de un trato personal."
 	}
 ];
 ---
@@ -31,11 +31,6 @@ const reasons = [
 
 			<!-- Left column: heading + intro -->
 			<div class="lg:col-span-2 text-center lg:text-left">
-				<div class="inline-block mb-4">
-					<span class="font-heading text-sm tracking-widest uppercase text-welding-orange gsap-hidden">
-						Taller Los Camilos
-					</span>
-				</div>
 				<h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-smoke leading-tight mb-6 gsap-hidden">
 					¿Por qué confiar
 					<span class="relative inline-block">
@@ -44,7 +39,7 @@ const reasons = [
 					</span>
 				</h2>
 				<p class="text-ash text-lg leading-relaxed max-w-md mx-auto lg:mx-0">
-					Más que un taller de soldadura — somos una familia comprometida con hacer las cosas bien para nuestra comunidad.
+					Más que un taller de soldadura: somos una familia comprometida con hacer las cosas bien para nuestra comunidad.
 				</p>
 			</div>
 
@@ -72,14 +67,6 @@ const reasons = [
 								{reason.description}
 							</p>
 						</div>
-
-						<!-- Number accent -->
-						<span
-							class="hidden sm:flex shrink-0 items-center justify-center w-8 h-8 rounded-full border border-welding-orange/20 text-welding-orange/40 font-heading text-sm"
-							aria-hidden="true"
-						>
-							{String(index + 1).padStart(2, '0')}
-						</span>
 					</div>
 				))}
 			</div>
@@ -98,7 +85,6 @@ const reasons = [
 		const section = document.querySelector('#por-que-elegirnos');
 		if (!section) return;
 
-		const tagline = section.querySelector('.font-heading.text-sm');
 		const heading = section.querySelector('h2');
 		const underline = section.querySelector('h2 .absolute');
 		const rows = section.querySelectorAll('.reason-row');
@@ -106,7 +92,6 @@ const reasons = [
 		if (!rows.length) return;
 
 		// Reveal gsap-hidden elements (heading area only)
-		if (tagline) reveal(tagline);
 		if (heading) reveal(heading);
 		if (underline) reveal(underline);
 
@@ -124,9 +109,6 @@ const reasons = [
 					toggleActions: 'play none none reverse',
 				},
 			});
-			if (tagline) {
-				gsap.from(tagline, { opacity: 0, duration: 0.3, scrollTrigger: defaultScrollTrigger(section) });
-			}
 			if (heading) {
 				gsap.from(heading, { opacity: 0, duration: 0.3, scrollTrigger: defaultScrollTrigger(section) });
 			}
@@ -134,17 +116,6 @@ const reasons = [
 		}
 
 		const isMobile = window.matchMedia('(max-width: 767px)').matches;
-
-		// Animate tagline
-		if (tagline) {
-			gsap.from(tagline, {
-				y: 10,
-				opacity: 0,
-				duration: 0.5,
-				ease: EASE.entrance,
-				scrollTrigger: defaultScrollTrigger(section),
-			});
-		}
 
 		// Animate heading
 		if (heading) {

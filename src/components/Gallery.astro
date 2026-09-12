@@ -58,12 +58,8 @@ const images = [
 
 <section id="galeria" class="py-20 md:py-28 px-4 bg-steel">
 	<div class="max-w-6xl mx-auto">
-		<!-- Heading: left-aligned with vertical accent bar -->
+		<!-- Heading: left-aligned, heading carries the section -->
 		<div class="mb-12 md:mb-16">
-			<div class="gsap-hidden flex items-center gap-4 mb-3">
-				<div class="w-1.5 h-10 bg-welding-orange rounded-full"></div>
-				<p class="font-heading text-sm md:text-base tracking-widest text-welding-orange uppercase">Galería</p>
-			</div>
 			<h2 class="gsap-hidden font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-smoke">
 				Proyectos que hablan<br class="hidden sm:block" /> por sí mismos
 			</h2>
@@ -157,28 +153,8 @@ import {
 } from '../scripts/gsap-init';
 
 function initGalleryAnimations() {
-	// -- Heading animation (left-aligned accent bar + heading) --
-	const accentBar = document.querySelector('#galeria .flex.items-center');
+	// -- Heading animation (heading carries the section) --
 	const heading = document.querySelector('#galeria h2');
-
-	if (accentBar) {
-		reveal(accentBar);
-		if (isReducedMotion()) {
-			gsap.from(accentBar, {
-				opacity: 0,
-				duration: 0.3,
-				scrollTrigger: { trigger: accentBar, start: 'top 85%', toggleActions: 'play none none none' },
-			});
-		} else {
-			gsap.from(accentBar, {
-				x: -30,
-				opacity: 0,
-				duration: DURATION.default,
-				ease: EASE.entrance,
-				scrollTrigger: { trigger: accentBar, start: 'top 85%', toggleActions: 'play none none none' },
-			});
-		}
-	}
 
 	if (heading) {
 		reveal(heading);

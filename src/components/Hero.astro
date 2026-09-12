@@ -1,17 +1,25 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import heroImg from '../assets/hero-taller.jpg';
 ---
 
 <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-	<!-- Background image -->
-	<img
-		src="https://i.postimg.cc/wTcF56H5/4.jpg"
+	<!-- Background image — self-hosted + optimized (webp, responsive) for slow rural connections.
+	     LCP element: eager + high priority. -->
+	<Image
+		src={heroImg}
 		alt=""
 		class="absolute inset-0 w-full h-full object-cover"
+		widths={[768, 1280]}
+		sizes="100vw"
+		format="webp"
+		quality={72}
 		loading="eager"
+		fetchpriority="high"
 	/>
-	<!-- Gradient overlay: darker at bottom for text, lighter at top to show image -->
-	<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/50 to-charcoal/30"></div>
+	<!-- Gradient overlay: dark text band at bottom for WCAG AA, photo still shows at top -->
+	<div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/80 to-charcoal/45"></div>
 
 	<!-- Animated sparks -->
 	<div class="sparks-container">
@@ -36,9 +44,8 @@ import { Icon } from 'astro-icon/components';
 			<span class="text-welding-orange" data-hero-accent>EL CAMPO NECESITA</span>
 		</h1>
 
-		<p class="text-lg md:text-xl text-ash max-w-2xl mx-auto mb-10 leading-relaxed" data-hero-subtitle>
-			Pailas ganaderas, reparación de maquinaria agrícola, techados y soldadura
-			de arco eléctrico — más de 15 años sirviendo a
+		<p class="text-lg md:text-xl text-smoke/90 max-w-2xl mx-auto mb-10 leading-relaxed" data-hero-subtitle>
+			Pailas ganaderas, maquinaria agrícola, techados y soldadura de arco. Más de 15 años en
 			<span class="text-smoke font-medium">Bonito Oriental y toda la región de Colón.</span>
 		</p>
 
@@ -150,10 +157,27 @@ import { Icon } from 'astro-icon/components';
 
 		const iconEl = document.querySelector('[data-hero-icon]') as HTMLElement | null;
 		const title = document.querySelector('[data-hero-title]') as HTMLElement | null;
-		const accentSpan = document.querySelector('[data-hero-accent]') as HTMLElement | null;
 		const subtitle = document.querySelector('[data-hero-subtitle]') as HTMLElement | null;
 		const ctasContainer = document.querySelector('[data-hero-ctas]') as HTMLElement | null;
 		const scrollIndicator = document.querySelector('[data-hero-scroll-indicator]') as HTMLElement | null;
+		const ctaButtons = ctasContainer ? Array.from(ctasContainer.querySelectorAll('a')) : [];
+
+		// Safety net — the un-animated state is the trustworthy baseline.
+		// If the timeline stalls, throws, or the tab is backgrounded mid-reveal,
+		// nothing must stay stuck at opacity:0 (that would hide the primary CTAs).
+		const forceVisible = () => {
+			const targets = [
+				heroContent,
+				iconEl,
+				subtitle,
+				scrollIndicator,
+				...ctaButtons,
+				...Array.from(document.querySelectorAll('.hero-word')),
+			].filter(Boolean) as Element[];
+			if (targets.length) {
+				gsap.set(targets, { opacity: 1, clearProps: 'visibility,transform,filter' });
+			}
+		};
 
 		if (isReducedMotion()) {
 			gsap.from(heroContent, {
@@ -166,117 +190,130 @@ import { Icon } from 'astro-icon/components';
 			return;
 		}
 
-		const isMobile = window.matchMedia('(max-width: 767px)').matches;
+		try {
+			const isMobile = window.matchMedia('(max-width: 767px)').matches;
 
-		// Split title into word spans for staggered reveal
-		if (title) {
-			const h1 = title;
-			const originalHTML = h1.innerHTML;
-			const parts = originalHTML.split(/(<span[^>]*>.*?<\/span>|<br[^>]*\/?>)/);
-			let wordHTML = '';
+			// Split title into word spans for staggered reveal
+			if (title) {
+				const h1 = title;
+				const originalHTML = h1.innerHTML;
+				const parts = originalHTML.split(/(<span[^>]*>.*?<\/span>|<br[^>]*\/?>)/);
+				let wordHTML = '';
 
-			parts.forEach(part => {
-				if (part.startsWith('<span') || part.startsWith('<br')) {
-					wordHTML += `<span class="hero-word" style="display:inline-block;">${part}</span> `;
-				} else {
-					const words = part.trim().split(/\s+/);
-					words.forEach(word => {
-						if (word) {
-							wordHTML += `<span class="hero-word" style="display:inline-block;">${word}</span> `;
-						}
-					});
-				}
-			});
+				parts.forEach(part => {
+					if (part.startsWith('<span') || part.startsWith('<br')) {
+						wordHTML += `<span class="hero-word" style="display:inline-block;">${part}</span> `;
+					} else {
+						const words = part.trim().split(/\s+/);
+						words.forEach(word => {
+							if (word) {
+								wordHTML += `<span class="hero-word" style="display:inline-block;">${word}</span> `;
+							}
+						});
+					}
+				});
 
-			h1.innerHTML = wordHTML.trim();
+				h1.innerHTML = wordHTML.trim();
+			}
+
+			const words = document.querySelectorAll('.hero-word');
+			// Query the accent AFTER the innerHTML rewrite — the original node was
+			// detached and recreated by setting h1.innerHTML above.
+			const accentSpan = document.querySelector('[data-hero-accent]') as HTMLElement | null;
+
+			// onComplete guarantees the resting state even if a tween left props lingering.
+			const tl = gsap.timeline({ delay: 0.2, onComplete: forceVisible });
+
+			// Icon: bright flash on load (desktop), then scale in
+			if (iconEl && !isMobile) {
+				tl.fromTo(iconEl, {
+					filter: 'brightness(3) drop-shadow(0 0 30px rgba(255, 255, 255, 0.9))',
+				}, {
+					filter: 'brightness(1) drop-shadow(0 0 0px transparent)',
+					duration: 0.3,
+					ease: 'power2.out',
+				}, 0);
+			}
+
+			if (iconEl) {
+				tl.from(iconEl, {
+					scale: 0,
+					opacity: 0,
+					duration: 0.6,
+					ease: EASE.entrance,
+				}, isMobile ? 0 : 0.1);
+			}
+
+			// Word-by-word reveal
+			if (words.length > 0) {
+				const wordStagger = isMobile ? 0.05 : STAGGER.words;
+				tl.from(words, {
+					y: 40,
+					opacity: 0,
+					duration: 0.6,
+					stagger: wordStagger,
+					ease: EASE.entrance,
+				}, isMobile ? 0.3 : 0.4);
+			}
+
+			// Accent scale pulse
+			if (accentSpan) {
+				const accentWord = accentSpan.closest('.hero-word') || accentSpan;
+				tl.to(accentWord, {
+					scale: 1.05,
+					duration: 0.15,
+					ease: 'power2.in',
+				}, isMobile ? '>' : 0.8);
+				tl.to(accentWord, {
+					scale: 1,
+					duration: 0.15,
+					ease: 'power2.out',
+				});
+			}
+
+			// Subtitle slide up
+			if (subtitle) {
+				tl.from(subtitle, {
+					y: 30,
+					opacity: 0,
+					duration: 0.6,
+					ease: EASE.entrance,
+				}, isMobile ? '>' : 0.9);
+			}
+
+			// CTA buttons staggered
+			if (ctaButtons.length > 0) {
+				tl.from(ctaButtons, {
+					y: 20,
+					opacity: 0,
+					duration: 0.5,
+					stagger: 0.12,
+					ease: EASE.entrance,
+				}, isMobile ? '>' : 1.1);
+			}
+
+			// Scroll indicator
+			if (scrollIndicator) {
+				tl.to(scrollIndicator, {
+					opacity: 1,
+					duration: 0.4,
+					ease: EASE.entrance,
+				}, isMobile ? '>' : 1.5);
+			}
+
+			// GSAP-enhanced sparks (desktop only)
+			if (!isMobile) {
+				initDesktopSparks();
+			}
+		} catch (err) {
+			// Any failure during setup must not leave the hero invisible.
+			forceVisible();
+			return;
 		}
 
-		const words = document.querySelectorAll('.hero-word');
-		const ctaButtons = ctasContainer ? ctasContainer.querySelectorAll('a') : [];
-
-		const tl = gsap.timeline({ delay: 0.2 });
-
-		// Icon: bright flash on load (desktop), then scale in
-		if (iconEl && !isMobile) {
-			tl.fromTo(iconEl, {
-				filter: 'brightness(3) drop-shadow(0 0 30px rgba(255, 255, 255, 0.9))',
-			}, {
-				filter: 'brightness(1) drop-shadow(0 0 0px transparent)',
-				duration: 0.3,
-				ease: 'power2.out',
-			}, 0);
-		}
-
-		if (iconEl) {
-			tl.from(iconEl, {
-				scale: 0,
-				opacity: 0,
-				duration: 0.6,
-				ease: EASE.bounce,
-			}, isMobile ? 0 : 0.1);
-		}
-
-		// Word-by-word reveal
-		if (words.length > 0) {
-			const wordStagger = isMobile ? 0.05 : STAGGER.words;
-			tl.from(words, {
-				y: 40,
-				opacity: 0,
-				duration: 0.6,
-				stagger: wordStagger,
-				ease: EASE.entrance,
-			}, isMobile ? 0.3 : 0.4);
-		}
-
-		// Accent scale pulse
-		if (accentSpan) {
-			const accentWord = accentSpan.closest('.hero-word') || accentSpan;
-			tl.to(accentWord, {
-				scale: 1.05,
-				duration: 0.15,
-				ease: 'power2.in',
-			}, isMobile ? '>' : 0.8);
-			tl.to(accentWord, {
-				scale: 1,
-				duration: 0.15,
-				ease: 'power2.out',
-			});
-		}
-
-		// Subtitle slide up
-		if (subtitle) {
-			tl.from(subtitle, {
-				y: 30,
-				opacity: 0,
-				duration: 0.6,
-				ease: EASE.entrance,
-			}, isMobile ? '>' : 0.9);
-		}
-
-		// CTA buttons staggered
-		if (ctaButtons.length > 0) {
-			tl.from(ctaButtons, {
-				y: 20,
-				opacity: 0,
-				duration: 0.5,
-				stagger: 0.12,
-				ease: EASE.bounce,
-			}, isMobile ? '>' : 1.1);
-		}
-
-		// Scroll indicator
-		if (scrollIndicator) {
-			tl.to(scrollIndicator, {
-				opacity: 1,
-				duration: 0.4,
-				ease: EASE.entrance,
-			}, isMobile ? '>' : 1.5);
-		}
-
-		// GSAP-enhanced sparks (desktop only)
-		if (!isMobile) {
-			initDesktopSparks();
-		}
+		// Backstop: guarantee visibility even if the timeline never reaches onComplete
+		// (e.g. paused while the tab is backgrounded). Sits above the page-level 3s fallback.
+		window.setTimeout(forceVisible, 3200);
 	}
 
 	function initDesktopSparks() {

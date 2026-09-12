@@ -1,0 +1,42 @@
+---
+import { Icon } from 'astro-icon/components';
+import { phoneTel, whatsappLink } from '../config/business';
+
+const waLink = whatsappLink();
+---
+
+<div
+	class="mobile-action-bar md:hidden fixed bottom-0 left-0 right-0 z-[1100] flex"
+	role="navigation"
+	aria-label="Acciones de contacto"
+>
+	<!-- Llamar -->
+	<a
+		href={`tel:${phoneTel}`}
+		class="flex flex-1 items-center justify-center gap-2.5 bg-steel text-smoke font-heading font-bold text-base uppercase tracking-wide active:bg-charcoal transition-colors"
+		aria-label="Llamar por teléfono"
+	>
+		<Icon name="lucide:phone" class="w-6 h-6 text-welding-orange" aria-hidden="true" />
+		Llamar
+	</a>
+
+	<!-- WhatsApp -->
+	<a
+		href={waLink}
+		target="_blank"
+		rel="noopener"
+		class="flex flex-1 items-center justify-center gap-2.5 bg-[#25D366] text-charcoal font-heading font-bold text-base uppercase tracking-wide active:bg-[#1da851] transition-colors"
+		aria-label="Escribir por WhatsApp"
+	>
+		<Icon name="lucide:message-circle" class="w-6 h-6" aria-hidden="true" />
+		WhatsApp
+	</a>
+</div>
+
+<style>
+	.mobile-action-bar a {
+		min-height: 52px;
+		/* Respect device safe area (notch / home indicator) */
+		padding-bottom: env(safe-area-inset-bottom);
+	}
+</style>

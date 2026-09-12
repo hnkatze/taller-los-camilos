@@ -1,10 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
 
+// Real numeric stats — these earn the big-number treatment.
 const stats = [
 	{ number: 15, suffix: "+", label: "Años de Experiencia", icon: "lucide:calendar" },
 	{ number: 5, suffix: "+", label: "Municipios Atendidos", icon: "lucide:map-pin" },
-	{ number: 0, suffix: "", label: "Servicio Garantizado", icon: "lucide:shield-check", isText: true },
 ];
 ---
 
@@ -20,27 +20,31 @@ const stats = [
 						<Icon name={stat.icon} class="w-5 h-5 text-welding-orange" />
 					</div>
 					<div>
-						{stat.isText ? (
-							<p class="font-heading text-2xl md:text-3xl font-bold text-welding-orange leading-none">
-								Garantizado
-							</p>
-						) : (
-							<div class="flex items-baseline">
-								<span
-									class="stat-number font-heading text-3xl md:text-4xl font-bold text-welding-orange leading-none"
-									data-target={stat.number}
-								>
-									0
-								</span>
-								<span class="font-heading text-2xl md:text-3xl font-bold text-welding-orange">
-									{stat.suffix}
-								</span>
-							</div>
-						)}
+						<div class="flex items-baseline">
+							<span
+								class="stat-number font-heading text-3xl md:text-4xl font-bold text-welding-orange leading-none"
+								data-target={stat.number}
+							>
+								0
+							</span>
+							<span class="font-heading text-2xl md:text-3xl font-bold text-welding-orange">
+								{stat.suffix}
+							</span>
+						</div>
 						<p class="text-sm text-ash font-medium mt-0.5">{stat.label}</p>
 					</div>
 				</div>
 			))}
+
+			<!-- Trust statement: a promise, not a fake metric. Styled as a sentence/badge. -->
+			<div class="stat-item gsap-hidden flex items-center gap-3 px-8 py-5 md:py-3 w-full md:w-auto md:flex-1 justify-center">
+				<div class="flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-lg bg-welding-orange/10 border border-welding-orange/20">
+					<Icon name="lucide:shield-check" class="w-5 h-5 text-welding-orange" />
+				</div>
+				<p class="text-sm md:text-base text-smoke font-medium leading-snug max-w-[14rem]">
+					Si no queda bien, no sale del taller
+				</p>
+			</div>
 		</div>
 	</div>
 
