@@ -17,6 +17,8 @@
     "tailwindcss": "^4.1.18"
   },
   "overrides": {
-    "vite": "^7"
+    "vite": "^7",
+    "sharp": "^0.35.4",
+    "esbuild": "^0.28.1"
   }
 }
