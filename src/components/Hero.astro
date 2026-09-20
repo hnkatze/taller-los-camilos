@@ -20,8 +20,9 @@ const services = [
 ];
 ---
 
-<section id="hero" class="relative bg-charcoal pt-(--header-h) lg:h-svh lg:min-h-[40rem] lg:overflow-hidden" aria-labelledby="hero-title">
-	<div class="relative @container px-5 py-10 sm:px-8 lg:flex lg:h-full lg:flex-col lg:px-10 lg:pt-8 lg:pb-20">
+<section id="hero" class="relative flex min-h-svh flex-col bg-charcoal pt-(--header-h) lg:h-svh lg:min-h-[40rem] lg:overflow-hidden" aria-labelledby="hero-title">
+	<div class="relative @container flex flex-1 flex-col justify-between px-5 pt-8 pb-[calc(var(--action-bar-h)+1.5rem)] sm:px-8 md:pb-10 lg:h-full lg:justify-start lg:px-10 lg:pt-8 lg:pb-20">
+		<div>
 		<h1
 			id="hero-title"
 			class="text-[clamp(3rem,min(23.5cqi,30svh),26rem)] font-heading font-black uppercase leading-[0.82] tracking-[-0.01em] text-smoke"
@@ -38,12 +39,13 @@ const services = [
 		</h1>
 
 		<div class="mt-6 h-0.5 w-full origin-left bg-welding-orange lg:mt-5" data-hero-rule aria-hidden="true"></div>
+		</div>
 
-		<p class="mt-4 max-w-2xl font-body text-lg text-smoke/85 md:text-xl lg:mt-3 lg:text-lg" data-hero-reveal>
+		<p class="max-w-2xl font-body text-lg text-smoke/85 md:text-xl lg:mt-3 lg:text-lg" data-hero-reveal>
 			Taller familiar en Bonito Oriental, Colón. Más de 15 años fabricando y reparando lo que el campo usa todos los días.
 		</p>
 
-		<div class="mt-10 flex flex-col gap-10 lg:mt-6 lg:min-h-0 lg:flex-1 lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-10">
+		<div class="flex flex-col gap-10 lg:mt-6 lg:min-h-0 lg:flex-1 lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-10 lg:pt-0">
 			<!-- Services + CTAs: left on desktop, second on mobile (photo leads) -->
 			<div class="lg:col-span-6 lg:flex lg:flex-col lg:justify-between">
 				<ul class="flex flex-col gap-3 lg:gap-2" aria-label="Servicios principales">

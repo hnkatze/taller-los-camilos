@@ -23,6 +23,8 @@
 /* Fixed header height, shared by the header bar and the hero's top offset */
 :root {
   --header-h: 3.5rem;
+  /* Fixed bottom action bar on phones (MobileActionBar) */
+  --action-bar-h: 3.25rem;
 }
 
 html {
