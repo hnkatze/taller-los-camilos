@@ -8,132 +8,123 @@ const mapsLink = "https://maps.app.goo.gl/7FSxQtjbjdvgrZr77";
 const mapsEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.123!2d-85.7247553!3d15.7461602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDQ0JzQ2LjIiTiA4NcKwNDMnMjkuMSJX!5e0!3m2!1ses!2shn!4v1";
 ---
 
-<section id="contacto" class="scroll-mt-(--header-h) py-20 md:py-28 px-4 bg-charcoal">
-	<div class="max-w-5xl mx-auto">
-		<!-- Heading: centered with forge-yellow accent -->
-		<div class="text-center mb-12 md:mb-16">
-			<h2 class="gsap-hidden font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-smoke mb-4">
-				Estamos a su disposición
-			</h2>
-			<p class="gsap-hidden text-ash max-w-md mx-auto">
-				Escríbanos o llámenos para cotizar su proyecto. Le atendemos con gusto.
-			</p>
-		</div>
+<section id="contacto" class="scroll-mt-(--header-h) bg-charcoal px-5 py-16 sm:px-8 lg:px-10 lg:py-28" aria-labelledby="contacto-title">
+	<div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+		<h2
+			id="contacto-title"
+			data-contact-title
+			class="font-heading text-[clamp(3.5rem,12vw,8rem)] font-black uppercase leading-[0.85] text-smoke lg:col-span-6"
+		>
+			Contacto
+		</h2>
+		<p
+			data-contact-reveal
+			class="text-balance font-body text-2xl leading-snug text-smoke/85 lg:col-span-5 lg:col-start-8 lg:text-3xl"
+		>
+			Escríbanos o llámenos para cotizar su trabajo. Le atendemos con gusto.
+		</p>
+	</div>
 
-		<div class="grid md:grid-cols-5 gap-8 lg:gap-10">
-			<!-- Contact card: spans 2 columns on md+ -->
-			<div class="md:col-span-2 gsap-hidden">
-				<div class="bg-steel rounded-2xl p-6 md:p-8 h-full flex flex-col">
-					<!-- Phone -->
-					<a href={phoneLink} class="flex items-center gap-4 group mb-6">
-						<div class="w-11 h-11 shrink-0 bg-charcoal rounded-lg flex items-center justify-center group-hover:bg-welding-orange/10 transition-colors">
-							<Icon name="lucide:phone" class="w-5 h-5 text-welding-orange" />
-						</div>
-						<div>
-							<p class="text-ash text-xs uppercase tracking-wide">Teléfono</p>
-							<p class="text-smoke text-lg font-medium group-hover:text-welding-orange transition-colors">{phoneDisplay}</p>
-						</div>
-					</a>
-
-					<!-- Location -->
-					<div class="flex items-center gap-4 mb-6">
-						<div class="w-11 h-11 shrink-0 bg-charcoal rounded-lg flex items-center justify-center">
-							<Icon name="lucide:map-pin" class="w-5 h-5 text-welding-orange" />
-						</div>
-						<div>
-							<p class="text-ash text-xs uppercase tracking-wide">Ubicación</p>
-							<p class="text-smoke font-medium">Bonito Oriental, Colón</p>
-							<p class="text-ash text-sm">Honduras</p>
-						</div>
-					</div>
-
-					<!-- Hours -->
-					<div class="flex items-start gap-4 mb-8">
-						<div class="w-11 h-11 shrink-0 bg-charcoal rounded-lg flex items-center justify-center mt-0.5">
-							<Icon name="lucide:clock" class="w-5 h-5 text-welding-orange" />
-						</div>
-						<div class="flex-1">
-							<p class="text-ash text-xs uppercase tracking-wide mb-2">Horario</p>
-							<div class="space-y-1.5 text-sm">
-								<div class="flex justify-between">
-									<span class="text-ash">Lun – Vie</span>
-									<span class="text-smoke font-medium">7:00 - 12:00, 1:00 - 4:00 PM</span>
-								</div>
-								<div class="flex justify-between">
-									<span class="text-ash">Sábado</span>
-									<span class="text-smoke font-medium">7:00 AM – 12:00 PM</span>
-								</div>
-								<div class="flex justify-between">
-									<span class="text-ash">Domingo</span>
-									<span class="text-ash/60">Cerrado</span>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<!-- Divider -->
-					<div class="border-t border-charcoal mb-6"></div>
-
-					<!-- WhatsApp CTA (full width, prominent) -->
+	<div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12 lg:items-start">
+		<dl class="min-w-0 lg:col-span-6">
+			<div data-contact-reveal class="grid gap-2 border-t border-smoke/15 py-5 sm:grid-cols-[8rem_1fr] sm:gap-6 lg:py-6">
+				<dt class="font-body text-sm font-medium uppercase tracking-wider text-ash">Teléfono</dt>
+				<dd class="@container min-w-0">
 					<a
-						href={waLink}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="flex items-center justify-center gap-3 w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-heading font-bold py-4 px-6 rounded-xl transition-colors mt-auto"
+						href={phoneLink}
+						class="block whitespace-nowrap font-heading text-[clamp(2.25rem,min(11cqi,6vw),4.5rem)] font-black leading-none text-smoke transition-colors hover:text-welding-orange"
 					>
-						<Icon name="lucide:message-circle" class="w-6 h-6" />
-						Escríbanos por WhatsApp
+						{phoneDisplay}
 					</a>
-				</div>
-			</div>
-
-			<!-- Map: spans 3 columns on md+ -->
-			<div class="md:col-span-3 gsap-hidden flex flex-col gap-4">
-				<div
-					id="map-container"
-					class="bg-steel rounded-2xl overflow-hidden min-h-[350px] md:min-h-[420px] relative flex-1"
-				>
-					<!-- Static placeholder (shown before map loads) -->
-					<div
-						id="map-placeholder"
-						class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-steel p-6 text-center cursor-pointer group"
-						role="button"
-						tabindex="0"
-						aria-label="Cargar mapa interactivo de Google Maps"
-					>
-						<div class="w-16 h-16 rounded-full bg-charcoal flex items-center justify-center group-hover:bg-welding-orange/10 transition-colors">
-							<Icon name="lucide:map" class="w-8 h-8 text-welding-orange" />
-						</div>
-						<div>
-							<p class="text-smoke font-heading font-semibold text-lg mb-1">Bonito Oriental, Colón</p>
-							<p class="text-ash text-sm">Honduras</p>
-						</div>
-						<span class="inline-flex items-center gap-2 text-welding-orange font-medium text-sm group-hover:underline">
-							<Icon name="lucide:mouse-pointer-click" class="w-4 h-4" />
-							Ver mapa interactivo
-						</span>
+					<div class="mt-4 flex flex-wrap gap-3">
+						<a
+							href={waLink}
+							target="_blank"
+							rel="noopener"
+							class="rounded bg-[#25D366] px-7 py-4 font-heading text-lg font-extrabold uppercase tracking-wide text-charcoal transition-colors hover:bg-[#1da851] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-yellow"
+						>
+							Escribir por WhatsApp
+						</a>
+						<a
+							href={phoneLink}
+							class="rounded border border-smoke/25 px-7 py-4 font-heading text-lg font-extrabold uppercase tracking-wide text-smoke transition-colors hover:border-welding-orange hover:text-welding-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-yellow"
+						>
+							Llamar
+						</a>
 					</div>
-
-					<!-- Iframe inserted here on click -->
-				</div>
-
-				<!-- Open in Google Maps button -->
-				<a
-					href={mapsLink}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="flex items-center justify-center gap-2 bg-steel hover:bg-welding-orange/10 text-smoke font-medium py-3 px-6 rounded-xl transition-colors border border-ash/20 hover:border-welding-orange"
-				>
-					<Icon name="lucide:external-link" class="w-4 h-4 text-welding-orange" />
-					Abrir en Google Maps
-				</a>
+				</dd>
 			</div>
+
+			<div data-contact-reveal class="grid gap-2 border-t border-smoke/15 py-5 sm:grid-cols-[8rem_1fr] sm:gap-6 lg:py-6">
+				<dt class="font-body text-sm font-medium uppercase tracking-wider text-ash">Ubicación</dt>
+				<dd class="min-w-0 font-body text-lg text-smoke">
+					<span class="block">Bonito Oriental, Colón, Honduras</span>
+					<a
+						href={mapsLink}
+						target="_blank"
+						rel="noopener"
+						class="mt-1 inline-flex h-11 items-center gap-2 font-body text-base font-medium text-welding-orange hover:text-forge-yellow"
+					>
+						Abrir en Google Maps
+						<Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+					</a>
+				</dd>
+			</div>
+
+			<div data-contact-reveal class="grid gap-2 border-t border-b border-smoke/15 py-5 sm:grid-cols-[8rem_1fr] sm:gap-6 lg:py-6">
+				<dt class="font-body text-sm font-medium uppercase tracking-wider text-ash">Horario</dt>
+				<dd class="min-w-0 flex flex-col gap-2">
+					<div class="flex justify-between gap-4 font-body text-base text-smoke">
+						<span class="text-smoke/75">Lunes a viernes</span>
+						<span>7:00 a 12:00 y 1:00 a 4:00 PM</span>
+					</div>
+					<div class="flex justify-between gap-4 font-body text-base text-smoke">
+						<span class="text-smoke/75">Sábado</span>
+						<span>7:00 AM a 12:00 PM</span>
+					</div>
+					<div class="flex justify-between gap-4 font-body text-base text-smoke">
+						<span class="text-smoke/75">Domingo</span>
+						<span class="text-ash">Cerrado</span>
+					</div>
+				</dd>
+			</div>
+		</dl>
+
+		<div data-contact-map class="min-w-0 lg:col-span-6">
+			<div id="map-container" class="relative aspect-[4/3] overflow-hidden bg-steel">
+				<div
+					class="absolute inset-x-0 top-0 z-10 h-2.5 bg-[repeating-linear-gradient(135deg,var(--color-welding-orange)_0_14px,var(--color-charcoal)_14px_28px)]"
+					aria-hidden="true"
+				></div>
+
+				<button
+					type="button"
+					id="map-placeholder"
+					class="absolute inset-0 flex flex-col items-start justify-end gap-4 p-6 text-left lg:p-8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forge-yellow"
+					aria-label="Cargar mapa interactivo de Google Maps"
+				>
+					<span class="font-heading text-3xl font-extrabold uppercase leading-none text-smoke lg:text-4xl">
+						Bonito Oriental, Colón
+					</span>
+					<span class="inline-flex h-11 items-center gap-2 rounded border border-smoke/25 px-4 font-heading text-base font-extrabold uppercase tracking-wide text-smoke">
+						Ver mapa
+						<Icon name="lucide:map" class="h-5 w-5" aria-hidden="true" />
+					</span>
+				</button>
+
+				<!-- Iframe inserted here on click -->
+			</div>
+			<p class="mt-3 font-body text-sm text-ash">
+				El mapa se carga solo cuando usted lo pide, para no gastar sus datos.
+			</p>
 		</div>
 	</div>
 </section>
 
 <script define:vars={{ mapsEmbed }}>
-	// Lazy-load the Google Maps iframe only when user clicks the placeholder
+	// Lazy-load the Google Maps iframe only when the user asks for it.
+	// The trigger is a real <button>, so Enter/Space already fire a native
+	// click event; only a click listener is needed here.
 	function initLazyMap() {
 		const placeholder = document.getElementById('map-placeholder');
 		const container = document.getElementById('map-container');
@@ -142,134 +133,80 @@ const mapsEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.12
 		function loadMap() {
 			const iframe = document.createElement('iframe');
 			iframe.src = mapsEmbed;
-			iframe.width = '100%';
-			iframe.height = '100%';
 			iframe.style.border = '0';
-			iframe.style.position = 'absolute';
-			iframe.style.inset = '0';
-			iframe.allowFullscreen = true;
 			iframe.loading = 'lazy';
 			iframe.referrerPolicy = 'no-referrer-when-downgrade';
 			iframe.title = 'Ubicación de Taller Los Camilos';
-			iframe.className = 'w-full h-full';
+			iframe.className = 'absolute inset-0 h-full w-full';
 
 			placeholder.remove();
 			container.appendChild(iframe);
 		}
 
 		placeholder.addEventListener('click', loadMap);
-		placeholder.addEventListener('keydown', (e) => {
-			if (e.key === 'Enter' || e.key === ' ') {
-				e.preventDefault();
-				loadMap();
-			}
-		});
 	}
 
 	initLazyMap();
 </script>
 
 <script>
-	import {
-		gsap, reveal, isReducedMotion, EASE, DURATION,
-	} from '../scripts/gsap-init';
+	import { gsap, isReducedMotion, EASE } from '../scripts/gsap-init';
 
 	function initContactAnimation() {
-		// -- Heading animations --
-		const heading = document.querySelector('#contacto .text-center h2');
-		const desc = document.querySelector('#contacto .text-center p');
-		const headingEls = [heading, desc].filter(Boolean) as Element[];
+		const section = document.getElementById('contacto');
+		const title = document.querySelector<HTMLElement>('[data-contact-title]');
+		const reveals = Array.from(document.querySelectorAll<HTMLElement>('[data-contact-reveal]'));
+		const map = document.querySelector<HTMLElement>('[data-contact-map]');
 
-		headingEls.forEach(el => reveal(el));
+		const targets = [title, ...reveals, map].filter(Boolean) as HTMLElement[];
+		if (!targets.length) return;
 
-		if (isReducedMotion()) {
-			gsap.from(headingEls, {
-				opacity: 0,
-				duration: 0.3,
-				stagger: 0.1,
-				scrollTrigger: {
-					trigger: '#contacto .text-center',
-					start: 'top 85%',
-					toggleActions: 'play none none reverse',
-				},
-			});
-		} else {
-			gsap.from(headingEls, {
-				y: 20,
-				opacity: 0,
-				duration: DURATION.default,
-				ease: EASE.entrance,
-				stagger: 0.12,
-				scrollTrigger: {
-					trigger: '#contacto .text-center',
-					start: 'top 85%',
-					toggleActions: 'play none none reverse',
-				},
-			});
-		}
+		// Resting state must stay fully visible if the timeline stalls; only
+		// transform/opacity/clip-path are touched so a failed animation still
+		// leaves readable, clickable content.
+		const forceVisible = () => gsap.set(targets, { clearProps: 'all' });
 
-		// -- Card + Map columns --
-		const grid = document.querySelector('#contacto .grid');
-		if (!grid) return;
+		if (isReducedMotion()) return;
 
-		const leftColumn = grid.querySelector(':scope > div:first-child');
-		const rightColumn = grid.querySelector(':scope > div:last-child');
-		if (!leftColumn || !rightColumn) return;
+		try {
+			if (title) {
+				gsap.from(title, {
+					y: 40,
+					opacity: 0,
+					duration: 0.7,
+					ease: 'expo.out',
+					scrollTrigger: { trigger: section ?? title, start: 'top 75%', once: true },
+				});
+			}
 
-		reveal([leftColumn, rightColumn]);
+			if (reveals.length) {
+				gsap.from(reveals, {
+					y: 24,
+					opacity: 0,
+					duration: 0.6,
+					stagger: 0.08,
+					ease: EASE.entrance,
+					scrollTrigger: { trigger: section ?? reveals[0], start: 'top 70%', once: true },
+					onComplete: forceVisible,
+				});
+			}
 
-		if (isReducedMotion()) {
-			gsap.from([leftColumn, rightColumn], {
-				opacity: 0,
-				duration: 0.3,
-				stagger: 0.1,
-				scrollTrigger: {
-					trigger: grid,
-					start: 'top 80%',
-					toggleActions: 'play none none reverse',
-				},
-			});
+			if (map) {
+				gsap.from(map, {
+					clipPath: 'inset(100% 0 0 0)',
+					duration: 0.9,
+					ease: 'expo.out',
+					scrollTrigger: { trigger: map, start: 'top 80%', once: true },
+				});
+			}
+		} catch {
+			forceVisible();
 			return;
 		}
 
-		const isMobile = window.matchMedia('(max-width: 767px)').matches;
-
-		if (isMobile) {
-			gsap.from([leftColumn, rightColumn], {
-				y: 30,
-				opacity: 0,
-				duration: DURATION.default,
-				stagger: 0.2,
-				ease: EASE.entrance,
-				scrollTrigger: {
-					trigger: grid,
-					start: 'top 80%',
-					toggleActions: 'play none none reverse',
-				},
-			});
-		} else {
-			const tl = gsap.timeline({
-				scrollTrigger: {
-					trigger: grid,
-					start: 'top 80%',
-					toggleActions: 'play none none reverse',
-				},
-			});
-
-			tl.from(leftColumn, {
-				x: -50,
-				opacity: 0,
-				duration: DURATION.default,
-				ease: EASE.entrance,
-			});
-
-			tl.from(rightColumn, {
-				x: 50,
-				opacity: 0,
-				duration: DURATION.default,
-				ease: EASE.entrance,
-			}, '-=0.5');
-		}
+		// Backstop: force full visibility once the entrance sequence should be
+		// long done, in case a ScrollTrigger stalls (backgrounded tab, thrown error).
+		window.setTimeout(forceVisible, 3200);
 	}
 
 	initContactAnimation();

@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/hero-taller.jpg';
@@ -156,7 +155,6 @@ const schemaData = {
 		<main id="main-content" class="pb-20 md:pb-0">
 			<slot />
 		</main>
-		<WhatsAppButton />
 		<MobileActionBar />
 		<script>
 			// GSAP fallback: if GSAP fails to load or initialize within 3 seconds,
