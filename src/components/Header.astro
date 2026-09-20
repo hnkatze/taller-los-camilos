@@ -1,9 +1,10 @@
 ---
+import { Icon } from 'astro-icon/components';
 import { whatsappLink } from '../config/business';
 
 const navLinks = [
 	{ href: "#servicios", label: "Servicios", section: "servicios" },
-	{ href: "#galeria", label: "Galería", section: "galeria" },
+	{ href: "#galeria", label: "Trabajos", section: "galeria" },
 	{ href: "#contacto", label: "Contacto", section: "contacto" },
 ];
 
@@ -12,14 +13,12 @@ const waLink = whatsappLink();
 
 <header
 	id="site-header"
-	class="fixed top-0 left-0 right-0 z-50 bg-charcoal/90 backdrop-blur-md transition-all duration-300 ease-out"
+	class="fixed top-0 left-0 right-0 z-50 h-(--header-h) border-b border-smoke/10 bg-charcoal/95 backdrop-blur-md"
 >
-	<div class="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-welding-orange/60 to-transparent"></div>
-
-	<nav class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between transition-all duration-300" aria-label="Navegación principal">
+	<nav class="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Navegación principal">
 		<!-- Logo -->
-		<a href="/" class="group flex items-center gap-2.5 no-underline" aria-label="Taller Los Camilos - Inicio">
-			<svg class="w-7 h-7 md:w-8 md:h-8 text-welding-orange shrink-0 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+		<a href="/" class="group flex items-center gap-2 no-underline" aria-label="Taller Los Camilos - Inicio">
+			<svg class="h-6 w-6 shrink-0 text-welding-orange transition-transform duration-300 group-hover:scale-110" viewBox="0 0 32 32" fill="none" aria-hidden="true">
 				<line x1="16" y1="28" x2="16" y2="12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
 				<circle cx="16" cy="10" r="3" fill="currentColor" opacity="0.9" />
 				<line x1="16" y1="6" x2="16" y2="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -30,21 +29,18 @@ const waLink = whatsappLink();
 				<circle cx="12" cy="5" r="1" fill="currentColor" opacity="0.6" />
 				<circle cx="21" cy="3" r="0.8" fill="currentColor" opacity="0.5" />
 			</svg>
-			<div class="font-heading leading-none">
-				<span class="block text-[0.65rem] md:text-xs font-medium tracking-[0.25em] text-ash uppercase">Taller</span>
-				<span class="block text-base md:text-xl font-bold tracking-wide text-smoke group-hover:text-welding-orange transition-colors duration-200 uppercase">Los Camilos</span>
-			</div>
+			<span class="font-heading text-xl font-black uppercase tracking-wide text-smoke transition-colors duration-200 group-hover:text-welding-orange">Los Camilos</span>
 		</a>
 
 		<!-- Desktop nav -->
-		<div class="hidden md:flex items-center gap-8">
+		<div class="hidden items-center gap-8 md:flex">
 			<ul class="flex items-center gap-8" role="list">
 				{navLinks.map((link) => (
 					<li>
 						<a
 							href={link.href}
 							data-section={link.section}
-							class="nav-link relative py-1 text-sm font-medium tracking-wide text-ash uppercase hover:text-smoke transition-colors duration-200"
+							class="nav-link relative py-1 font-body text-sm font-medium uppercase tracking-wider text-ash transition-colors duration-200 hover:text-smoke"
 						>
 							{link.label}
 							<span class="nav-underline absolute left-0 -bottom-1 h-[2px] w-0 bg-welding-orange transition-all duration-300 ease-out"></span>
@@ -56,12 +52,10 @@ const waLink = whatsappLink();
 				href={waLink}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex items-center gap-2 px-5 py-2 text-sm font-bold font-heading uppercase tracking-wide bg-welding-orange text-charcoal rounded hover:bg-forge-yellow transition-colors duration-200"
+				class="inline-flex h-9 items-center gap-2 rounded bg-[#25D366] px-4 font-heading text-sm font-extrabold uppercase text-charcoal transition-colors duration-200 hover:bg-[#1da851]"
 			>
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-				</svg>
-				Contactar
+				<Icon name="lucide:message-circle" class="h-4 w-4" aria-hidden="true" />
+				WhatsApp
 			</a>
 		</div>
 
@@ -69,43 +63,42 @@ const waLink = whatsappLink();
 		<button
 			id="menu-toggle"
 			type="button"
-			class="md:hidden w-10 h-10 flex items-center justify-center text-smoke"
+			class="flex h-10 w-10 items-center justify-center text-smoke md:hidden"
 			aria-label="Menú"
 			aria-expanded="false"
 		>
-			<svg id="icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+			<svg id="icon-open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 				<line x1="3" y1="6" x2="21" y2="6" />
 				<line x1="3" y1="12" x2="21" y2="12" />
 				<line x1="3" y1="18" x2="21" y2="18" />
 			</svg>
-			<svg id="icon-close" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:none;">
+			<svg id="icon-close" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:none;">
 				<line x1="18" y1="6" x2="6" y2="18" />
 				<line x1="6" y1="6" x2="18" y2="18" />
 			</svg>
 		</button>
 	</nav>
-
 </header>
 
-<!-- Mobile full-height panel — rendered OUTSIDE <header> on purpose. The header uses
+<!-- Mobile full-screen panel — rendered OUTSIDE <header> on purpose. The header uses
      backdrop-blur (backdrop-filter), which makes it the containing block for any
      position:fixed descendant and would clip this panel to the header's height. As a
      sibling with z-40 (below the z-50 header), it covers the full viewport while the
      header's close button stays clickable above it. -->
 <div
 	id="mobile-menu"
-	class="md:hidden fixed inset-0 z-40 bg-iron"
+	class="fixed inset-0 z-40 bg-charcoal md:hidden"
 	style="display:none;"
 	aria-hidden="true"
 >
-	<nav class="flex flex-col h-full px-6 pb-10 pt-24 overflow-y-auto" aria-label="Navegación móvil">
+	<nav class="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-24" aria-label="Navegación móvil">
 		<ul role="list">
 			{navLinks.map((link) => (
 				<li>
 					<a
 						href={link.href}
 						data-section={link.section}
-						class="mobile-nav-link block py-5 text-smoke font-heading text-2xl font-bold uppercase tracking-widest border-b border-white/10 hover:text-welding-orange transition-colors"
+						class="mobile-nav-link block border-b border-white/10 py-5 font-heading text-5xl font-black uppercase tracking-tight text-smoke transition-colors hover:text-welding-orange"
 					>
 						{link.label}
 					</a>
@@ -116,11 +109,9 @@ const waLink = whatsappLink();
 			href={waLink}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="mt-auto flex items-center justify-center gap-2 w-full py-4 font-bold font-heading uppercase tracking-wide bg-welding-orange text-charcoal rounded-lg hover:bg-forge-yellow transition-colors"
+			class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] py-4 font-heading font-extrabold uppercase tracking-wide text-charcoal transition-colors hover:bg-[#1da851]"
 		>
-			<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-			</svg>
+			<Icon name="lucide:message-circle" class="h-5 w-5" aria-hidden="true" />
 			Contactar por WhatsApp
 		</a>
 	</nav>
@@ -136,13 +127,6 @@ const waLink = whatsappLink();
 	}
 	.mobile-nav-link.active {
 		color: var(--color-welding-orange);
-	}
-	.header-scrolled {
-		background-color: color-mix(in srgb, var(--color-charcoal) 97%, transparent);
-	}
-	.header-scrolled nav {
-		padding-top: 0.75rem;
-		padding-bottom: 0.75rem;
 	}
 
 	/* Mobile panel open/close transition */
@@ -257,19 +241,7 @@ const waLink = whatsappLink();
 		}
 	});
 
-	// Header shrink on scroll
-	let ticking = false;
-	window.addEventListener('scroll', () => {
-		if (!ticking) {
-			requestAnimationFrame(() => {
-				header.classList.toggle('header-scrolled', window.scrollY > 40);
-				ticking = false;
-			});
-			ticking = true;
-		}
-	}, { passive: true });
-
-	// Scroll-spy
+	// Scroll-spy: highlight the nav link for the section currently in view
 	const sectionIds = ['servicios', 'galeria', 'contacto'];
 	const allNavLinks = document.querySelectorAll<HTMLAnchorElement>('[data-section]');
 	const visible = new Map<string, boolean>();

@@ -20,6 +20,11 @@
   --font-body: 'Barlow', system-ui, sans-serif;
 }
 
+/* Fixed header height, shared by the header bar and the hero's top offset */
+:root {
+  --header-h: 3.5rem;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -67,4 +72,10 @@ body {
       rgba(255, 255, 255, 0.03) 4px
     );
   pointer-events: none;
+}
+
+/* Faint structural grid, used behind the hero as an industrial backdrop */
+.steel-grid {
+  background-image: linear-gradient(to right, rgb(245 245 244 / 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgb(245 245 244 / 0.04) 1px, transparent 1px);
+  background-size: 6rem 6rem;
 }
