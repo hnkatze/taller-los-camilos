@@ -45,7 +45,7 @@ const services = [
 
 		<div class="mt-10 flex flex-col gap-10 lg:mt-6 lg:min-h-0 lg:flex-1 lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-10">
 			<!-- Services + CTAs: left on desktop, second on mobile (photo leads) -->
-			<div class="order-2 lg:order-1 lg:col-span-6 lg:flex lg:flex-col lg:justify-between">
+			<div class="lg:col-span-6 lg:flex lg:flex-col lg:justify-between">
 				<ul class="flex flex-col gap-3 lg:gap-2" aria-label="Servicios principales">
 					{services.map((service) => (
 						<li class="flex items-center gap-3 font-body text-base text-smoke/90 md:text-lg" data-hero-reveal>
@@ -76,24 +76,30 @@ const services = [
 				</div>
 			</div>
 
-			<!-- Photo: material block with an industrial hazard edge, leads on mobile -->
-			<figure class="relative order-1 aspect-[16/10] overflow-hidden lg:order-2 lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-0" data-hero-photo>
+			<!-- Photo: material block with an industrial hazard edge. Desktop only: on phones it
+			     pushed the CTA off screen and competed with the headline for attention. -->
+			<figure class="relative hidden overflow-hidden lg:col-span-6 lg:block lg:h-full lg:min-h-0" data-hero-photo>
 				<div
 					class="absolute inset-x-0 top-0 z-10 h-2.5 origin-left bg-[repeating-linear-gradient(135deg,var(--color-welding-orange)_0_14px,var(--color-charcoal)_14px_28px)]"
 					data-hero-hazard
 					aria-hidden="true"
 				></div>
-				<Image
-					src={heroImg}
-					alt="Techado metálico fabricado e instalado por Taller Los Camilos"
-					class="h-full w-full scale-110 object-cover"
-					widths={[640, 1024, 1440]}
-					sizes="(min-width: 1024px) 50vw, 100vw"
-					format="webp"
-					quality={74}
-					loading="eager"
-					fetchpriority="high"
-				/>
+				<!-- display:none does not stop an <img> from downloading; the <picture> source hands
+				     phones a 1px gif so the hero photo costs them nothing on slow connections. -->
+				<picture>
+					<source media="(max-width: 1023px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+					<Image
+						src={heroImg}
+						alt="Techado metálico fabricado e instalado por Taller Los Camilos"
+						class="h-full w-full scale-110 object-cover"
+						widths={[1024, 1440]}
+						sizes="50vw"
+						format="webp"
+						quality={74}
+						loading="eager"
+						fetchpriority="high"
+					/>
+				</picture>
 				<figcaption class="absolute bottom-3 left-3 rounded bg-charcoal/85 px-3 py-1.5 text-xs font-medium text-smoke">
 					Techado metálico, trabajo del taller
 				</figcaption>
