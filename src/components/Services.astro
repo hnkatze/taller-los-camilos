@@ -1,144 +1,162 @@
 ---
-import ServiceCard from './ServiceCard.astro';
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { whatsappLink } from '../config/business';
 
-const services = [
+interface Service {
+	title: string;
+	description: string;
+	whatsappMessage: string;
+	image?: ImageMetadata;
+}
+
+// Titles kept in sentence case here; the template renders them uppercase.
+// Copy and WhatsApp messages are approved verbatim, do not rewrite them.
+const services: Service[] = [
 	{
-		title: "Pailas Ganaderas",
-		description: "¿Necesita transportar agua para su ganado? Fabricamos pailas a la medida de su camión o pick-up, con lámina gruesa para que le dure años.",
-		icon: "lucide:droplets",
-		whatsappMessage: "Hola, necesito una paila ganadera. ¿Me puede dar precio?"
+		title: 'Pailas ganaderas',
+		description:
+			'¿Necesita transportar agua para su ganado? Fabricamos pailas a la medida de su camión o pick-up, con lámina gruesa para que le dure años.',
+		whatsappMessage: 'Hola, necesito una paila ganadera. ¿Me puede dar precio?',
 	},
 	{
-		title: "Maquinaria Agrícola",
-		description: "¿Picadora parada, forrajera dañada o molino que no muele? Tráigala y la dejamos funcionando. Reparamos todo tipo de equipo de campo.",
-		icon: "lucide:settings",
-		whatsappMessage: "Hola, necesito reparar maquinaria agrícola. ¿Puedo llevarla al taller?"
+		title: 'Maquinaria agrícola',
+		description:
+			'¿Picadora parada, forrajera dañada o molino que no muele? Tráigala y la dejamos funcionando. Reparamos todo tipo de equipo de campo.',
+		whatsappMessage: 'Hola, necesito reparar maquinaria agrícola. ¿Puedo llevarla al taller?',
 	},
 	{
-		title: "Soldadura de Arco",
-		description: "Desde portones hasta estructuras pesadas: soldamos hierro y acero con arco eléctrico. Uniones fuertes que no se quiebran.",
-		icon: "lucide:flame",
-		whatsappMessage: "Hola, necesito un trabajo de soldadura. ¿Me puede cotizar?"
+		title: 'Soldadura de arco',
+		description:
+			'Desde portones hasta estructuras pesadas: soldamos hierro y acero con arco eléctrico. Uniones fuertes que no se quiebran.',
+		whatsappMessage: 'Hola, necesito un trabajo de soldadura. ¿Me puede cotizar?',
 	},
 	{
-		title: "Techados Metálicos",
-		description: "¿Techo con goteras o necesita uno nuevo? Construimos y reparamos techos para casas, bodegas, establos y galeras.",
-		icon: "lucide:warehouse",
-		whatsappMessage: "Hola, necesito cotizar un techado metálico."
+		title: 'Techados metálicos',
+		description:
+			'¿Techo con goteras o necesita uno nuevo? Construimos y reparamos techos para casas, bodegas, establos y galeras.',
+		whatsappMessage: 'Hola, necesito cotizar un techado metálico.',
 	},
 	{
-		title: "Básculas y Romanas",
-		description: "Si su báscula no pesa bien, la reparamos y calibramos. Servicio para uso ganadero, agrícola y comercial.",
-		icon: "lucide:scale",
-		whatsappMessage: "Hola, necesito reparar una báscula/romana. ¿Tienen disponibilidad?"
-	}
+		title: 'Básculas y romanas',
+		description:
+			'Si su báscula no pesa bien, la reparamos y calibramos. Servicio para uso ganadero, agrícola y comercial.',
+		whatsappMessage: 'Hola, necesito reparar una báscula/romana. ¿Tienen disponibilidad?',
+	},
 ];
 ---
 
-<section id="servicios" class="scroll-mt-(--header-h) py-20 md:py-28 px-4 bg-charcoal metal-texture">
-	<div class="max-w-6xl mx-auto">
-		<div class="text-center mb-12">
-			<h2 class="font-heading text-3xl md:text-4xl font-bold text-smoke mb-4 gsap-hidden">
-				NUESTROS <span class="text-welding-orange">SERVICIOS</span>
-			</h2>
-			<p class="text-ash max-w-xl mx-auto text-lg">
-				Lo que necesite en soldadura, lo hacemos, y lo hacemos bien
-			</p>
-			<div class="w-24 h-1 bg-welding-orange mx-auto mt-4 rounded-full gsap-hidden"></div>
-		</div>
-
-		<!-- 2-column grid: first 4 cards, then 5th card spanning full or centered -->
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="services-grid">
-			{services.slice(0, 4).map((service) => (
-				<div class="gsap-hidden">
-					<ServiceCard
-						title={service.title}
-						description={service.description}
-						icon={service.icon}
-						whatsappMessage={service.whatsappMessage}
-					/>
-				</div>
-			))}
-			<!-- 5th card centered on its own row -->
-			<div class="md:col-span-2 md:max-w-lg md:mx-auto gsap-hidden">
-				<ServiceCard
-					title={services[4].title}
-					description={services[4].description}
-					icon={services[4].icon}
-					whatsappMessage={services[4].whatsappMessage}
-				/>
-			</div>
-		</div>
+<section id="servicios" class="scroll-mt-(--header-h) bg-charcoal px-5 py-16 sm:px-8 lg:px-10 lg:py-24" aria-labelledby="servicios-title">
+	<div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8" data-services-heading>
+		<h2
+			id="servicios-title"
+			class="font-heading text-[clamp(3.5rem,12vw,8rem)] font-black uppercase leading-[0.85] text-smoke lg:col-span-7"
+		>
+			Servicios
+		</h2>
+		<p class="max-w-prose font-body text-lg text-smoke/75 lg:col-span-5 lg:self-end">
+			Lo que necesite en soldadura, lo hacemos, y lo hacemos bien.
+		</p>
 	</div>
+
+	<ul class="mt-12 lg:mt-16" data-services-list aria-label="Lista de servicios">
+		{services.map((service) => (
+			<li class="group grid gap-4 border-t border-smoke/15 py-6 last:border-b lg:grid-cols-12 lg:items-baseline lg:gap-8 lg:py-8">
+				{service.image && (
+					<figure class="lg:col-span-3">
+						<Image
+							src={service.image}
+							alt=""
+							class="aspect-[4/3] w-full object-cover"
+							widths={[480, 720]}
+							sizes="(min-width: 1024px) 25vw, 100vw"
+							format="webp"
+							quality={70}
+						/>
+					</figure>
+				)}
+				<h3 class="font-heading text-3xl font-extrabold uppercase text-smoke transition-colors duration-200 group-hover:text-welding-orange lg:col-span-4 lg:text-4xl">
+					{service.title}
+				</h3>
+				<p class={`max-w-prose font-body text-base text-smoke/80 lg:text-lg ${service.image ? 'lg:col-span-3' : 'lg:col-span-6'}`}>
+					{service.description}
+				</p>
+				<a
+					href={whatsappLink(service.whatsappMessage)}
+					target="_blank"
+					rel="noopener"
+					aria-label={`Cotizar ${service.title} por WhatsApp`}
+					class="inline-flex h-11 items-center justify-self-start gap-2 rounded border border-smoke/25 px-4 font-heading text-base font-extrabold uppercase tracking-wide text-smoke transition-colors duration-200 hover:border-[#25D366] hover:text-[#25D366] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-yellow lg:col-span-2 lg:justify-self-end"
+				>
+					<Icon name="lucide:message-circle" class="h-5 w-5" aria-hidden="true" />
+					Cotizar
+				</a>
+			</li>
+		))}
+	</ul>
+
+	<p
+		class="mt-16 max-w-5xl text-balance font-heading text-[clamp(2.25rem,7vw,6rem)] font-black uppercase leading-[0.9] text-welding-orange lg:mt-24"
+		data-services-closing
+	>
+		Si no queda bien, no sale del taller.
+	</p>
 </section>
 
 <script>
-	import {
-		gsap, reveal, isReducedMotion, animateSectionTitle,
-		EASE, DURATION, STAGGER, defaultScrollTrigger,
-	} from '../scripts/gsap-init';
+	import { gsap, ScrollTrigger, isReducedMotion, EASE } from '../scripts/gsap-init';
 
 	function initServicesAnimation() {
-		const grid = document.querySelector('#services-grid');
-		if (!grid) return;
+		const heading = document.querySelector<HTMLElement>('[data-services-heading]');
+		const list = document.querySelector<HTMLElement>('[data-services-list]');
+		const rows = list ? Array.from(list.querySelectorAll<HTMLElement>(':scope > li')) : [];
+		const closing = document.querySelector<HTMLElement>('[data-services-closing]');
 
-		const cards = grid.querySelectorAll(':scope > div');
-		if (!cards.length) return;
+		const targets = [heading, ...rows, closing].filter(Boolean) as HTMLElement[];
+		if (!targets.length) return;
 
-		// Section title animation
-		animateSectionTitle(
-			'#servicios .text-center h2',
-			'#servicios .text-center .w-24'
-		);
+		// Resting state must stay fully visible if the timeline stalls; only
+		// transform/opacity/clip-path are touched so a failed animation still
+		// leaves readable, clickable content.
+		const forceVisible = () => {
+			gsap.set(targets, { clearProps: 'all' });
+		};
 
-		// Reveal cards before animating
-		reveal(cards);
+		if (isReducedMotion()) return;
 
-		if (isReducedMotion()) {
-			gsap.from(cards, {
-				opacity: 0,
-				duration: 0.3,
-				stagger: 0.05,
-				scrollTrigger: {
-					trigger: grid,
-					start: 'top 80%',
-					toggleActions: 'play none none reverse',
-				},
-			});
-			return;
-		}
+		try {
+			if (heading) {
+				gsap.from(heading, {
+					y: 32,
+					opacity: 0,
+					duration: 0.6,
+					ease: EASE.entrance,
+					scrollTrigger: { trigger: heading, start: 'top 80%', once: true },
+				});
+			}
 
-		const isMobile = window.matchMedia('(max-width: 767px)').matches;
+			if (rows.length) {
+				gsap.from(rows, {
+					y: 24,
+					opacity: 0,
+					duration: 0.6,
+					stagger: 0.08,
+					ease: EASE.entrance,
+					scrollTrigger: { trigger: list, start: 'top 80%', once: true },
+				});
+			}
 
-		if (isMobile) {
-			gsap.from(cards, {
-				y: 30,
-				opacity: 0,
-				duration: DURATION.default,
-				stagger: STAGGER.default,
-				ease: EASE.entrance,
-				scrollTrigger: {
-					trigger: grid,
-					start: 'top 80%',
-					toggleActions: 'play none none reverse',
-				},
-			});
-		} else {
-			gsap.from(cards, {
-				rotateX: 15,
-				y: 60,
-				opacity: 0,
-				duration: DURATION.default,
-				stagger: STAGGER.cards,
-				ease: EASE.entrance,
-				transformPerspective: 800,
-				transformOrigin: 'center bottom',
-				scrollTrigger: {
-					trigger: grid,
-					start: 'top 80%',
-					toggleActions: 'play none none reverse',
-				},
-			});
+			if (closing) {
+				gsap.from(closing, {
+					clipPath: 'inset(0 100% 0 0)',
+					duration: 0.8,
+					ease: 'expo.out',
+					scrollTrigger: { trigger: closing, start: 'top 80%', once: true },
+				});
+			}
+		} catch {
+			forceVisible();
 		}
 	}
 
