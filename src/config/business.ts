@@ -7,6 +7,8 @@ export const whatsappNumber = "50499505549"; // wa.me path segment (country code
 
 export const defaultWhatsappMessage = "Hola, vi su página y quiero más información.";
 
+export const mapsLink = "https://maps.app.goo.gl/7FSxQtjbjdvgrZr77";
+
 /**
  * Build a wa.me link with an optional prefilled message.
  * @param message text to prefill in WhatsApp (defaults to the greeting)

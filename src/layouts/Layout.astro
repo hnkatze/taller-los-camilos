@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import { getImage } from 'astro:assets';
-import { phoneTel, phoneDisplay } from '../config/business';
-import { heroPhoto } from '../config/media';
+import { phoneTel, phoneDisplay, mapsLink } from '../config/business';
+import { heroPhoto, photos } from '../config/media';
 
 interface Props {
 	title?: string;
@@ -12,20 +12,34 @@ interface Props {
 
 const {
 	title = "Taller Los Camilos - Soldadura Profesional en Bonito Oriental, Honduras",
-	description = `Taller de soldadura en Bonito Oriental, Colón, Honduras. Especialistas en pailas ganaderas, reparación de maquinaria agrícola, soldadura de arco eléctrico, techados y básculas. Llámenos: ${phoneDisplay}`
+	description = "Taller de soldadura en Bonito Oriental, Colón: pailas ganaderas, techados metálicos, maquinaria agrícola y básculas. Escríbanos por WhatsApp."
 } = Astro.props;
 
 // SEO Data
-const siteUrl = "https://tallerloscamilos.com"; // Cambiar cuando tengas dominio
+const siteUrl = Astro.site!.href.replace(/\/$/, '');
 const siteName = "Taller Los Camilos";
-// Social preview: same photo as the hero, resized for OG (1200px wide, JPEG for crawler compatibility)
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+// Social preview: same photo as the hero, resized for OG (1200x630, JPEG for crawler compatibility)
 const ogImageOptimized = await getImage({
 	src: heroPhoto.src,
 	width: 1200,
-	height: Math.round((1200 / heroPhoto.width) * heroPhoto.height),
-	format: "jpg"
+	height: 630,
+	fit: "cover",
+	format: "jpg",
+	quality: 80
 });
 const ogImage = new URL(ogImageOptimized.src, siteUrl).href;
+
+// Extra work photos referenced by the LocalBusiness JSON-LD `image` array.
+function proportionalHeight(photo: { width: number; height: number }, width: number): number {
+	return Math.round((width / photo.width) * photo.height);
+}
+const [pailaCamionLargoImage, techoImage, basculaImage] = await Promise.all([
+	getImage({ src: photos.pailaCamionLargo.src, width: 1200, height: proportionalHeight(photos.pailaCamionLargo, 1200), format: "jpg" }),
+	getImage({ src: photos.techo.src, width: 1200, height: proportionalHeight(photos.techo, 1200), format: "jpg" }),
+	getImage({ src: photos.bascula.src, width: 1200, height: proportionalHeight(photos.bascula, 1200), format: "jpg" })
+]);
 
 // Schema.org LocalBusiness JSON-LD
 const schemaData = {
@@ -33,7 +47,7 @@ const schemaData = {
 	"@type": "LocalBusiness",
 	"name": siteName,
 	"description": description,
-	"url": siteUrl,
+	"url": `${siteUrl}/`,
 	"telephone": phoneTel,
 	"address": {
 		"@type": "PostalAddress",
@@ -46,14 +60,47 @@ const schemaData = {
 		"latitude": "15.7461602",
 		"longitude": "-85.7247553"
 	},
-	"openingHours": ["Mo-Fr 07:00-12:00", "Mo-Fr 13:00-16:00", "Sa 07:00-12:00"],
-	"priceRange": "$$",
-	"image": ogImage,
-	"sameAs": [],
-	"serviceArea": {
-		"@type": "Place",
-		"name": "Colón, Honduras"
-	},
+	"openingHoursSpecification": [
+		{
+			"@type": "OpeningHoursSpecification",
+			"dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+			"opens": "07:00",
+			"closes": "12:00"
+		},
+		{
+			"@type": "OpeningHoursSpecification",
+			"dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+			"opens": "13:00",
+			"closes": "16:00"
+		},
+		{
+			"@type": "OpeningHoursSpecification",
+			"dayOfWeek": "Saturday",
+			"opens": "07:00",
+			"closes": "12:00"
+		}
+	],
+	"hasMap": mapsLink,
+	"areaServed": [
+		{
+			"@type": "AdministrativeArea",
+			"name": "Colón, Honduras"
+		}
+	],
+	"image": [
+		ogImage,
+		new URL(pailaCamionLargoImage.src, siteUrl).href,
+		new URL(techoImage.src, siteUrl).href,
+		new URL(basculaImage.src, siteUrl).href
+	],
+	"contactPoint": [
+		{
+			"@type": "ContactPoint",
+			"telephone": phoneTel,
+			"contactType": "customer service",
+			"availableLanguage": "es"
+		}
+	],
 	"hasOfferCatalog": {
 		"@type": "OfferCatalog",
 		"name": "Servicios de Soldadura",
@@ -63,7 +110,7 @@ const schemaData = {
 				"itemOffered": {
 					"@type": "Service",
 					"name": "Pailas Ganaderas",
-					"description": "Fabricación y reparación de pailas ganaderas para carros y camiones"
+					"description": "Fabricación de pailas ganaderas a la medida para carros y camiones"
 				}
 			},
 			{
@@ -103,7 +150,7 @@ const schemaData = {
 };
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es-HN">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -117,30 +164,32 @@ const schemaData = {
 
 		<!-- Primary Meta Tags -->
 		<title>{title}</title>
-		<meta name="title" content={title} />
 		<meta name="description" content={description} />
-		<meta name="keywords" content="soldadura, pailas ganaderas, taller soldadura Honduras, Bonito Oriental, maquinaria agrícola, techados metálicos, básculas, romanas, soldadura arco eléctrico, Colón Honduras" />
-		<meta name="author" content={siteName} />
 		<meta name="robots" content="index, follow" />
-		<meta name="language" content="Spanish" />
 		<meta name="geo.region" content="HN-CL" />
 		<meta name="geo.placename" content="Bonito Oriental" />
 
 		<!-- Canonical URL -->
-		<link rel="canonical" href={siteUrl} />
+		<link rel="canonical" href={canonicalUrl} />
+
+		<!-- Sitemap -->
+		<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
 		<!-- Open Graph / Facebook / WhatsApp -->
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={siteUrl} />
+		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={heroPhoto.alt} />
 		<meta property="og:locale" content="es_HN" />
 		<meta property="og:site_name" content={siteName} />
 
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:url" content={siteUrl} />
+		<meta name="twitter:url" content={canonicalUrl} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
