@@ -20,36 +20,36 @@ const services = [
 ];
 ---
 
-<section id="hero" class="relative bg-charcoal pt-(--header-h) lg:min-h-svh" aria-labelledby="hero-title">
+<section id="hero" class="relative bg-charcoal pt-(--header-h) lg:h-svh lg:min-h-[40rem] lg:overflow-hidden" aria-labelledby="hero-title">
 	<!-- Faint structural grid, a background texture rather than decoration that competes with the type -->
 	<div class="steel-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-	<div class="relative mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-12 lg:py-20">
+	<div class="relative px-5 py-10 sm:px-8 lg:flex lg:h-full lg:flex-col lg:px-10 lg:pt-8 lg:pb-20">
 		<h1
 			id="hero-title"
-			class="text-[clamp(4.25rem,17vw,15rem)] font-heading font-black uppercase leading-[0.82] tracking-[-0.01em] text-smoke"
+			class="text-[clamp(4rem,min(20.5vw,30svh),26rem)] font-heading font-black uppercase leading-[0.82] tracking-[-0.01em] text-smoke"
 		>
 			<span class="block overflow-hidden">{heroLine1Chars.map((char) => (
 				<span class="hero-char inline-block">{char}</span>
 			))}</span>
 			<span
-				class="block text-[clamp(2rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] text-welding-orange"
+				class="block text-[clamp(1.75rem,min(7.5vw,9svh),9rem)] font-extrabold leading-[0.9] text-welding-orange"
 				data-hero-row2
 			>
 				Y ESTRUCTURAS METÁLICAS
 			</span>
 		</h1>
 
-		<div class="mt-6 h-0.5 w-full origin-left bg-welding-orange lg:mt-8" data-hero-rule aria-hidden="true"></div>
+		<div class="mt-6 h-0.5 w-full origin-left bg-welding-orange lg:mt-5" data-hero-rule aria-hidden="true"></div>
 
-		<p class="mt-4 max-w-2xl font-body text-lg text-smoke/85 md:text-xl" data-hero-reveal>
+		<p class="mt-4 max-w-2xl font-body text-lg text-smoke/85 md:text-xl lg:mt-3 lg:text-lg" data-hero-reveal>
 			Taller familiar en Bonito Oriental, Colón. Más de 15 años fabricando y reparando lo que el campo usa todos los días.
 		</p>
 
-		<div class="mt-10 flex flex-col gap-10 lg:mt-14 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
+		<div class="mt-10 flex flex-col gap-10 lg:mt-6 lg:min-h-0 lg:flex-1 lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-10">
 			<!-- Services + CTAs: left on desktop, second on mobile (photo leads) -->
-			<div class="order-2 lg:order-1 lg:col-span-6">
-				<ul class="flex flex-col gap-3" aria-label="Servicios principales">
+			<div class="order-2 lg:order-1 lg:col-span-6 lg:flex lg:flex-col lg:justify-between">
+				<ul class="flex flex-col gap-3 lg:gap-2" aria-label="Servicios principales">
 					{services.map((service) => (
 						<li class="flex items-center gap-3 font-body text-base text-smoke/90 md:text-lg" data-hero-reveal>
 							<span class="h-1.5 w-1.5 shrink-0 bg-welding-orange" aria-hidden="true"></span>
@@ -80,7 +80,7 @@ const services = [
 			</div>
 
 			<!-- Photo: material block with an industrial hazard edge, leads on mobile -->
-			<figure class="relative order-1 aspect-[16/10] overflow-hidden lg:order-2 lg:col-span-6" data-hero-photo>
+			<figure class="relative order-1 aspect-[16/10] overflow-hidden lg:order-2 lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-0" data-hero-photo>
 				<div
 					class="absolute inset-x-0 top-0 z-10 h-2.5 origin-left bg-[repeating-linear-gradient(135deg,var(--color-welding-orange)_0_14px,var(--color-charcoal)_14px_28px)]"
 					data-hero-hazard
@@ -105,9 +105,9 @@ const services = [
 	</div>
 
 	<!-- Scroll cue, desktop only: a slow pulsing line guiding the visitor further down -->
-	<div class="absolute inset-x-0 bottom-6 hidden flex-col items-center gap-3 font-body text-xs uppercase tracking-widest text-ash lg:flex">
+	<div class="absolute inset-x-0 bottom-5 hidden flex-col items-center gap-2 font-body text-xs uppercase tracking-widest text-ash lg:flex">
 		<span>Desliza</span>
-		<span class="h-10 w-px origin-top bg-ash/50" data-hero-scroll-line aria-hidden="true"></span>
+		<span class="h-6 w-px origin-top bg-ash/50" data-hero-scroll-line aria-hidden="true"></span>
 	</div>
 </section>
 
