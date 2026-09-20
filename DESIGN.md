@@ -124,6 +124,131 @@ slow rural connections. Primary action: WhatsApp.
 - GSAP: `gsap.from()` on a visible DOM, `try/catch`, and a `forceVisible`
   backstop (timeline complete + timeout).
 
+## Type hierarchy
+
+Named steps; use these, not ad hoc sizes. Display is Big Shoulders Display,
+everything else Barlow.
+
+| Step | Use | Size | Weight | Leading | Case |
+|---|---|---|---|---|---|
+| display-hero | hero word | `clamp(3rem, min(23.5cqi, 30svh), 26rem)` | 900 | 0.82 | upper |
+| display-xl | section title | `clamp(3.5rem, 12vw, 8rem)` | 900 | 0.85 | upper |
+| display-lg | closing statements | `clamp(2.25rem, 7vw, 6rem)` | 900 | 0.9 | upper |
+| display-md | hero row 2 | `clamp(1.75rem, min(7.5vw, 9svh), 9rem)` | 800 | 0.9 | upper |
+| title | list row title | `text-3xl lg:text-4xl` | 800 | 1.0 | upper |
+| statement | section intro, hero subtitle | `text-2xl lg:text-3xl` | 600 | 1.2 | sentence |
+| body-lg | descriptions | `text-lg` | 400 | 1.6 | sentence |
+| body | default | `text-base` | 400 | 1.5 | sentence |
+| label | nav, buttons | `text-sm`/`text-base` | 800 (heading) or 500 (body) | 1 | upper (buttons, nav) |
+| caption | photo captions, meta | `text-xs`/`text-sm` | 500 | 1.4 | sentence |
+
+## Shapes
+
+- Radius scale: `rounded` (4px) for every button, pill, chip and caption.
+  `rounded-full` only for the floating WhatsApp bubble and dot markers.
+  Nothing else: no `rounded-lg`, `rounded-xl`, `rounded-2xl`. Squared edges
+  are the machined look; soft corners read as consumer app.
+- Photos are rectangles, no radius. Their only ornament is the hazard strip.
+- Hairlines: `border-smoke/15` (list rows), `border-smoke/25` (ghost buttons),
+  `border-smoke/10` (header edge). Never thicker than 1px except the orange
+  rule (`h-0.5`).
+
+## Components
+
+- **top-nav**: fixed, `h-(--header-h)` (56px), `bg-charcoal/95 backdrop-blur-md`,
+  `border-b border-smoke/10`; logo mark + wordmark (display, 800, `text-xl`);
+  links `label` in `ash`, active/hover `smoke`; right action `button-whatsapp`
+  at `h-9`. Phone: logo + 44px hamburger; menu is a sibling of `<header>`,
+  never a child (backdrop-filter clips fixed children).
+- **section-header**: 12-col grid, `display-xl` title `lg:col-span-6`,
+  `statement` `lg:col-span-5 lg:col-start-8`, both `lg:self-end`.
+- **service-row**: `border-t border-smoke/15 last:border-b`, `py-6 lg:py-7`,
+  `title` + `body-lg` (`max-w-prose`) + `button-pill`. Active or hover turns
+  the title `welding-orange` (200ms).
+- **media-panel**: `lg:sticky lg:top-[calc(var(--header-h)+2rem)]`,
+  `aspect-[4/3] lg:aspect-[4/5]`, `bg-steel`, stacked images crossfading
+  300ms, `hazard-strip` on top, `caption` below naming the active item.
+- **hazard-strip**: `h-2.5` top edge,
+  `repeating-linear-gradient(135deg, welding-orange 0 14px, charcoal 14px 28px)`.
+  The one signature ornament; use it only on photos.
+- **rule**: `h-0.5 w-full bg-welding-orange`, drawn once under a display block.
+- **button-whatsapp** (primary): `bg-[#25D366] text-charcoal`, hover `#1da851`,
+  `label` 800 upper, `px-7 py-4` (hero) or `h-9 px-4` (nav), `rounded`,
+  `lucide:message-circle` icon, prefilled `whatsappLink(message)`.
+- **button-ghost** (secondary): `border border-smoke/25 text-smoke`, hover
+  `border-welding-orange text-welding-orange`, same padding and `rounded`.
+- **button-pill** (inline action): `h-11 px-4 rounded border border-smoke/25`,
+  hover to WhatsApp green when it opens WhatsApp.
+- **action-bar** (phone): fixed bottom, two equal halves (call / WhatsApp),
+  `h-(--action-bar-h)` + `env(safe-area-inset-bottom)`, hidden from `md`.
+- Focus for every control: `focus-visible:outline-2 focus-visible:outline-offset-2
+  focus-visible:outline-forge-yellow`.
+
+## Band rhythm
+
+Read the page as a sequence of bands. Never two text-only bands in a row.
+Target: hero (type + photo) → services (list + sticky photo) → trabajos (photo
+grid) → promise/why (statement + photo) → location/contact (map + details)
+→ footer. Every band changes the dominant material (type, photo, map) from
+the one before it. Empty space stays plain charcoal: no atmosphere, no glow.
+
+## Do and Don't
+
+Do
+- Let one photo per band do the work; copy sits beside or under it in
+  tightly aligned columns.
+- Uppercase display, 800–900. Sentence-case everything that is read as prose.
+- Name the trade and the place in words the customer uses (paila, techado,
+  romana, Bonito Oriental), never abstractions.
+- Prefill every WhatsApp link with the specific job it comes from.
+- Measure before reporting: heights, overflow, target sizes, reduced motion.
+
+Don't
+- Don't center a section title with a decorative bar under it.
+- Don't render identical icon-heading-text cards, stat strips with big
+  numbers, or numbered eyebrows.
+- Don't add backgrounds: grids, textures, gradients, glass.
+- Don't leave a column shorter than its sibling by more than a line; give it
+  the media or merge the columns.
+- Don't invent facts, captions or claims the owner has not confirmed.
+- Don't use bounce, elastic or entrance animations gated on a class.
+
+## Section grammar
+
+Derived from the approved references (focused-template.webflow.io,
+glideapps.com). Every section below the hero follows this, no exceptions.
+
+1. **Header row, two columns.** 12-col grid: display title on the left
+   (`lg:col-span-6`), statement or intro on the right (`lg:col-span-5
+   lg:col-start-8`), both `lg:self-end`. A title never sits alone with empty
+   space beside it; an intro never sits alone under a title.
+2. **Body row fills the width.** Media, or list + media. No column ends more
+   than one line before its sibling; when one side is short, it gets the media
+   (or a sticky panel), never air.
+3. **Lists pair with media.** List on one side, a sticky media panel on the
+   other (`lg:sticky lg:top-[calc(var(--header-h)+2rem)]`) that reacts to the
+   active item: hover on pointer devices, scroll position otherwise. On phones
+   the panel becomes one static image above the list.
+4. **Every section pays off with an image.** At least one half-width or
+   full-width photo or visual per section. A text-only section is unfinished.
+5. **Three scale levels, always the same.** Display `clamp(3.5rem, 12vw, 8rem)`,
+   statement `text-2xl lg:text-3xl`, body `text-base lg:text-lg`. Row titles
+   inside a list use `text-3xl lg:text-4xl`.
+6. **System whitespace only.** Header row to body row `mt-12 lg:mt-16`;
+   section padding `py-16 lg:py-28`; inside a group `gap-2`–`gap-4`. Any other
+   gap is a bug.
+
+## Motion grammar
+
+- One entrance per section, scroll-triggered once: title reveal (clip or rise)
+  then body stagger (`y: 24`, 0.6s, stagger 0.08).
+- One interaction per section that answers the user: active list item swaps the
+  media panel (crossfade 300ms), hover turns the title orange and nudges the
+  arrow.
+- At most one scroll-linked effect per screen (parallax, sticky panel, pinned
+  title). Never stack them.
+- Everything above respects `prefers-reduced-motion` and the GSAP backstop.
+
 ## Verification before "done"
 
 1. `npm run build` passes.
