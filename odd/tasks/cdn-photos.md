@@ -29,15 +29,15 @@ cattle transport body/rack for trucks and pickups.
 
 ## Tasks
 
-- [ ] T1 `astro.config.mjs`: `image.remotePatterns` for `cdn.flujoo.dev`.
+- [x] T1 `astro.config.mjs`: `image.remotePatterns` for `cdn.flujoo.dev`.
       `src/config/media.ts`: CDN base, `photos` map with url, width, height,
       caption/alt, and per-service + hero selections. Route: delegated with T2.
-- [ ] T2 Hero photo → `pailacamiondelado`; Services panel → one photo per
+- [x] T2 Hero photo → `pailacamiondelado`; Services panel → one photo per
       service (pailas: pailacamiondelado, maquinaria: remolquedepicadora,
       soldadura: porton, techados: Techo, básculas: bascula), captions and
       alts from media.ts. Route: delegated writer. Check: build, image
       requests resolve to `/_astro/*.webp`, screenshots.
-- [ ] T3 Trabajos (Gallery) rebuilt per DESIGN.md section grammar with all
+- [x] T3 Trabajos (Gallery) rebuilt per DESIGN.md section grammar with all
       ten photos and their captions; keep a keyboard-accessible lightbox.
       Route: delegated writer. Check: build, screenshots, keyboard test.
 - [ ] T4 Owner review; CDN file rename without space (owner side, optional).
@@ -51,11 +51,11 @@ cattle transport body/rack for trucks and pickups.
 
 ## Progress
 
-- T1: pending
-- T2: pending
-- T3: pending
-- T4: pending
+- T1: done. remotePatterns + media.ts; 65 WebP files generated, 0 runtime requests to the CDN (performance entries checked in browser).
+- T2: done. Owner chose the long paila (pailacamionvarios pies) for the hero. Hero 1024w WebP is ~134 KB (busy photo; desktop-only, phones get the 1px gif). Services panel swaps photo + caption per active row.
+- T3: done. 10 photos, lg rows fixed at 20rem so cells in a row share height; portrait and last photo span 2 rows; phone captions clamped to 2 lines; lightbox verified: opens on click, Escape closes, focus returns to the button.
+- T4: owner review pending; CDN filename with a space still to rename (optional).
 
 ## Evidence
 
-(commits recorded per task)
+- T1-T3: `3ef9d3f` feat(media): serve the owner's CDN photos… (writer `photos-writer`, sonnet; parent fixed grid row heights, figure markup, captions, hero choice)
