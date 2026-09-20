@@ -2,13 +2,13 @@
 import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
 import { whatsappLink } from '../config/business';
-// Placeholder until the owner's CDN photos arrive; one photo per service then.
-import placeholderImg from '../assets/hero-taller.jpg';
+import { servicePhotos, type Photo } from '../config/media';
 
 interface Service {
 	title: string;
 	description: string;
 	whatsappMessage: string;
+	photo: Photo;
 }
 
 // Titles kept in sentence case here; the template renders them uppercase.
@@ -19,30 +19,35 @@ const services: Service[] = [
 		description:
 			'¿Necesita transportar agua para su ganado? Fabricamos pailas a la medida de su camión o pick-up, con lámina gruesa para que le dure años.',
 		whatsappMessage: 'Hola, necesito una paila ganadera. ¿Me puede dar precio?',
+		photo: servicePhotos.pailas,
 	},
 	{
 		title: 'Maquinaria agrícola',
 		description:
 			'¿Picadora parada, forrajera dañada o molino que no muele? Tráigala y la dejamos funcionando. Reparamos todo tipo de equipo de campo.',
 		whatsappMessage: 'Hola, necesito reparar maquinaria agrícola. ¿Puedo llevarla al taller?',
+		photo: servicePhotos.maquinaria,
 	},
 	{
 		title: 'Soldadura de arco',
 		description:
 			'Desde portones hasta estructuras pesadas: soldamos hierro y acero con arco eléctrico. Uniones fuertes que no se quiebran.',
 		whatsappMessage: 'Hola, necesito un trabajo de soldadura. ¿Me puede cotizar?',
+		photo: servicePhotos.soldadura,
 	},
 	{
 		title: 'Techados metálicos',
 		description:
 			'¿Techo con goteras o necesita uno nuevo? Construimos y reparamos techos para casas, bodegas, establos y galeras.',
 		whatsappMessage: 'Hola, necesito cotizar un techado metálico.',
+		photo: servicePhotos.techados,
 	},
 	{
 		title: 'Básculas y romanas',
 		description:
 			'Si su báscula no pesa bien, la reparamos y calibramos. Servicio para uso ganadero, agrícola y comercial.',
 		whatsappMessage: 'Hola, necesito reparar una báscula/romana. ¿Tienen disponibilidad?',
+		photo: servicePhotos.basculas,
 	},
 ];
 ---
@@ -78,20 +83,24 @@ const services: Service[] = [
 				></div>
 				{services.map((service, index) => (
 					<Image
-						src={placeholderImg}
-						alt="Techado metálico, trabajo del taller"
+						src={service.photo.src}
+						width={service.photo.width}
+						height={service.photo.height}
+						alt={service.photo.alt}
 						data-service-image={index}
-						class={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+						data-caption={service.photo.caption}
+						class={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ease-out motion-reduce:transition-none ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
 						widths={[640, 960, 1280]}
 						sizes="(min-width: 1024px) 50vw, 100vw"
 						format="webp"
 						quality={72}
 						loading="lazy"
+						decoding="async"
 					/>
 				))}
 			</div>
 			<figcaption data-services-caption class="mt-3 font-body text-sm text-ash">
-				{services[0].title}
+				{services[0].photo.caption}
 			</figcaption>
 		</figure>
 
@@ -143,7 +152,7 @@ const services: Service[] = [
 		const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-service-row]'));
 		const images = Array.from(document.querySelectorAll<HTMLElement>('[data-service-image]'));
 		const caption = document.querySelector<HTMLElement>('[data-services-caption]');
-		const titles = rows.map((row) => row.querySelector('h3')?.textContent?.trim() ?? '');
+		const captions = images.map((img) => img.dataset.caption ?? '');
 
 		if (!rows.length) return;
 
@@ -159,8 +168,8 @@ const services: Service[] = [
 				img.classList.toggle('opacity-100', i === index);
 				img.classList.toggle('opacity-0', i !== index);
 			});
-			if (caption && titles[index]) {
-				caption.textContent = titles[index];
+			if (caption && captions[index]) {
+				caption.textContent = captions[index];
 			}
 		}
 

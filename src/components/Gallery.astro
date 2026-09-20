@@ -1,333 +1,227 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { Image, getImage } from 'astro:assets';
+import { photos, trabajos } from '../config/media';
 
-const phone = "99505549";
-const whatsappLink = `https://wa.me/504${phone}`;
-
-const images = [
-	{
-		src: "https://i.postimg.cc/Nj7pQQ5t/Imagen-de-i-OS.jpg",
-		alt: "Paila ganadera de 500 galones fabricada en acero - Taller Los Camilos",
-		label: "Paila ganadera 500 galones",
-		featured: true,
-	},
-	{
-		src: "https://i.postimg.cc/T3qCTTpT/Imagen-de-i-OS-(1).jpg",
-		alt: "Techado metálico residencial con estructura de acero - Taller Los Camilos",
-		label: "Techado metálico residencial",
-		featured: false,
-	},
-	{
-		src: "https://i.postimg.cc/2SF2CCVp/Imagen-de-i-OS-(2).jpg",
-		alt: "Estructura metálica para corral ganadero - Taller Los Camilos",
-		label: "Estructura para corral ganadero",
-		featured: false,
-	},
-	{
-		src: "https://i.postimg.cc/nct0Qs81/1.jpg",
-		alt: "Reparación de maquinaria agrícola con soldadura de arco - Taller Los Camilos",
-		label: "Reparación de maquinaria agrícola",
-		featured: true,
-	},
-	{
-		src: "https://i.postimg.cc/CLHJCFYN/2.jpg",
-		alt: "Portón de hierro forjado para finca - Taller Los Camilos",
-		label: "Portón de hierro para finca",
-		featured: false,
-	},
-	{
-		src: "https://i.postimg.cc/4NbwvJZQ/3.jpg",
-		alt: "Tanque de agua en acero galvanizado - Taller Los Camilos",
-		label: "Tanque de agua galvanizado",
-		featured: false,
-	},
-	{
-		src: "https://i.postimg.cc/wTcF56H5/4.jpg",
-		alt: "Báscula ganadera fabricada a medida - Taller Los Camilos",
-		label: "Báscula ganadera a medida",
-		featured: false,
-	},
-	{
-		src: "https://i.postimg.cc/X7cxKV3x/5.jpg",
-		alt: "Soldadura de arco en estructura metálica pesada - Taller Los Camilos",
-		label: "Soldadura en estructura pesada",
-		featured: true,
-	}
+// Desktop rhythm: column span (and row span for the portrait photo) per index,
+// modeled after the Focused reference's bento layout. Mobile stays a plain
+// two-column grid (see the `<ul>` classes below), so only `lg:` spans matter here.
+const spanClasses = [
+	'lg:col-span-7',
+	'lg:col-span-5',
+	'lg:col-span-4',
+	'lg:col-span-4 lg:row-span-2',
+	'lg:col-span-4',
+	'lg:col-span-4',
+	'lg:col-span-4',
+	'lg:col-span-5',
+	'lg:col-span-7',
+	'lg:col-span-12 lg:row-span-2',
 ];
+
+// `sizes` follows the same rhythm: how wide the cell renders at each span.
+const sizesList = [
+	'(min-width: 1024px) 58vw, 50vw',
+	'(min-width: 1024px) 42vw, 50vw',
+	'(min-width: 1024px) 33vw, 50vw',
+	'(min-width: 1024px) 33vw, 50vw',
+	'(min-width: 1024px) 33vw, 50vw',
+	'(min-width: 1024px) 33vw, 50vw',
+	'(min-width: 1024px) 33vw, 50vw',
+	'(min-width: 1024px) 42vw, 50vw',
+	'(min-width: 1024px) 58vw, 50vw',
+	'100vw',
+];
+
+// Every cell crops to 4/3 on phones. On lg the grid has fixed row heights, so
+// each image fills its cell and cells in one row always share the same height.
+const aspectClasses = trabajos.map(() => 'aspect-[4/3] lg:aspect-auto lg:h-full');
+
+const items = trabajos.map((key) => photos[key]);
+
+// Full-size optimized URLs for the lightbox, so it never falls back to the
+// raw CDN JPEG.
+const fullImages = await Promise.all(
+	items.map((photo) =>
+		getImage({ src: photo.src, width: photo.width, height: photo.height, format: 'webp', quality: 80 })
+	)
+);
 ---
 
-<section id="galeria" class="scroll-mt-(--header-h) py-20 md:py-28 px-4 bg-steel">
-	<div class="max-w-6xl mx-auto">
-		<!-- Heading: left-aligned, heading carries the section -->
-		<div class="mb-12 md:mb-16">
-			<h2 class="gsap-hidden font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-smoke">
-				Proyectos que hablan<br class="hidden sm:block" /> por sí mismos
-			</h2>
-		</div>
-
-		<!-- Bento grid -->
-		<div class="gallery-grid grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4" role="list">
-			{images.map((image, index) => {
-				const isFeatured = image.featured;
-				const spanClasses = isFeatured
-					? "col-span-2 row-span-2"
-					: "col-span-1 row-span-1";
-
-				return (
-					<button
-						type="button"
-						class:list={[
-							"gallery-item gsap-hidden group relative overflow-hidden rounded-xl bg-charcoal cursor-pointer focus-visible:ring-2 focus-visible:ring-welding-orange focus-visible:ring-offset-2 focus-visible:ring-offset-steel border-0 p-0",
-							spanClasses,
-							isFeatured ? "aspect-square" : "aspect-[4/3]",
-						]}
-						data-gallery-src={image.src}
-						data-gallery-alt={image.alt}
-						data-gallery-label={image.label}
-						aria-label={`Ver imagen: ${image.label}`}
-						role="listitem"
-					>
-						<img
-							src={image.src}
-							alt={image.alt}
-							class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-							loading="lazy"
-						/>
-					</button>
-				);
-			})}
-		</div>
-
-		<!-- CTA -->
-		<div class="gsap-hidden mt-10 md:mt-14 text-center">
-			<a
-				href={whatsappLink}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex items-center gap-3 bg-welding-orange hover:bg-welding-orange/90 text-charcoal font-heading font-bold text-lg py-4 px-8 rounded-lg transition-colors"
-			>
-				<Icon name="lucide:message-circle" class="w-5 h-5" />
-				<span>¿Quiere un proyecto similar? Contáctenos</span>
-			</a>
-		</div>
+<section id="galeria" class="scroll-mt-(--header-h) bg-steel px-5 py-16 sm:px-8 lg:px-10 lg:py-28" aria-labelledby="trabajos-title">
+	<div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+		<h2
+			id="trabajos-title"
+			data-trabajos-title
+			class="font-heading text-[clamp(3.5rem,12vw,8rem)] font-black uppercase leading-[0.85] text-smoke lg:col-span-6"
+		>
+			Trabajos
+		</h2>
+		<p
+			data-trabajos-reveal
+			class="text-balance font-body text-2xl leading-snug text-smoke/85 lg:col-span-5 lg:col-start-8 lg:text-3xl"
+		>
+			Fotos de trabajos entregados en Bonito Oriental y la región. Lo que ve es lo que hacemos.
+		</p>
 	</div>
+
+	<ul data-trabajos-grid class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-16 lg:auto-rows-[20rem] lg:grid-cols-12 lg:gap-5" aria-label="Fotos de trabajos entregados">
+		{items.map((photo, index) => (
+			<li class={`min-w-0 ${spanClasses[index]}`}>
+				<figure class="flex h-full flex-col">
+				<button
+					type="button"
+					class="group block w-full min-h-0 flex-1 text-left"
+					data-trabajo={index}
+					data-full={fullImages[index].src}
+					data-caption={photo.caption}
+					aria-label={`Ver ${photo.caption} en grande`}
+				>
+					<div class={`relative overflow-hidden bg-charcoal ${aspectClasses[index]}`}>
+						<Image
+							src={photo.src}
+							width={photo.width}
+							height={photo.height}
+							alt={photo.alt}
+							class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+							widths={[480, 800, 1200]}
+							sizes={sizesList[index]}
+							format="webp"
+							quality={72}
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+				</button>
+				<figcaption class="mt-2 min-h-10 shrink-0 font-body text-sm leading-5 text-ash line-clamp-2 lg:min-h-0">{photo.caption}</figcaption>
+				</figure>
+			</li>
+		))}
+	</ul>
 </section>
 
-<!-- Lightbox overlay -->
-<div
-	id="gallery-lightbox"
-	class="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/95 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
-	role="dialog"
-	aria-modal="true"
-	aria-label="Visor de imagen"
+<dialog
+	id="trabajos-lightbox"
+	class="m-auto max-h-[100svh] w-full max-w-6xl bg-transparent p-4 backdrop:bg-charcoal/95 open:flex open:flex-col open:items-center open:justify-center"
 >
+	<img data-lightbox-img class="max-h-[80svh] w-auto max-w-full object-contain" alt="" />
+	<p data-lightbox-caption class="mt-3 font-body text-base text-smoke"></p>
 	<button
-		id="lightbox-close"
 		type="button"
-		class="absolute top-4 right-4 md:top-6 md:right-6 z-10 w-12 h-12 flex items-center justify-center rounded-full bg-steel/80 hover:bg-welding-orange text-smoke hover:text-charcoal transition-colors focus-visible:ring-2 focus-visible:ring-welding-orange"
-		aria-label="Cerrar visor de imagen"
+		data-lightbox-close
+		class="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded bg-charcoal text-smoke focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-yellow"
+		aria-label="Cerrar"
 	>
-		<Icon name="lucide:x" class="w-6 h-6" />
+		<Icon name="lucide:x" class="h-5 w-5" aria-hidden="true" />
 	</button>
-
-	<div class="max-w-5xl max-h-[85vh] w-full mx-4 flex flex-col items-center">
-		<img
-			id="lightbox-img"
-			src=""
-			alt=""
-			class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl"
-		/>
-		<p id="lightbox-label" class="mt-4 text-smoke font-heading text-lg text-center"></p>
-	</div>
-</div>
+</dialog>
 
 <script>
-import {
-	gsap,
-	ScrollTrigger,
-	reveal,
-	isReducedMotion,
-	EASE,
-	DURATION,
-	animateSectionTitle,
-} from '../scripts/gsap-init';
+	import { gsap, ScrollTrigger, isReducedMotion, EASE } from '../scripts/gsap-init';
 
-function initGalleryAnimations() {
-	// -- Heading animation (heading carries the section) --
-	const heading = document.querySelector('#galeria h2');
+	function initTrabajosLightbox() {
+		const dialog = document.getElementById('trabajos-lightbox') as HTMLDialogElement | null;
+		const img = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
+		const caption = document.querySelector<HTMLElement>('[data-lightbox-caption]');
+		const closeBtn = document.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+		const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-trabajo]'));
 
-	if (heading) {
-		reveal(heading);
-		if (isReducedMotion()) {
-			gsap.from(heading, {
-				opacity: 0,
-				duration: 0.3,
-				scrollTrigger: { trigger: heading, start: 'top 85%', toggleActions: 'play none none none' },
-			});
-		} else {
-			gsap.from(heading, {
-				y: 20,
-				opacity: 0,
-				duration: DURATION.default,
-				ease: EASE.entrance,
-				delay: 0.15,
-				scrollTrigger: { trigger: heading, start: 'top 85%', toggleActions: 'play none none none' },
-			});
+		if (!dialog || !img || !caption || !closeBtn || !buttons.length) return;
+
+		let opener: HTMLElement | null = null;
+
+		function open(button: HTMLButtonElement) {
+			opener = button;
+			const full = button.dataset.full ?? '';
+			const label = button.dataset.caption ?? '';
+			img!.src = full;
+			img!.alt = label;
+			caption!.textContent = label;
+			dialog!.showModal();
 		}
-	}
 
-	// -- Gallery grid items reveal --
-	const gridItems = document.querySelectorAll('#galeria .gallery-item');
-	const ctaBlock = document.querySelector('#galeria .mt-10, #galeria .mt-14');
-
-	if (!gridItems.length) return;
-
-	reveal(gridItems);
-	if (ctaBlock) reveal(ctaBlock);
-
-	if (isReducedMotion()) {
-		gsap.from(gridItems, {
-			opacity: 0,
-			duration: 0.3,
-			stagger: 0.05,
-			scrollTrigger: {
-				trigger: '#galeria .gallery-grid',
-				start: 'top 80%',
-				toggleActions: 'play none none reverse',
-			},
-		});
-
-		if (ctaBlock) {
-			gsap.from(ctaBlock, {
-				opacity: 0,
-				duration: 0.3,
-				scrollTrigger: {
-					trigger: ctaBlock,
-					start: 'top 85%',
-					toggleActions: 'play none none reverse',
-				},
-			});
+		function close() {
+			dialog!.close();
 		}
-		return;
-	}
 
-	const isMobile = window.matchMedia('(max-width: 767px)').matches;
-
-	if (isMobile) {
-		gsap.from(gridItems, {
-			opacity: 0,
-			y: 30,
-			duration: 0.6,
-			ease: EASE.entrance,
-			stagger: {
-				amount: 0.4,
-				from: 'start',
-			},
-			scrollTrigger: {
-				trigger: '#galeria .gallery-grid',
-				start: 'top 80%',
-				toggleActions: 'play none none reverse',
-			},
-		});
-	} else {
-		gsap.from(gridItems, {
-			clipPath: 'inset(0 100% 0 0)',
-			opacity: 0,
-			duration: DURATION.default,
-			ease: EASE.entrance,
-			stagger: {
-				amount: 0.8,
-				grid: 'auto',
-				from: 'start',
-			},
-			scrollTrigger: {
-				trigger: '#galeria .gallery-grid',
-				start: 'top 80%',
-				toggleActions: 'play none none reverse',
-			},
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => open(button));
 		});
 
-		// Parallax depth on images
-		gsap.to('#galeria .gallery-item img', {
-			yPercent: -10,
-			ease: 'none',
-			scrollTrigger: {
-				trigger: '#galeria .gallery-grid',
-				start: 'top bottom',
-				end: 'bottom top',
-				scrub: 0.5,
-			},
+		closeBtn.addEventListener('click', close);
+
+		// Native <dialog> already closes on Escape; only the backdrop click needs
+		// wiring (a click landing on the dialog element itself, outside its content).
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) close();
+		});
+
+		dialog.addEventListener('close', () => {
+			img!.src = '';
+			opener?.focus();
+			opener = null;
 		});
 	}
 
-	// CTA fade up
-	if (ctaBlock) {
-		gsap.from(ctaBlock, {
-			opacity: 0,
-			y: 20,
-			duration: 0.6,
-			ease: EASE.entrance,
-			scrollTrigger: {
-				trigger: ctaBlock,
-				start: 'top 85%',
-				toggleActions: 'play none none reverse',
-			},
-		});
-	}
-}
+	function initTrabajosAnimation() {
+		const section = document.getElementById('galeria');
+		const title = document.querySelector<HTMLElement>('[data-trabajos-title]');
+		const statement = document.querySelector<HTMLElement>('[data-trabajos-reveal]');
+		const grid = document.querySelector<HTMLElement>('[data-trabajos-grid]');
+		const items = grid ? Array.from(grid.querySelectorAll<HTMLElement>(':scope > li')) : [];
 
-// -- Lightbox logic --
-function initLightbox() {
-	const lightbox = document.getElementById('gallery-lightbox');
-	const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
-	const lightboxLabel = document.getElementById('lightbox-label');
-	const closeBtn = document.getElementById('lightbox-close');
-	const triggers = document.querySelectorAll<HTMLElement>('[data-gallery-src]');
+		const targets = [title, statement, ...items].filter(Boolean) as HTMLElement[];
+		if (!targets.length) return;
 
-	if (!lightbox || !lightboxImg || !lightboxLabel || !closeBtn || !triggers.length) return;
+		// Resting state must stay fully visible if the timeline stalls; only
+		// transform/opacity is touched so a failed animation still leaves
+		// readable, clickable content.
+		const forceVisible = () => {
+			gsap.set(targets, { clearProps: 'all' });
+		};
 
-	let previouslyFocused: HTMLElement | null = null;
+		if (isReducedMotion()) return;
 
-	function openLightbox(src: string, alt: string, label: string) {
-		previouslyFocused = document.activeElement as HTMLElement;
-		lightboxImg!.src = src;
-		lightboxImg!.alt = alt;
-		lightboxLabel!.textContent = label;
-		lightbox!.classList.remove('opacity-0', 'pointer-events-none');
-		lightbox!.classList.add('opacity-100', 'pointer-events-auto');
-		document.body.style.overflow = 'hidden';
-		closeBtn!.focus();
-	}
+		try {
+			if (title) {
+				gsap.from(title, {
+					y: 40,
+					opacity: 0,
+					duration: 0.7,
+					ease: 'expo.out',
+					scrollTrigger: { trigger: section ?? title, start: 'top 75%', once: true },
+				});
+			}
 
-	function closeLightbox() {
-		lightbox!.classList.add('opacity-0', 'pointer-events-none');
-		lightbox!.classList.remove('opacity-100', 'pointer-events-auto');
-		document.body.style.overflow = '';
-		if (previouslyFocused) previouslyFocused.focus();
-	}
+			if (statement) {
+				gsap.from(statement, {
+					y: 24,
+					opacity: 0,
+					duration: 0.6,
+					scrollTrigger: { trigger: section ?? statement, start: 'top 75%', once: true },
+				});
+			}
 
-	triggers.forEach((trigger) => {
-		trigger.addEventListener('click', () => {
-			const src = trigger.dataset.gallerySrc || '';
-			const alt = trigger.dataset.galleryAlt || '';
-			const label = trigger.dataset.galleryLabel || '';
-			openLightbox(src, alt, label);
-		});
-	});
-
-	closeBtn.addEventListener('click', closeLightbox);
-
-	lightbox.addEventListener('click', (e) => {
-		if (e.target === lightbox) closeLightbox();
-	});
-
-	document.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape' && !lightbox.classList.contains('pointer-events-none')) {
-			closeLightbox();
+			if (items.length) {
+				gsap.from(items, {
+					y: 24,
+					opacity: 0,
+					duration: 0.6,
+					stagger: 0.08,
+					ease: EASE.entrance,
+					scrollTrigger: { trigger: grid, start: 'top 80%', once: true },
+				});
+			}
+		} catch {
+			forceVisible();
+			return;
 		}
-	});
-}
 
-initGalleryAnimations();
-initLightbox();
+		// Backstop: force full visibility once the entrance sequence should be
+		// long done, in case a ScrollTrigger stalls (backgrounded tab, thrown error).
+		window.setTimeout(forceVisible, 3200);
+	}
+
+	initTrabajosLightbox();
+	initTrabajosAnimation();
 </script>

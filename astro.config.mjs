@@ -11,6 +11,9 @@ export default defineConfig({
   // Keep the Astro 6 behavior so inline spacing renders as authored.
   compressHTML: true,
   integrations: [icon()],
+  image: {
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.flujoo.dev' }]
+  },
   vite: {
     plugins: [tailwindcss()]
   }

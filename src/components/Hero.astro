@@ -2,9 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
 import { whatsappLink } from '../config/business';
-// Hero photo. Local for now; when the CDN bucket is ready, swap this import for the
-// remote URL and allow the host in astro.config `image.remotePatterns`.
-import heroImg from '../assets/hero-taller.jpg';
+import { heroPhoto } from '../config/media';
 
 // Row 1 of the headline, split into characters so each one can rise from below.
 const heroLine1 = 'SOLDADURA';
@@ -96,8 +94,10 @@ const services = [
 				<picture>
 					<source media="(max-width: 1023px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
 					<Image
-						src={heroImg}
-						alt="Techado metálico fabricado e instalado por Taller Los Camilos"
+						src={heroPhoto.src}
+						width={heroPhoto.width}
+						height={heroPhoto.height}
+						alt={heroPhoto.alt}
 						class="h-full w-full scale-110 object-cover"
 						widths={[1024, 1440]}
 						sizes="50vw"
@@ -108,7 +108,7 @@ const services = [
 					/>
 				</picture>
 				<figcaption class="absolute bottom-3 left-3 rounded bg-charcoal/85 px-3 py-1.5 text-xs font-medium text-smoke">
-					Techado metálico, trabajo del taller
+					{heroPhoto.caption}
 				</figcaption>
 			</figure>
 		</div>

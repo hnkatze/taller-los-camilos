@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import { getImage } from 'astro:assets';
-import heroImg from '../assets/hero-taller.jpg';
 import { phoneTel, phoneDisplay } from '../config/business';
+import { heroPhoto } from '../config/media';
 
 interface Props {
 	title?: string;
@@ -18,8 +18,13 @@ const {
 // SEO Data
 const siteUrl = "https://tallerloscamilos.com"; // Cambiar cuando tengas dominio
 const siteName = "Taller Los Camilos";
-// Social preview: same self-hosted photo as the hero, resized for OG (1200px wide, JPEG for crawler compatibility)
-const ogImageOptimized = await getImage({ src: heroImg, width: 1200, format: "jpg" });
+// Social preview: same photo as the hero, resized for OG (1200px wide, JPEG for crawler compatibility)
+const ogImageOptimized = await getImage({
+	src: heroPhoto.src,
+	width: 1200,
+	height: Math.round((1200 / heroPhoto.width) * heroPhoto.height),
+	format: "jpg"
+});
 const ogImage = new URL(ogImageOptimized.src, siteUrl).href;
 
 // Schema.org LocalBusiness JSON-LD
