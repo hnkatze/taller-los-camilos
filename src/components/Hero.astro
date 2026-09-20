@@ -21,12 +21,12 @@ const services = [
 ---
 
 <section id="hero" class="relative bg-charcoal pt-(--header-h) lg:h-svh lg:min-h-[40rem] lg:overflow-hidden" aria-labelledby="hero-title">
-	<div class="relative px-5 py-10 sm:px-8 lg:flex lg:h-full lg:flex-col lg:px-10 lg:pt-8 lg:pb-20">
+	<div class="relative @container px-5 py-10 sm:px-8 lg:flex lg:h-full lg:flex-col lg:px-10 lg:pt-8 lg:pb-20">
 		<h1
 			id="hero-title"
-			class="text-[clamp(4rem,min(20.5vw,30svh),26rem)] font-heading font-black uppercase leading-[0.82] tracking-[-0.01em] text-smoke"
+			class="text-[clamp(3rem,min(23.5cqi,30svh),26rem)] font-heading font-black uppercase leading-[0.82] tracking-[-0.01em] text-smoke"
 		>
-			<span class="block overflow-hidden">{heroLine1Chars.map((char) => (
+			<span class="block overflow-hidden whitespace-nowrap">{heroLine1Chars.map((char) => (
 				<span class="hero-char inline-block">{char}</span>
 			))}</span>
 			<span
