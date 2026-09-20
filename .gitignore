@@ -30,3 +30,4 @@ pnpm-debug.log*
 .impeccable
 data
 skills-lock.json
+.playwright-mcp

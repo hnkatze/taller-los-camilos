@@ -1,0 +1,70 @@
+# industrial-hero
+
+Branch: `feat/hero-redesign` (off `main@aaeab93`). Delivery: `ask-on-risk`.
+
+## Objective
+
+Make the landing read as a welding workshop within 3 seconds: compact header,
+full-viewport typographic hero with an industrial voice, and an entrance
+choreography that leads the visitor down the page. Header and hero first; the
+rest of the sections follow in later features.
+
+## Problem
+
+The current hero (b45d4df) names the trade but still feels like an agency
+landing: neutral condensed font (Oswald), generous header, restrained type
+scale. The owner wants "aspecto industrial", "letras gigantes", and motion that
+captures and guides.
+
+## Scope
+
+- Fonts: Big Shoulders Display (variable, display) + Barlow (400/500/600, body)
+  via Fontsource, replacing the self-hosted Oswald/Inter TTFs.
+- Header: compact bar (~56px), logo + 3 links + WhatsApp action.
+- Hero: full-viewport, giant type as the graphic, photo as a material block,
+  GSAP entrance choreography, reduced-motion fallback.
+
+Out of scope: Stats, Services, Gallery, WhyChooseUs, Contact, Footer (later
+features). CDN photo swap (waits for the owner's S3 folder).
+
+## Constraints
+
+- Mobile-first, slow rural connections: keep first load small; fonts are
+  woff2 subsets, no font preloads of hashed files.
+- WCAG 2.1 AA: text ≥4.5:1, focus visible, `prefers-reduced-motion` honored.
+- Copy in plain Honduran Spanish; no invented claims (no founded year, no
+  captions that describe things not in the photo).
+- TDD: off (no test runner in the project). Checks: `npm run build`,
+  browser screenshots at 390px and 1440px.
+
+## Tasks
+
+- [ ] T1 Fonts: import Fontsource CSS in `src/styles/global.css`, update
+      `@theme` font tokens, drop the `@font-face` blocks, remove the TTF
+      preloads from `Layout.astro`, delete `public/fonts` and
+      `src/assets/fonts`. Route: inline (mechanical). Check: build + screenshot.
+- [ ] T2 Header compact: ~56px bar, tighter logo, links, WhatsApp action,
+      mobile menu still works. Route: delegated writer together with T3.
+- [ ] T3 Hero industrial: full-viewport typographic hero, photo block,
+      services list, WhatsApp CTA, GSAP choreography with reduced-motion
+      fallback. Route: delegated writer. Check: build + screenshots + a11y
+      snapshot.
+- [ ] T4 Owner review in browser; iterate inline on small fixes; commit.
+
+## Acceptance
+
+- First screen at 390px and 1440px: trade + location readable, one WhatsApp
+  CTA visible, photo visible without a dark veil.
+- `npm run build` passes; no console errors on load.
+- Reduced motion: content fully visible with no entrance animation.
+
+## Progress
+
+- T1: pending
+- T2: pending
+- T3: pending
+- T4: pending
+
+## Evidence
+
+(commits recorded per task)

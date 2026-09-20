@@ -1,38 +1,10 @@
 @import "tailwindcss";
 
-/* Self-hosted fonts - Oswald (Bold for headings, Regular for subheadings) */
-@font-face {
-  font-family: 'Oswald';
-  src: url('/fonts/Oswald-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Oswald';
-  src: url('/fonts/Oswald-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Self-hosted fonts - Inter (Regular for body, Medium for emphasis) */
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter_18pt-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter_18pt-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
+/* Fonts via Fontsource (woff2, unicode-range subsets, font-display: swap) */
+@import "@fontsource-variable/big-shoulders-display";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
 
 @theme {
   --color-charcoal: #1C1C1C;
@@ -44,8 +16,8 @@
   --color-rust: #78350F;
   --color-iron: #232120;
 
-  --font-heading: 'Oswald', sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Big Shoulders Display Variable', 'Impact', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
 }
 
 html {
