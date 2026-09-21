@@ -40,7 +40,7 @@ cattle transport body/rack for trucks and pickups.
 - [x] T3 Trabajos (Gallery) rebuilt per DESIGN.md section grammar with all
       ten photos and their captions; keep a keyboard-accessible lightbox.
       Route: delegated writer. Check: build, screenshots, keyboard test.
-- [ ] T4 Owner review; CDN file rename without space (owner side, optional).
+- [x] T4 Owner review; CDN file rename without space (owner side, optional, still open).
 
 ## Acceptance
 
@@ -54,7 +54,7 @@ cattle transport body/rack for trucks and pickups.
 - T1: done. remotePatterns + media.ts; 65 WebP files generated, 0 runtime requests to the CDN (performance entries checked in browser).
 - T2: done. Owner chose the long paila (pailacamionvarios pies) for the hero. Hero 1024w WebP is ~134 KB (busy photo; desktop-only, phones get the 1px gif). Services panel swaps photo + caption per active row.
 - T3: done. 10 photos, lg rows fixed at 20rem so cells in a row share height; portrait and last photo span 2 rows; phone captions clamped to 2 lines; lightbox verified: opens on click, Escape closes, focus returns to the button.
-- T4: owner review pending; CDN filename with a space still to rename (optional).
+- T4: owner approved ("me gusta"); merged to main and pushed 2026-09-20 (origin/main 15e834f). Filename with a space still to rename on S3 (optional).
 
 ## Evidence
 

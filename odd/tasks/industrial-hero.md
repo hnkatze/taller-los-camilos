@@ -49,7 +49,7 @@ features). CDN photo swap (waits for the owner's S3 folder).
       services list, WhatsApp CTA, GSAP choreography with reduced-motion
       fallback. Route: delegated writer. Check: build + screenshots + a11y
       snapshot.
-- [ ] T4 Owner review in browser; iterate inline on small fixes; commit.
+- [x] T4 Owner review in browser; iterate inline on small fixes; commit.
 
 ## Acceptance
 
@@ -63,7 +63,7 @@ features). CDN photo swap (waits for the owner's S3 folder).
 - T1: done, `npm run build` OK, 12 woff2 subsets emitted, h1/body computed families verified in browser
 - T2: done. Header 56px measured in browser; mobile menu opens full height (844px), Escape closes, body scroll locked.
 - T3: done. h1 240px at 1440, 68px at 390, no horizontal overflow; reduced-motion: 17/17 hero targets visible at 150ms with no animation; `npm run build` OK.
-- T4: waiting for owner review in browser
+- T4: done. Owner reviewed each iteration; follow-ups landed as ba62716, 6855f49, 23997ee, c7cb307, 217049b, adb0089. Merged to main and pushed 2026-09-20 (origin/main 15e834f).
 
 ## Evidence
 
