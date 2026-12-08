@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import { getImage } from 'astro:assets';
-import { phoneTel, phoneDisplay, mapsLink } from '../config/business';
+import { phoneTel, phoneDisplay, mapsLink, mapsCidLink, geo } from '../config/business';
 import { heroPhoto, photos } from '../config/media';
 
 interface Props {
@@ -57,8 +57,8 @@ const schemaData = {
 	},
 	"geo": {
 		"@type": "GeoCoordinates",
-		"latitude": "15.7461602",
-		"longitude": "-85.7247553"
+		"latitude": geo.latitude,
+		"longitude": geo.longitude
 	},
 	"openingHoursSpecification": [
 		{
@@ -80,7 +80,7 @@ const schemaData = {
 			"closes": "12:00"
 		}
 	],
-	"hasMap": mapsLink,
+	"hasMap": mapsCidLink,
 	"areaServed": [
 		{
 			"@type": "AdministrativeArea",
@@ -168,6 +168,8 @@ const schemaData = {
 		<meta name="robots" content="index, follow" />
 		<meta name="geo.region" content="HN-CL" />
 		<meta name="geo.placename" content="Bonito Oriental" />
+		<meta name="geo.position" content={`${geo.latitude};${geo.longitude}`} />
+		<meta name="ICBM" content={`${geo.latitude}, ${geo.longitude}`} />
 
 		<!-- Canonical URL -->
 		<link rel="canonical" href={canonicalUrl} />
