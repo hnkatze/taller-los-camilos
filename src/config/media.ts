@@ -15,6 +15,12 @@ export interface Photo {
 type PhotoSeed = Omit<Photo, 'src' | 'alt'> & { file: string };
 
 const seeds = {
+	equipo: {
+		file: 'Equipo_de_trabajo.jpeg',
+		width: 1280,
+		height: 960,
+		caption: 'El equipo de Taller Los Camilos',
+	},
 	bascula: {
 		file: 'bascula.jpeg',
 		width: 1280,
@@ -95,6 +101,11 @@ export const photos: Record<PhotoKey, Photo> = Object.fromEntries(
 ) as Record<PhotoKey, Photo>;
 
 export const heroPhoto = photos.pailaCamionLargo;
+
+export const teamPhoto: Photo = {
+	...photos.equipo,
+	alt: 'El equipo de Taller Los Camilos reunido en el taller de Bonito Oriental, Colón: ocho trabajadores sonriendo junto a una mesa de soldadura',
+};
 
 export const servicePhotos: Record<string, Photo> = {
 	pailas: photos.pailaCamionLado,

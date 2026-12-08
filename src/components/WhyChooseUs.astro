@@ -1,6 +1,9 @@
 ---
 // Manifesto band: one full-width statement, then four reasons as plain text columns.
 // Deliberately type-only: it changes material after the list + photo of Services.
+import { Image } from 'astro:assets';
+import { teamPhoto } from '../config/media';
+
 const reasons = [
 	{
 		title: 'Más de 15 años con la comunidad',
@@ -34,6 +37,20 @@ const reasons = [
 		<span class="text-welding-orange">revisa</span> antes de salir.
 	</p>
 
+	<figure class="mt-12 lg:mt-16" data-why-reason>
+		<Image
+			src={teamPhoto.src}
+			width={teamPhoto.width}
+			height={teamPhoto.height}
+			alt={teamPhoto.alt}
+			widths={[640, 960, 1280]}
+			sizes="(min-width: 1024px) calc(100vw - 5rem), 100vw"
+			loading="lazy"
+			class="aspect-[4/3] w-full object-cover sm:aspect-[16/9] sm:object-[50%_40%]"
+		/>
+		<figcaption class="mt-3 font-body text-sm text-ash">El equipo de Taller Los Camilos, Bonito Oriental, Colón.</figcaption>
+	</figure>
+
 	<ul class="mt-12 grid gap-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-10" aria-label="Razones para confiar en el taller">
 		{reasons.map((reason) => (
 			<li class="border-t border-smoke/15 pt-5" data-why-reason>
@@ -66,7 +83,7 @@ const reasons = [
 			gsap.from(statement, {
 				y: 32,
 				opacity: 0,
-				duration: 0.8,
+				duration: 0.6,
 				ease: 'expo.out',
 				scrollTrigger: { trigger: section, start: 'top 75%', once: true },
 			});
