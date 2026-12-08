@@ -1,115 +1,166 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { Image, getImage } from 'astro:assets';
-import { photos, trabajos } from '../config/media';
+import { photos } from '../config/media';
+import type { PhotoKey } from '../config/media';
 
-// Desktop rhythm: column span (and row span for the portrait photo) per index,
-// modeled after the Focused reference's bento layout. Mobile stays a plain
-// two-column grid (see the `<ul>` classes below), so only `lg:` spans matter here.
-const spanClasses = [
-	'lg:col-span-7',
-	'lg:col-span-5',
-	'lg:col-span-4',
-	'lg:col-span-4 lg:row-span-2',
-	'lg:col-span-4',
-	'lg:col-span-4',
-	'lg:col-span-4',
-	'lg:col-span-5',
-	'lg:col-span-7',
-	'lg:col-span-12 lg:row-span-2',
+type Category = 'pailas' | 'techos' | 'estructuras' | 'maquinaria' | 'basculas';
+
+interface WorkItem {
+	key: PhotoKey;
+	category: Category;
+	wide: boolean; // two columns on lg while "Todos" is active
+	tall: boolean; // portrait photo: two rows
+}
+
+// Photo order and bento spans copied from
+// docs/design/taller-los-camilos-v3.html (#galeria).
+const items: WorkItem[] = [
+	{ key: 'pailaCamionLado', category: 'pailas', wide: true, tall: true },
+	{ key: 'techo', category: 'techos', wide: false, tall: false },
+	{ key: 'remolquePicadora', category: 'maquinaria', wide: false, tall: true },
+	{ key: 'bascula', category: 'basculas', wide: false, tall: false },
+	{ key: 'pailaCamionTrasera', category: 'pailas', wide: false, tall: false },
+	{ key: 'porton', category: 'estructuras', wide: false, tall: false },
+	{ key: 'jaulaCarro', category: 'pailas', wide: false, tall: false },
+	{ key: 'pailaCamionLargo', category: 'pailas', wide: false, tall: false },
+	{ key: 'pailaCarro', category: 'pailas', wide: true, tall: false },
+	{ key: 'techoGalera', category: 'techos', wide: true, tall: false },
 ];
 
-// `sizes` follows the same rhythm: how wide the cell renders at each span.
-const sizesList = [
-	'(min-width: 1024px) 58vw, 50vw',
-	'(min-width: 1024px) 42vw, 50vw',
-	'(min-width: 1024px) 33vw, 50vw',
-	'(min-width: 1024px) 33vw, 50vw',
-	'(min-width: 1024px) 33vw, 50vw',
-	'(min-width: 1024px) 33vw, 50vw',
-	'(min-width: 1024px) 33vw, 50vw',
-	'(min-width: 1024px) 42vw, 50vw',
-	'(min-width: 1024px) 58vw, 50vw',
-	'100vw',
-];
+const filters = [
+	{ id: 'all', label: 'Todos' },
+	{ id: 'pailas', label: 'Pailas' },
+	{ id: 'techos', label: 'Techos' },
+	{ id: 'estructuras', label: 'Estructuras' },
+	{ id: 'maquinaria', label: 'Maquinaria' },
+	{ id: 'basculas', label: 'Básculas' },
+] as const;
 
-// Every cell crops to 4/3 on phones. On lg the grid has fixed row heights, so
-// each image fills its cell and cells in one row always share the same height.
-const aspectClasses = trabajos.map(() => 'aspect-[4/3] lg:aspect-auto lg:h-full');
+// Bento spans only apply while "Todos" is active (`data-filter="all"` on the
+// grid). A filtered grid drops every span and falls back to 4/3 tiles.
+// Full class strings are kept literal so Tailwind finds every utility.
+// Mobile row = 10rem, lg row = 220px, gap = 12px (0.75rem).
+const spanWide = 'group-data-[filter=all]:lg:col-span-2';
+const spanTall =
+	'group-data-[filter=all]:row-span-2 group-data-[filter=all]:h-[calc(20rem+0.75rem)] group-data-[filter=all]:lg:h-[calc(440px+0.75rem)]';
+const spanNormal = 'group-data-[filter=all]:h-40 group-data-[filter=all]:lg:h-[220px]';
 
-const items = trabajos.map((key) => photos[key]);
+function tileClasses(item: WorkItem): string {
+	return [
+		'min-w-0',
+		item.wide ? spanWide : '',
+		item.tall ? spanTall : spanNormal,
+	]
+		.filter(Boolean)
+		.join(' ');
+}
 
-// Full-size optimized URLs for the lightbox, so it never falls back to the
-// raw CDN JPEG.
+// `sizes` follows the widest rendering of each tile (spans active).
+function sizesFor(item: WorkItem): string {
+	return item.wide ? '(min-width: 1024px) 50vw, 50vw' : '(min-width: 1024px) 25vw, 50vw';
+}
+
+// Optimized full-size URLs for the lightbox (never the raw CDN JPEG).
 const fullImages = await Promise.all(
-	items.map((photo) =>
-		getImage({ src: photo.src, width: photo.width, height: photo.height, format: 'webp', quality: 80 })
+	items.map((item) =>
+		getImage({
+			src: photos[item.key].src,
+			width: photos[item.key].width,
+			height: photos[item.key].height,
+			format: 'webp',
+			quality: 80,
+		})
 	)
 );
 ---
 
-<section id="galeria" class="scroll-mt-(--header-h) bg-steel px-5 py-16 sm:px-8 lg:px-10 lg:py-28" aria-labelledby="trabajos-title">
-	<div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-		<h2
-			id="trabajos-title"
-			data-trabajos-title
-			class="font-heading text-[clamp(3.5rem,12vw,8rem)] font-black uppercase leading-[0.85] text-smoke lg:col-span-6"
-		>
-			Trabajos
-		</h2>
-		<p
-			data-trabajos-reveal
-			class="text-balance font-body text-2xl leading-snug text-smoke/85 lg:col-span-5 lg:col-start-8 lg:text-3xl"
-		>
-			Fotos de trabajos entregados en Bonito Oriental y la región. Lo que ve es lo que hacemos.
-		</p>
-	</div>
+<section
+	id="galeria"
+	class="mx-auto w-full max-w-[1320px] scroll-mt-24 px-5 pb-16 pt-14 sm:px-6 lg:scroll-mt-28 lg:px-6 lg:pb-[120px] lg:pt-0"
+	aria-labelledby="trabajos-title"
+>
+	<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+		<div>
+			<h2
+				id="trabajos-title"
+				class="font-heading text-[clamp(3.5rem,10vw,7.5rem)] font-black uppercase leading-[0.85] text-ink"
+			>
+				Trabajos
+			</h2>
+			<p class="mt-3 max-w-[480px] font-body text-[1.125rem] leading-snug text-muted">
+				Fotos de trabajos entregados en Bonito Oriental y la región. Lo que ve es lo que hacemos.
+			</p>
+		</div>
 
-	<ul data-trabajos-grid class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-16 lg:auto-rows-[20rem] lg:grid-cols-12 lg:gap-5" aria-label="Fotos de trabajos entregados">
-		{items.map((photo, index) => (
-			<li class={`min-w-0 ${spanClasses[index]}`}>
-				<figure class="flex h-full flex-col">
+		<div
+			class="flex flex-wrap gap-2 lg:justify-end"
+			role="group"
+			aria-label="Filtrar trabajos por categoría"
+		>
+			{filters.map((filter, index) => (
 				<button
 					type="button"
-					class="group block w-full min-h-0 flex-1 text-left"
-					data-trabajo={index}
-					data-full={fullImages[index].src}
-					data-caption={photo.caption}
-					aria-label={`Ver ${photo.caption} en grande`}
+					data-gallery-filter={filter.id}
+					aria-pressed={index === 0 ? 'true' : 'false'}
+					class="inline-flex min-h-11 items-center rounded-full border border-line px-[18px] font-body text-[0.9375rem] font-semibold text-ink transition-colors duration-150 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none [@media(hover:hover)]:hover:border-ink"
 				>
-					<div class={`relative overflow-hidden bg-charcoal ${aspectClasses[index]}`}>
+					{filter.label}
+				</button>
+			))}
+		</div>
+	</div>
+
+	<p class="sr-only" role="status" aria-live="polite" data-gallery-status>Mostrando 10 fotos</p>
+
+	<ul
+		class="group mt-6 grid grid-cols-2 gap-3 data-[filter=all]:auto-rows-[10rem] data-[filter=all]:lg:auto-rows-[220px] data-[filter=all]:lg:[grid-auto-flow:dense] lg:mt-8 lg:grid-cols-4"
+		data-gallery-grid
+		data-filter="all"
+		aria-label="Fotos de trabajos entregados"
+	>
+		{items.map((item, index) => {
+			const photo = photos[item.key];
+			return (
+				<li class={tileClasses(item)} data-category={item.category}>
+					<button
+						type="button"
+						class="group/tile relative block w-full aspect-[4/3] overflow-hidden rounded-[20px] bg-tan group-data-[filter=all]:aspect-auto group-data-[filter=all]:h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
+						data-trabajo={index}
+						data-full={fullImages[index].src}
+						data-caption={photo.caption}
+						aria-label={`Ver ${photo.caption} en grande`}
+					>
 						<Image
 							src={photo.src}
 							width={photo.width}
 							height={photo.height}
 							alt={photo.alt}
-							class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-							widths={[480, 800, 1200]}
-							sizes={sizesList[index]}
+							class="absolute inset-0 h-full w-full object-cover transition-transform duration-200 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover/tile:scale-[1.03]"
+							widths={[400, 640, 960]}
+							sizes={sizesFor(item)}
 							format="webp"
-							quality={72}
+							quality={58}
 							loading="lazy"
 							decoding="async"
 						/>
-					</div>
-				</button>
-				<figcaption class="mt-2 min-h-10 shrink-0 font-body text-sm leading-5 text-ash line-clamp-2 lg:min-h-0">{photo.caption}</figcaption>
-				</figure>
-			</li>
-		))}
+					</button>
+				</li>
+			);
+		})}
 	</ul>
 </section>
 
 <dialog
 	id="trabajos-lightbox"
-	class="m-auto max-h-[100svh] w-full max-w-6xl bg-transparent p-4 backdrop:bg-charcoal/95 open:flex open:flex-col open:items-center open:justify-center"
+	class="m-auto max-h-[100svh] w-full max-w-6xl bg-transparent p-4 open:flex open:flex-col open:items-center open:justify-center"
 >
-	<img data-lightbox-img class="max-h-[80svh] w-auto max-w-full object-contain" alt="" />
-	<p data-lightbox-caption class="mt-3 font-body text-base text-smoke"></p>
+	<img data-lightbox-img class="max-h-[80svh] w-auto max-w-full rounded-2xl object-contain" alt="" />
+	<p data-lightbox-caption class="mt-3 text-center font-body text-base text-cream"></p>
 	<button
 		type="button"
 		data-lightbox-close
-		class="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded bg-charcoal text-smoke focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-yellow"
+		class="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge motion-reduce:transition-none [@media(hover:hover)]:hover:bg-sand"
 		aria-label="Cerrar"
 	>
 		<Icon name="lucide:x" class="h-5 w-5" aria-hidden="true" />
@@ -117,8 +168,6 @@ const fullImages = await Promise.all(
 </dialog>
 
 <script>
-	import { gsap, ScrollTrigger, isReducedMotion, EASE } from '../scripts/gsap-init';
-
 	function initTrabajosLightbox() {
 		const dialog = document.getElementById('trabajos-lightbox') as HTMLDialogElement | null;
 		const img = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
@@ -163,65 +212,41 @@ const fullImages = await Promise.all(
 		});
 	}
 
-	function initTrabajosAnimation() {
-		const section = document.getElementById('galeria');
-		const title = document.querySelector<HTMLElement>('[data-trabajos-title]');
-		const statement = document.querySelector<HTMLElement>('[data-trabajos-reveal]');
-		const grid = document.querySelector<HTMLElement>('[data-trabajos-grid]');
-		const items = grid ? Array.from(grid.querySelectorAll<HTMLElement>(':scope > li')) : [];
+	function initTrabajosFilters() {
+		const grid = document.querySelector<HTMLElement>('[data-gallery-grid]');
+		const status = document.querySelector<HTMLElement>('[data-gallery-status]');
+		const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]'));
 
-		const targets = [title, statement, ...items].filter(Boolean) as HTMLElement[];
-		if (!targets.length) return;
+		if (!grid || !status || !buttons.length) return;
 
-		// Resting state must stay fully visible if the timeline stalls; only
-		// transform/opacity is touched so a failed animation still leaves
-		// readable, clickable content.
-		const forceVisible = () => {
-			gsap.set(targets, { clearProps: 'all' });
-		};
+		const tiles = Array.from(grid.querySelectorAll<HTMLElement>('[data-category]'));
 
-		if (isReducedMotion()) return;
+		function apply(filter: string) {
+			let visible = 0;
 
-		try {
-			if (title) {
-				gsap.from(title, {
-					y: 40,
-					opacity: 0,
-					duration: 0.7,
-					ease: 'expo.out',
-					scrollTrigger: { trigger: section ?? title, start: 'top 75%', once: true },
-				});
+			for (const tile of tiles) {
+				const match = filter === 'all' || tile.dataset.category === filter;
+				tile.toggleAttribute('hidden', !match);
+				if (match) visible += 1;
 			}
 
-			if (statement) {
-				gsap.from(statement, {
-					y: 24,
-					opacity: 0,
-					duration: 0.6,
-					scrollTrigger: { trigger: section ?? statement, start: 'top 75%', once: true },
-				});
+			grid!.dataset.filter = filter;
+
+			for (const button of buttons) {
+				button.setAttribute('aria-pressed', String(button.dataset.galleryFilter === filter));
 			}
 
-			if (items.length) {
-				gsap.from(items, {
-					y: 24,
-					opacity: 0,
-					duration: 0.6,
-					stagger: 0.08,
-					ease: EASE.entrance,
-					scrollTrigger: { trigger: grid, start: 'top 80%', once: true },
-				});
-			}
-		} catch {
-			forceVisible();
-			return;
+			status!.textContent = `Mostrando ${visible} fotos`;
 		}
 
-		// Backstop: force full visibility once the entrance sequence should be
-		// long done, in case a ScrollTrigger stalls (backgrounded tab, thrown error).
-		window.setTimeout(forceVisible, 3200);
+		for (const button of buttons) {
+			button.addEventListener('click', () => {
+				const filter = button.dataset.galleryFilter;
+				if (filter) apply(filter);
+			});
+		}
 	}
 
 	initTrabajosLightbox();
-	initTrabajosAnimation();
+	initTrabajosFilters();
 </script>

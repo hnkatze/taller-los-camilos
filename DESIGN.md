@@ -4,22 +4,49 @@ Layout and interaction standards for this landing page. These are defaults:
 apply them without asking. Deviate only with a stated reason. Values marked
 **(practice)** are common industry practice, not a cited standard.
 
-Stack: Astro 7, Tailwind CSS v4, GSAP. Mobile-first. Audience on phones over
-slow rural connections. Primary action: WhatsApp.
+Stack: Astro 7, Tailwind CSS v4. No animation library. Mobile-first. Audience
+on phones over slow rural connections. Primary action: WhatsApp.
+
+Direction: **design v3** (owner-supplied reference: `docs/design/taller-los-camilos-v3.html`).
+Light cream surface with warm print-shop character, rounded tiles, floating
+pill navigation, one yellow ticker. The old dark/charcoal-and-orange direction
+is retired; do not reintroduce `charcoal`, `steel`, `smoke`, `welding-orange`
+or `ash`.
 
 ## Tokens
 
-- Colors (`@theme` in `src/styles/global.css`): `charcoal` #1C1C1C (page),
-  `steel` #2D2D2D, `iron` #232120 (alternate surfaces), `smoke` #F5F5F4 (text),
-  `ash` #A3A3A3 (secondary text), `welding-orange` #F97316 (accent),
-  `forge-yellow` #FBBF24 (focus ring, hover), `rust` #78350F. WhatsApp green
-  `#25D366`, hover `#1da851`.
-- Fonts: `font-heading` = Big Shoulders Display Variable (800–900 for display,
-  uppercase), `font-body` = Barlow 400/500/600. Both via Fontsource.
-- Layout vars (`:root`): `--header-h: 3.5rem` (fixed header),
-  `--action-bar-h: 3.25rem` (fixed phone action bar).
+- Colors (`@theme` in `src/styles/global.css`): `cream` #F3EFE6 (page),
+  `sand` #E8E1D3 (chips, cards, FAQ rows), `tan` #D9D1C1 (image placeholder,
+  active nav pill), `paper` #FFFDF8 (header pills, service cards),
+  `line` #CFC6B5 (outline buttons), `ink` #1F1D1A (text, dark buttons),
+  `ink-soft` #3D3832 (lead paragraphs), `muted` #5C554C (secondary text),
+  `dim` #C9C2B6 (secondary text on slate), `rust` #B4530A (accent for display
+  sizes), `rust-deep` #8A3F08 (accent for small text: passes 4.5:1 on
+  cream/sand), `forge` #F2B705 (ticker, phone on dark, call button),
+  `forge-light` #FFD24A (links on slate cards), `slate` #3A4148 (contact and
+  footer surface), `slate-deep` #2C3238 (map placeholder), `slate-soft` #4A525A
+  (cards on slate). WhatsApp green `wa` #25D366, hover `wa-hover` #3BE07A,
+  text on it `wa-ink` #0B2414.
+- Contrast rule: `rust` only at display sizes (>=24px bold or >=19px regular);
+  `#B4530A` on cream is 4.38:1 and fails small text. Use `rust-deep` there,
+  and `forge-light` for links on slate.
+- Fonts: `font-heading` = Big Shoulders Display Variable (800–900, uppercase),
+  `font-body` = Barlow 400/500/600/700. Both via Fontsource, self-hosted; the
+  heading face is preloaded because it paints the h1.
+- Layout vars (`:root`): `--action-bar-h: 3.5rem` (fixed phone action bar).
 - No decorative backgrounds: no grids, dot patterns, hairline textures, glass,
   gradient text. Solid surfaces, type and real photos carry the design.
+- Shape language: tiles and cards `rounded-[20px]`, hero/contact/footer panels
+  `rounded-[28px]`, buttons and pills fully round (999px), min height 52px.
+
+## Motion
+
+- CSS transitions only (<=200ms, colors/transform/opacity). No GSAP, no
+  scroll reveals, no parallax, no per-character text animation.
+- The only continuous motion is the yellow service ticker (`.ticker-track`,
+  40s linear loop); it stops under `prefers-reduced-motion: reduce`.
+- Never hide above-the-fold content behind JS or animation: the h1 and the hero
+  photo must paint on first paint.
 
 ## Viewport and section heights
 
@@ -116,13 +143,12 @@ slow rural connections. Primary action: WhatsApp.
 - Every animation has a `prefers-reduced-motion: reduce` path: early return,
   content fully visible in the static DOM. Never gate visibility on a class.
   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
-- Durations: micro 100–150ms, components 200–300ms, section entrances
-  300–500ms; nothing over 800ms except a deliberate hero choreography.
+- Durations: 150ms for colors, 200ms for transform; nothing longer. There are
+  no entrance animations: content is visible from the first paint.
   Source: https://m3.material.io/styles/motion/easing-and-duration
-- Ease out (`expo.out`, `power3.out`); no bounce or elastic. Animate only
-  transform, opacity, clip-path.
-- GSAP: `gsap.from()` on a visible DOM, `try/catch`, and a `forceVisible`
-  backstop (timeline complete + timeout).
+- Ease: the browser default or `ease-out`; no bounce or elastic. Only colors,
+  transform and opacity.
+- The ticker is CSS-only (`.ticker-track`) and stops for reduced motion.
 
 ## Type hierarchy
 
@@ -145,44 +171,49 @@ everything else Barlow.
 ## Shapes
 
 - Radius scale: `rounded` (4px) for every button, pill, chip and caption.
-  `rounded-full` only for the floating WhatsApp bubble and dot markers.
-  Nothing else: no `rounded-lg`, `rounded-xl`, `rounded-2xl`. Squared edges
-  are the machined look; soft corners read as consumer app.
-- Photos are rectangles, no radius. Their only ornament is the hazard strip.
-- Hairlines: `border-smoke/15` (list rows), `border-smoke/25` (ghost buttons),
-  `border-smoke/10` (header edge). Never thicker than 1px except the orange
-  rule (`h-0.5`).
+  Soft corners are the rule (see Shape language); squared panels are gone.
+- Photos are rounded tiles or cards; no ornaments, no overlays beyond a card.
+- Separators: `border-line` 1px hairlines; no thick rules, no hazard strips.
 
 ## Components
 
-- **top-nav**: fixed, `h-(--header-h)` (56px), `bg-charcoal/95 backdrop-blur-md`,
-  `border-b border-smoke/10`; logo mark + wordmark (display, 800, `text-xl`);
-  links `label` in `ash`, active/hover `smoke`; right action `button-whatsapp`
-  at `h-9`. Phone: logo + 44px hamburger; menu is a sibling of `<header>`,
-  never a child (backdrop-filter clips fixed children).
-- **section-header**: 12-col grid, `display-xl` title `lg:col-span-6`,
-  `statement` `lg:col-span-5 lg:col-start-8`, both `lg:self-end`.
-- **service-row**: `border-t border-smoke/15 last:border-b`, `py-6 lg:py-7`,
-  `title` + `body-lg` (`max-w-prose`) + `button-pill`. Active or hover turns
-  the title `welding-orange` (200ms).
-- **media-panel**: `lg:sticky lg:top-[calc(var(--header-h)+2rem)]`,
-  `aspect-[4/3] lg:aspect-[4/5]`, `bg-steel`, stacked images crossfading
-  300ms, `hazard-strip` on top, `caption` below naming the active item.
-- **hazard-strip**: `h-2.5` top edge,
-  `repeating-linear-gradient(135deg, welding-orange 0 14px, charcoal 14px 28px)`.
-  The one signature ornament; use it only on photos.
-- **rule**: `h-0.5 w-full bg-welding-orange`, drawn once under a display block.
-- **button-whatsapp** (primary): `bg-[#25D366] text-charcoal`, hover `#1da851`,
-  `label` 800 upper, `px-7 py-4` (hero) or `h-9 px-4` (nav), `rounded`,
-  `lucide:message-circle` icon, prefilled `whatsappLink(message)`.
-- **button-ghost** (secondary): `border border-smoke/25 text-smoke`, hover
-  `border-welding-orange text-welding-orange`, same padding and `rounded`.
-- **button-pill** (inline action): `h-11 px-4 rounded border border-smoke/25`,
-  hover to WhatsApp green when it opens WhatsApp.
+- **top-nav**: floating pills over the hero photo (`variant="overlay"`, the
+  default) or in normal flow on cream (`variant="static"`, sub-pages). Three
+  `bg-paper` pills: logo (flame mark + wordmark in display 900), center nav
+  (`Servicios · Trabajos · El taller · Contacto`), and the WhatsApp pill
+  (`bg-wa text-wa-ink`, "WhatsApp 9950-5549"). Phones: logo pill, icon WhatsApp
+  pill, hamburger pill; the menu is a full-screen panel (`z-[1200]`, above the
+  action bar) with 44px rows, Escape to close and focus returned to the button.
+- **section-head**: title in `font-heading` `clamp(3rem,12vw,120px)` uppercase,
+  with the supporting line right-aligned in `muted` (`max-w-[420px]`).
+- **tile**: `rounded-[20px]`, `overflow-hidden`, `bg-tan` behind the photo,
+  optional white `card` pinned bottom (number, title, body, round `go` arrow).
+  Used by the services bento and the team panel.
+- **service-card**: `bg-paper rounded-[14px] p-5`, index number in `rust-deep`,
+  `h3` (display 800, 32–38px) linking to its `/servicios/<slug>/` page, body
+  `muted` 15px, and a 44px round `bg-rust` arrow that opens WhatsApp with the
+  service's prefilled message.
+- **stat-card**: `bg-sand rounded-[20px] p-7`, giant number/word in display 900
+  `text-rust` (`15+`, `100%`, `Gratis`, `1 a 1`), then `h3` and body.
+- **ticker**: `bg-forge rounded-[20px] mx-3 py-4`, `.ticker-track` marquee in
+  display 900 uppercase 40px with `✦` separators; duplicate track is
+  `aria-hidden`, an `sr-only` list carries the services for screen readers.
+- **filter-pill**: `min-h-11 rounded-full border border-line px-[18px]`;
+  active state `aria-pressed:bg-ink aria-pressed:text-cream`.
+- **faq-row**: `<details class="bg-sand rounded-2xl">`, `summary` 19px
+  semibold with a `rust-deep` +/− that flips via `group-open`; first item open.
+- **button-whatsapp** (primary): `bg-wa text-wa-ink`, hover `bg-wa-hover`,
+  `min-h-[52px] rounded-full px-6`, semibold, prefilled
+  `whatsappLink(message)` where the action is service-specific.
+- **button-dark** (secondary): `bg-ink text-cream`, hover `bg-slate`.
+- **button-call**: `bg-forge text-ink` on slate only.
+- **band-surface**: cream by default; contact and footer are `bg-slate`
+  `rounded-[28px]` cards inset by `m-3`/`px-3`, with cards on `bg-slate-soft`.
 - **action-bar** (phone): fixed bottom, two equal halves (call / WhatsApp),
   `h-(--action-bar-h)` + `env(safe-area-inset-bottom)`, hidden from `md`.
-- Focus for every control: `focus-visible:outline-2 focus-visible:outline-offset-2
-  focus-visible:outline-forge-yellow`.
+  Every page leaves room for it: `pb-[calc(var(--action-bar-h)+env(safe-area-inset-bottom))]`.
+- Focus for every control: `focus-visible:outline-2 focus-visible:outline-offset-2`
+  `focus-visible:outline-ink` (on cream) or `focus-visible:outline-forge` (on slate).
 
 ## Band rhythm
 
@@ -190,7 +221,7 @@ Read the page as a sequence of bands. Never two text-only bands in a row.
 Target: hero (type + photo) → services (list + sticky photo) → trabajos (photo
 grid) → promise/why (statement + photo) → location/contact (map + details)
 → footer. Every band changes the dominant material (type, photo, map) from
-the one before it. Empty space stays plain charcoal: no atmosphere, no glow.
+the one before it. Empty space stays plain cream: no atmosphere, no glow.
 
 ## Do and Don't
 
@@ -245,9 +276,9 @@ glideapps.com). Every section below the hero follows this, no exceptions.
 - One interaction per section that answers the user: active list item swaps the
   media panel (crossfade 300ms), hover turns the title orange and nudges the
   arrow.
-- At most one scroll-linked effect per screen (parallax, sticky panel, pinned
-  title). Never stack them.
-- Everything above respects `prefers-reduced-motion` and the GSAP backstop.
+- No scroll-linked effects. The one sticky element allowed is the FAQ title
+  column on desktop.
+- Everything above respects `prefers-reduced-motion`.
 
 ## Verification before "done"
 

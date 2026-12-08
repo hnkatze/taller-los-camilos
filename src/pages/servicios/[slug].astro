@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { whatsappLink, phoneDisplay, phoneTel } from '../../config/business';
+import { servicePhotos } from '../../config/media';
+import { services, serviceUrl, ids, siteName, placeLine } from '../../config/seo';
+
+export function getStaticPaths() {
+	return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const photo = servicePhotos[service.photo];
+const siteUrl = Astro.site!.href.replace(/\/$/, '');
+const url = serviceUrl(siteUrl, service.slug);
+const others = services.filter((s) => s.slug !== service.slug);
+
+const jsonLd = [
+	{
+		'@type': 'WebPage',
+		'@id': `${url}#webpage`,
+		url,
+		name: `${service.name} en Bonito Oriental, Colón`,
+		description: service.summary,
+		inLanguage: 'es-HN',
+		isPartOf: { '@id': ids(siteUrl).website },
+		about: { '@id': `${url}#service` },
+		breadcrumb: { '@id': `${url}#breadcrumb` },
+	},
+	{
+		'@type': 'BreadcrumbList',
+		'@id': `${url}#breadcrumb`,
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteUrl}/` },
+			{ '@type': 'ListItem', position: 2, name: 'Servicios', item: `${siteUrl}/#servicios` },
+			{ '@type': 'ListItem', position: 3, name: service.name, item: url },
+		],
+	},
+];
+---
+
+<Layout
+	title={`${service.name} en Bonito Oriental, Colón | ${siteName}`}
+	description={service.summary}
+	jsonLd={jsonLd}
+>
+	<Header variant="static" />
+	<main class="mx-auto max-w-[1320px] px-5 pb-16 pt-6 sm:px-6 lg:pb-28">
+		<nav aria-label="Ruta de navegación" class="text-sm text-muted">
+			<ol class="flex flex-wrap items-center gap-x-2">
+				<li><a href="/" class="inline-flex h-11 items-center text-rust hover:text-rust-deep">Inicio</a></li>
+				<li aria-hidden="true">/</li>
+				<li><a href="/#servicios" class="inline-flex h-11 items-center text-rust hover:text-rust-deep">Servicios</a></li>
+				<li aria-hidden="true">/</li>
+				<li aria-current="page" class="text-ink">{service.name}</li>
+			</ol>
+		</nav>
+
+		<div class="mt-4 grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+			<div class="lg:col-span-6">
+				<h1 class="font-heading text-[clamp(2.75rem,8vw,6rem)] font-black uppercase leading-[0.88] text-ink">
+					{service.name}
+					<span class="mt-2 block text-[0.52em] leading-none text-rust">en Bonito Oriental, Colón</span>
+				</h1>
+				<p class="mt-8 max-w-prose text-xl leading-relaxed text-ink-soft">{service.body}</p>
+
+				<h2 class="mt-10 font-heading text-3xl font-extrabold uppercase text-ink">Qué cubre</h2>
+				<ul class="mt-3 max-w-prose space-y-2">
+					{service.points.map((point) => (
+						<li class="rounded-2xl bg-sand px-5 py-3 text-base text-ink">{point}</li>
+					))}
+				</ul>
+
+				<div class="mt-10 flex flex-wrap items-center gap-3">
+					<a
+						href={whatsappLink(service.whatsappMessage)}
+						target="_blank"
+						rel="noopener"
+						class="inline-flex min-h-[52px] items-center rounded-full bg-wa px-6 text-lg font-bold text-wa-ink hover:bg-wa-hover"
+					>
+						Cotizar por WhatsApp
+					</a>
+					<a
+						href={`tel:${phoneTel}`}
+						class="inline-flex min-h-[52px] items-center rounded-full bg-ink px-6 text-lg font-bold text-cream hover:bg-slate"
+					>
+						Llamar {phoneDisplay}
+					</a>
+				</div>
+				<p class="mt-6 text-sm text-muted">{siteName} · {placeLine}</p>
+			</div>
+
+			<div class="lg:col-span-6">
+				<Image
+					src={photo.src}
+					width={photo.width}
+					height={photo.height}
+					alt={`${photo.caption} fabricada en Taller Los Camilos, Bonito Oriental, Colón`}
+					widths={[640, 960, 1280]}
+					sizes="(min-width: 1024px) 50vw, 100vw"
+					loading="eager"
+					fetchpriority="high"
+					class="h-auto w-full rounded-[20px] bg-tan object-cover"
+				/>
+			</div>
+		</div>
+
+		<nav aria-label="Otros servicios" class="mt-16 border-t border-line pt-8">
+			<h2 class="font-heading text-2xl font-extrabold uppercase text-muted">Otros servicios</h2>
+			<ul class="mt-3 flex flex-wrap gap-2">
+				{others.map((s) => (
+					<li>
+						<a href={`/servicios/${s.slug}/`} class="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-base font-semibold text-ink hover:bg-sand">{s.name}</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	</main>
+	<Footer />
+</Layout>

@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { whatsappLink } from '../config/business';
+---
+
+<Layout title="Página no encontrada | Taller Los Camilos" description="La página que busca no existe. Vuelva al inicio o escríbanos por WhatsApp." noindex>
+	<Header variant="static" />
+	<main class="mx-auto flex min-h-[60svh] max-w-[1320px] flex-col justify-center px-5 py-16 sm:px-6">
+		<p class="font-heading text-xl font-extrabold uppercase text-rust">Error 404</p>
+		<h1 class="mt-2 font-heading text-[clamp(3rem,10vw,8rem)] font-black uppercase leading-[0.88] text-ink">Esta página no existe</h1>
+		<div class="mt-8 flex flex-wrap gap-3">
+			<a href="/" class="inline-flex min-h-[52px] items-center rounded-full bg-ink px-6 text-lg font-bold text-cream hover:bg-slate">Volver al inicio</a>
+			<a href={whatsappLink()} target="_blank" rel="noopener" class="inline-flex min-h-[52px] items-center rounded-full bg-wa px-6 text-lg font-bold text-wa-ink hover:bg-wa-hover">Escribir por WhatsApp</a>
+		</div>
+	</main>
+	<Footer />
+</Layout>

@@ -1,0 +1,57 @@
+---
+import { Icon } from 'astro-icon/components';
+import { faqs } from '../config/seo';
+import { whatsappLink } from '../config/business';
+---
+
+<section
+	id="preguntas"
+	class="mx-auto w-full max-w-[1320px] scroll-mt-24 px-5 pb-16 pt-0 sm:px-6 lg:scroll-mt-28 lg:px-6 lg:pb-[120px]"
+	aria-labelledby="faq-title"
+>
+	<div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+		<div class="lg:col-span-5">
+			<div class="lg:sticky lg:top-6">
+				<h2
+					id="faq-title"
+					class="font-heading text-[clamp(3rem,9vw,5.5rem)] font-black uppercase leading-[0.88] text-ink"
+				>
+					Preguntas frecuentes
+				</h2>
+				<p class="mt-4 font-body text-[1.125rem] leading-snug text-muted">
+					¿No encuentra su respuesta? Escríbale a Don Héctor.
+				</p>
+				<a
+					href={whatsappLink()}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="mt-6 inline-flex min-h-13 items-center gap-2.5 rounded-full bg-wa px-[26px] font-body text-[1.0625rem] font-bold text-wa-ink transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa-ink motion-reduce:transition-none [@media(hover:hover)]:hover:bg-wa-hover"
+				>
+					<Icon name="lucide:message-circle" class="h-5 w-5" aria-hidden="true" />
+					Escribir por WhatsApp
+				</a>
+			</div>
+		</div>
+
+		<div class="flex flex-col gap-2 lg:col-span-7">
+			{faqs.map((item, index) => (
+				<details class="group rounded-2xl bg-sand" open={index === 0}>
+					<summary
+						class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-[22px] font-body text-[1.1875rem] font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust [&::-webkit-details-marker]:hidden"
+					>
+						<span>{item.q}</span>
+						<span
+							aria-hidden="true"
+							class="shrink-0 font-body text-2xl leading-none text-rust-deep transition-transform duration-150 group-open:hidden motion-reduce:transition-none"
+						>+</span>
+						<span
+							aria-hidden="true"
+							class="hidden shrink-0 font-body text-2xl leading-none text-rust-deep group-open:block"
+						>−</span>
+					</summary>
+					<p class="-mt-2 px-6 pb-[22px] font-body text-base leading-relaxed text-muted">{item.a}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</section>

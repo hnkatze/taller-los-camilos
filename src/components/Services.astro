@@ -1,283 +1,186 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
 import { whatsappLink } from '../config/business';
 import { servicePhotos, type Photo } from '../config/media';
+import { services as serviceSeo } from '../config/seo';
 
-interface Service {
+// Bento of services (design v3, #servicios). Titles, numbers and aria labels are
+// the approved v3 wording; descriptions and WhatsApp messages come from the
+// single source in src/config/seo.ts. Each title links to its own page
+// (/servicios/<slug>/) for internal SEO; the round arrow is the WhatsApp
+// shortcut with the service's prefilled message.
+interface Tile {
+	slug: string;
 	title: string;
-	description: string;
-	whatsappMessage: string;
+	cta: string;
+	number: string;
+	large: boolean;
 	photo: Photo;
+	tileClass: string;
 }
 
-// Titles kept in sentence case here; the template renders them uppercase.
-// Copy and WhatsApp messages are approved verbatim, do not rewrite them.
-const services: Service[] = [
-	{
-		title: 'Pailas ganaderas',
-		description:
-			'¿Necesita transportar agua para su ganado? Fabricamos pailas a la medida de su camión o pick-up, con lámina gruesa para que le dure años.',
-		whatsappMessage: 'Hola, necesito una paila ganadera. ¿Me puede dar precio?',
-		photo: servicePhotos.pailas,
-	},
-	{
-		title: 'Maquinaria agrícola',
-		description:
-			'¿Picadora parada, forrajera dañada o molino que no muele? Tráigala y la dejamos funcionando. Reparamos todo tipo de equipo de campo.',
-		whatsappMessage: 'Hola, necesito reparar maquinaria agrícola. ¿Puedo llevarla al taller?',
-		photo: servicePhotos.maquinaria,
-	},
-	{
-		title: 'Soldadura de arco',
-		description:
-			'Desde portones hasta estructuras pesadas: soldamos hierro y acero con arco eléctrico. Uniones fuertes que no se quiebran.',
-		whatsappMessage: 'Hola, necesito un trabajo de soldadura. ¿Me puede cotizar?',
-		photo: servicePhotos.soldadura,
-	},
-	{
-		title: 'Techados metálicos',
-		description:
-			'¿Techo con goteras o necesita uno nuevo? Construimos y reparamos techos para casas, bodegas, establos y galeras.',
-		whatsappMessage: 'Hola, necesito cotizar un techado metálico.',
-		photo: servicePhotos.techados,
-	},
-	{
-		title: 'Básculas y romanas',
-		description:
-			'Si su báscula no pesa bien, la reparamos y calibramos. Servicio para uso ganadero, agrícola y comercial.',
-		whatsappMessage: 'Hola, necesito reparar una báscula/romana. ¿Tienen disponibilidad?',
-		photo: servicePhotos.basculas,
-	},
-];
+const tiles = (
+	[
+		{
+			slug: 'pailas-ganaderas',
+			title: 'Pailas ganaderas',
+			cta: 'Cotizar paila ganadera',
+			number: '01',
+			large: true,
+			photo: servicePhotos.pailas,
+			tileClass: 'min-h-[22rem] md:col-span-2 lg:col-span-2 lg:min-h-0',
+		},
+		{
+			slug: 'maquinaria-agricola',
+			title: 'Maquinaria agrícola',
+			cta: 'Cotizar reparación de maquinaria',
+			number: '02',
+			large: false,
+			photo: servicePhotos.maquinaria,
+			tileClass: 'min-h-[28rem] md:row-span-2 lg:row-span-2 lg:min-h-0',
+		},
+		{
+			slug: 'soldadura-de-arco',
+			title: 'Soldadura de arco',
+			cta: 'Cotizar soldadura',
+			number: '03',
+			large: false,
+			photo: servicePhotos.soldadura,
+			tileClass: 'min-h-[22rem] lg:min-h-0',
+		},
+		{
+			slug: 'techados-metalicos',
+			title: 'Techados metálicos',
+			cta: 'Cotizar techado',
+			number: '04',
+			large: false,
+			photo: servicePhotos.techados,
+			tileClass: 'min-h-[22rem] lg:min-h-0',
+		},
+		{
+			slug: 'basculas-y-romanas',
+			title: 'Básculas y romanas',
+			cta: 'Cotizar báscula',
+			number: '05',
+			large: false,
+			photo: servicePhotos.basculas,
+			tileClass: 'min-h-[22rem] md:col-span-2 lg:col-span-2 lg:min-h-0',
+		},
+	] satisfies Tile[]
+).map((tile) => {
+	const service = serviceSeo.find((item) => item.slug === tile.slug);
+	if (!service) throw new Error(`Servicio sin SEO: ${tile.slug}`);
+	return { ...tile, description: service.body, whatsappMessage: service.whatsappMessage };
+});
+
+const cardClass =
+	'absolute inset-x-3 bottom-3 flex flex-col gap-2 rounded-[14px] bg-paper px-[22px] py-5 transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1';
+const wideClass = 'lg:right-auto lg:w-[520px]';
+const goClass =
+	'inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-rust text-paper transition-colors duration-200 [@media(hover:hover)]:hover:bg-rust-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
+const titleLinkClass =
+	'inline-block py-2.5 -my-2.5 transition-colors duration-200 [@media(hover:hover)]:hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust';
 ---
 
-<section id="servicios" class="scroll-mt-(--header-h) bg-charcoal px-5 py-16 sm:px-8 lg:px-10 lg:py-28" aria-labelledby="servicios-title">
-	<div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-		<h2
-			id="servicios-title"
-			data-services-title
-			class="font-heading text-[clamp(3.5rem,12vw,8rem)] font-black uppercase leading-[0.85] text-smoke lg:col-span-6"
-		>
-			Servicios
-		</h2>
-		<p
-			data-services-reveal
-			class="text-balance font-body text-2xl leading-snug text-smoke/85 lg:col-span-5 lg:col-start-8 lg:text-3xl"
-		>
-			Lo que necesite en soldadura, lo hacemos, y lo hacemos bien.
-		</p>
-	</div>
+<section
+	id="servicios"
+	class="scroll-mt-24 bg-cream py-20 lg:py-[120px]"
+	aria-labelledby="servicios-title"
+>
+	<div class="mx-auto max-w-[1320px] px-6">
+		<div class="mb-10 flex flex-wrap items-end justify-between gap-8">
+			<h2
+				id="servicios-title"
+				class="font-heading text-[clamp(3rem,10vw,7.5rem)] font-black uppercase leading-[0.85]"
+			>
+				Servicios
+			</h2>
+			<p class="max-w-[420px] text-[18px] text-muted">
+				Cinco oficios, un solo taller. Toque <span class="font-semibold text-rust-deep">cotizar</span> y le
+				escribimos por WhatsApp.
+			</p>
+		</div>
 
-	<div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-start lg:gap-12">
-		<!-- Media panel renders first so it sits above the list on phones; on
-		     desktop it moves to the right column and stays put while scrolling. -->
-		<figure
-			data-services-media
-			class="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:order-2 lg:col-span-6 lg:col-start-7"
-		>
-			<div class="relative aspect-[4/3] overflow-hidden bg-steel lg:aspect-[4/5]">
-				<div
-					class="absolute inset-x-0 top-0 z-10 h-2.5 bg-[repeating-linear-gradient(135deg,var(--color-welding-orange)_0_14px,var(--color-charcoal)_14px_28px)]"
-					aria-hidden="true"
-				></div>
-				{services.map((service, index) => (
-					<Image
-						src={service.photo.src}
-						width={service.photo.width}
-						height={service.photo.height}
-						alt={service.photo.alt}
-						data-service-image={index}
-						data-caption={service.photo.caption}
-						class={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ease-out motion-reduce:transition-none ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
-						widths={[640, 960, 1280]}
-						sizes="(min-width: 1024px) 50vw, 100vw"
-						format="webp"
-						quality={72}
-						loading="lazy"
-						decoding="async"
-					/>
-				))}
-			</div>
-			<figcaption data-services-caption class="mt-3 font-body text-sm text-ash">
-				{services[0].photo.caption}
-			</figcaption>
-		</figure>
-
-		<ul data-services-list class="lg:order-1 lg:col-span-6" aria-label="Lista de servicios">
-			{services.map((service, index) => (
-				<li
-					data-service-row={index}
-					data-active={index === 0 ? 'true' : undefined}
-					class="group border-t border-smoke/15 last:border-b"
-				>
-					<div class="grid gap-3 py-6 lg:py-7">
-						<h3 class="font-heading text-3xl font-extrabold uppercase text-smoke transition-colors duration-200 group-hover:text-welding-orange group-data-[active=true]:text-welding-orange lg:text-4xl">
-							{service.title}
-						</h3>
-						<p class="max-w-prose font-body text-base text-smoke/80 lg:text-lg">
-							{service.description}
-						</p>
-						<a
-							href={whatsappLink(service.whatsappMessage)}
-							target="_blank"
-							rel="noopener"
-							aria-label={`Cotizar ${service.title} por WhatsApp`}
-							class="inline-flex h-11 items-center justify-self-start gap-2 rounded border border-smoke/25 px-4 font-heading text-base font-extrabold uppercase tracking-wide text-smoke transition-colors duration-200 hover:border-[#25D366] hover:text-[#25D366] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge-yellow"
-						>
-							<Icon name="lucide:message-circle" class="h-5 w-5" aria-hidden="true" />
-							Cotizar
-						</a>
+		<div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:auto-rows-[360px]">
+			{
+				tiles.map((tile) => (
+					<div class={`relative overflow-hidden rounded-[20px] bg-tan ${tile.tileClass}`}>
+						<Image
+							src={tile.photo.src}
+							width={tile.photo.width}
+							height={tile.photo.height}
+							alt={tile.photo.alt}
+							widths={[480, 720, 1024]}
+							sizes={
+								tile.large
+									? '(min-width: 1024px) 66vw, 100vw'
+									: '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
+							}
+							format="webp"
+							quality={58}
+							loading="lazy"
+							decoding="async"
+							class="absolute inset-0 h-full w-full object-cover"
+						/>
+						<div class={`${cardClass} ${tile.large ? wideClass : ''}`}>
+							{tile.large && (
+								<span class="text-[13px] font-bold tracking-[0.1em] text-rust-deep">{tile.number}</span>
+							)}
+							<div class="flex items-center justify-between gap-4">
+								<h3
+									class={`font-heading font-extrabold uppercase leading-none ${
+										tile.large
+											? 'text-[26px] sm:text-[32px] lg:text-[38px]'
+											: 'text-[24px] sm:text-[28px] lg:text-[32px]'
+									}`}
+								>
+									{!tile.large && <span class="mr-1 text-[20px] text-rust-deep">{tile.number}</span>}
+									<a href={`/servicios/${tile.slug}/`} class={titleLinkClass}>
+										{tile.title}
+									</a>
+								</h3>
+								<a
+									href={whatsappLink(tile.whatsappMessage)}
+									target="_blank"
+									rel="noopener"
+									aria-label={tile.cta}
+									class={goClass}
+								>
+									<svg
+										width="18"
+										height="18"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2.5"
+										aria-hidden="true"
+									>
+										<path d="M7 17 17 7M8 7h9v9" />
+									</svg>
+								</a>
+							</div>
+							<p class="text-[15px] leading-snug text-muted">{tile.description}</p>
+						</div>
 					</div>
-				</li>
-			))}
-		</ul>
+				))
+			}
+
+			<div
+				class="flex min-h-[22rem] flex-col justify-between gap-6 rounded-[20px] bg-rust p-8 text-paper md:col-span-2 lg:col-span-1 lg:min-h-0"
+			>
+				<p class="font-heading text-[clamp(2rem,7vw,2.75rem)] font-black uppercase leading-[0.95]">
+					¿Su trabajo no está en la lista?
+				</p>
+				<div class="flex flex-col gap-3.5">
+					<p class="font-medium">Pregúntele directo a Don Héctor.</p>
+					<a
+						href={whatsappLink()}
+						class="inline-flex min-h-[52px] items-center gap-2.5 self-start rounded-full bg-paper px-6 font-bold text-ink transition-colors duration-200 [@media(hover:hover)]:hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+					>
+						Escribir por WhatsApp
+					</a>
+				</div>
+			</div>
+		</div>
 	</div>
-
-	<p
-		data-services-closing
-		class="mt-16 max-w-5xl text-balance font-heading text-[clamp(2.25rem,7vw,6rem)] font-black uppercase leading-[0.9] text-welding-orange lg:mt-24"
-	>
-		Si no queda bien, no sale del taller.
-	</p>
 </section>
-
-<script>
-	import { gsap, ScrollTrigger, isReducedMotion, EASE } from '../scripts/gsap-init';
-
-	// Active-service interaction: hover/focus on pointer + keyboard, and scroll
-	// position on lg+ where the media panel is sticky. Pure DOM, no GSAP, so it
-	// keeps working identically under prefers-reduced-motion.
-	function initServicesInteraction() {
-		const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-service-row]'));
-		const images = Array.from(document.querySelectorAll<HTMLElement>('[data-service-image]'));
-		const caption = document.querySelector<HTMLElement>('[data-services-caption]');
-		const captions = images.map((img) => img.dataset.caption ?? '');
-
-		if (!rows.length) return;
-
-		function setActive(index: number) {
-			rows.forEach((row, i) => {
-				if (i === index) {
-					row.setAttribute('data-active', 'true');
-				} else {
-					row.removeAttribute('data-active');
-				}
-			});
-			images.forEach((img, i) => {
-				img.classList.toggle('opacity-100', i === index);
-				img.classList.toggle('opacity-0', i !== index);
-			});
-			if (caption && captions[index]) {
-				caption.textContent = captions[index];
-			}
-		}
-
-		if (window.matchMedia('(hover: hover)').matches) {
-			rows.forEach((row, index) => {
-				row.addEventListener('mouseenter', () => setActive(index));
-			});
-		}
-
-		rows.forEach((row, index) => {
-			row.addEventListener('focusin', () => setActive(index));
-		});
-
-		// Sticky media panel only exists from lg up; below that, skip the observer.
-		if (window.matchMedia('(min-width: 1024px)').matches) {
-			const observer = new IntersectionObserver(
-				(entries) => {
-					entries.forEach((entry) => {
-						if (!entry.isIntersecting) return;
-						const index = rows.indexOf(entry.target as HTMLElement);
-						if (index !== -1) setActive(index);
-					});
-				},
-				{ rootMargin: '-45% 0px -45% 0px' }
-			);
-			rows.forEach((row) => observer.observe(row));
-		}
-	}
-
-	function initServicesAnimation() {
-		const section = document.getElementById('servicios');
-		const title = document.querySelector<HTMLElement>('[data-services-title]');
-		const statement = document.querySelector<HTMLElement>('[data-services-reveal]');
-		const list = document.querySelector<HTMLElement>('[data-services-list]');
-		const rows = list ? Array.from(list.querySelectorAll<HTMLElement>(':scope > li')) : [];
-		const media = document.querySelector<HTMLElement>('[data-services-media]');
-		const closing = document.querySelector<HTMLElement>('[data-services-closing]');
-
-		const targets = [title, statement, ...rows, media, closing].filter(Boolean) as HTMLElement[];
-		if (!targets.length) return;
-
-		// Resting state must stay fully visible if the timeline stalls; only
-		// transform/opacity/clip-path are touched so a failed animation still
-		// leaves readable, clickable content.
-		const forceVisible = () => {
-			gsap.set(targets, { clearProps: 'all' });
-		};
-
-		if (isReducedMotion()) return;
-
-		try {
-			if (title) {
-				gsap.from(title, {
-					y: 40,
-					opacity: 0,
-					duration: 0.7,
-					ease: 'expo.out',
-					scrollTrigger: { trigger: section ?? title, start: 'top 75%', once: true },
-				});
-			}
-
-			if (statement) {
-				gsap.from(statement, {
-					y: 24,
-					opacity: 0,
-					duration: 0.6,
-					scrollTrigger: { trigger: section ?? statement, start: 'top 75%', once: true },
-				});
-			}
-
-			if (rows.length) {
-				gsap.from(rows, {
-					y: 24,
-					opacity: 0,
-					duration: 0.6,
-					stagger: 0.08,
-					ease: EASE.entrance,
-					scrollTrigger: { trigger: list, start: 'top 80%', once: true },
-				});
-			}
-
-			if (media) {
-				gsap.from(media, {
-					clipPath: 'inset(100% 0 0 0)',
-					duration: 0.9,
-					ease: 'expo.out',
-					scrollTrigger: { trigger: media, start: 'top 80%', once: true },
-				});
-			}
-
-			if (closing) {
-				gsap.from(closing, {
-					clipPath: 'inset(0 100% 0 0)',
-					duration: 0.8,
-					ease: 'expo.out',
-					scrollTrigger: { trigger: closing, start: 'top 85%', once: true },
-				});
-			}
-		} catch {
-			forceVisible();
-			return;
-		}
-
-		// Backstop: force full visibility once the entrance sequence should be
-		// long done, in case a ScrollTrigger stalls (backgrounded tab, thrown error).
-		window.setTimeout(forceVisible, 3200);
-	}
-
-	initServicesInteraction();
-	initServicesAnimation();
-</script>
