@@ -225,7 +225,7 @@ const services: Service[] = [
 				gsap.from(title, {
 					y: 40,
 					opacity: 0,
-					duration: 0.7,
+					duration: 0.6,
 					ease: 'expo.out',
 					scrollTrigger: { trigger: section ?? title, start: 'top 75%', once: true },
 				});
@@ -254,7 +254,7 @@ const services: Service[] = [
 			if (media) {
 				gsap.from(media, {
 					clipPath: 'inset(100% 0 0 0)',
-					duration: 0.9,
+					duration: 0.6,
 					ease: 'expo.out',
 					scrollTrigger: { trigger: media, start: 'top 80%', once: true },
 				});
@@ -263,7 +263,7 @@ const services: Service[] = [
 			if (closing) {
 				gsap.from(closing, {
 					clipPath: 'inset(0 100% 0 0)',
-					duration: 0.8,
+					duration: 0.6,
 					ease: 'expo.out',
 					scrollTrigger: { trigger: closing, start: 'top 85%', once: true },
 				});

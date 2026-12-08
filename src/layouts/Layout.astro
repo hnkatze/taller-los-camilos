@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import headingFont from '@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import { getImage } from 'astro:assets';
 import { phoneTel, phoneDisplay, mapsLink, mapsCidLink, geo, streetAddress } from '../config/business';
@@ -141,6 +142,8 @@ const schemaData = {
 
 		<!-- Google Site Verification -->
 		<meta name="google-site-verification" content="yZspQes9T8j6V7RMYpUVQHdqFuAgAlA16P-hKmlxXh0" />
+
+		<link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />
 
 		<!-- Favicon -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />

@@ -98,7 +98,7 @@ const services = [
 						width={heroPhoto.width}
 						height={heroPhoto.height}
 						alt={heroPhoto.alt}
-						class="h-full w-full scale-110 object-cover"
+						class="h-full w-full scale-[1.16] object-cover"
 						widths={[1024, 1440]}
 						sizes="50vw"
 						format="webp"
@@ -148,22 +148,24 @@ const services = [
 		if (isReducedMotion()) return;
 
 		try {
-			const tl = gsap.timeline({ delay: 0.1, onComplete: forceVisible });
+			const tl = gsap.timeline({ delay: 0.05, onComplete: forceVisible });
+			// The headline is the LCP element: on phones it is never hidden, so it paints immediately.
+			const isPhone = window.matchMedia('(max-width: 767px)').matches;
 
-			tl.from(chars, {
+			if (!isPhone) tl.from(chars, {
 				yPercent: 110,
 				opacity: 0,
-				duration: 0.8,
-				stagger: 0.045,
+				duration: 0.6,
+				stagger: 0.03,
 				ease: 'expo.out',
 			}, 0);
 
-			if (row2) {
+			if (row2 && !isPhone) {
 				tl.from(row2, {
 					clipPath: 'inset(0 100% 0 0)',
-					duration: 0.7,
+					duration: 0.5,
 					ease: 'expo.out',
-				}, 0.45);
+				}, 0.3);
 			}
 
 			if (rule) {
@@ -171,7 +173,7 @@ const services = [
 					scaleX: 0,
 					duration: 0.6,
 					ease: 'power3.out',
-				}, 0.7);
+				}, 0.4);
 			}
 
 			if (reveals.length) {
@@ -181,15 +183,15 @@ const services = [
 					duration: 0.6,
 					stagger: 0.07,
 					ease: EASE.entrance,
-				}, 0.8);
+				}, 0.5);
 			}
 
 			if (photo) {
 				tl.from(photo, {
 					clipPath: 'inset(100% 0 0 0)',
-					duration: 0.9,
+					duration: 0.6,
 					ease: 'expo.out',
-				}, 0.6);
+				}, 0.3);
 			}
 
 			if (hazard) {
@@ -197,7 +199,7 @@ const services = [
 					scaleX: 0,
 					duration: 0.6,
 					ease: 'power3.out',
-				}, 1.1);
+				}, 0.7);
 			}
 		} catch {
 			forceVisible();
@@ -216,7 +218,7 @@ const services = [
 					transformOrigin: 'top',
 					duration: 1.6,
 					ease: 'power2.inOut',
-					repeat: -1,
+					repeat: 2,
 					repeatDelay: 0.6,
 				}
 			);
@@ -226,7 +228,7 @@ const services = [
 		// and the clipped figure leaves no room for the image to drift.
 		if (img && !window.matchMedia('(max-width: 767px)').matches) {
 			gsap.to(img, {
-				yPercent: 12,
+				yPercent: 8,
 				ease: 'none',
 				scrollTrigger: {
 					trigger: section ?? photo,

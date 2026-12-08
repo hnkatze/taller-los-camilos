@@ -43,7 +43,7 @@ const waLink = whatsappLink();
 							class="nav-link relative py-1 font-body text-sm font-medium uppercase tracking-wider text-ash transition-colors duration-200 hover:text-smoke"
 						>
 							{link.label}
-							<span class="nav-underline absolute left-0 -bottom-1 h-[2px] w-0 bg-welding-orange transition-all duration-300 ease-out"></span>
+							<span class="nav-underline absolute left-0 -bottom-1 h-[2px] w-full origin-left scale-x-0 bg-welding-orange transition-transform duration-300 ease-out"></span>
 						</a>
 					</li>
 				))}
@@ -120,7 +120,7 @@ const waLink = whatsappLink();
 <style>
 	.nav-link:hover .nav-underline,
 	.nav-link.active .nav-underline {
-		width: 100%;
+		transform: scaleX(1);
 	}
 	.nav-link.active {
 		color: var(--color-welding-orange);
