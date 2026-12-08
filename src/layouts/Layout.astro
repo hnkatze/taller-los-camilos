@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import { getImage } from 'astro:assets';
-import { phoneTel, phoneDisplay, mapsLink, mapsCidLink, geo } from '../config/business';
+import { phoneTel, phoneDisplay, mapsLink, mapsCidLink, geo, streetAddress } from '../config/business';
 import { heroPhoto, photos } from '../config/media';
 import { siteName as brand, services, serviceUrl, ids } from '../config/seo';
 
@@ -59,6 +59,7 @@ const business = {
 	"logo": new URL("/icon-512.png", siteUrl).href,
 	"address": {
 		"@type": "PostalAddress",
+		"streetAddress": streetAddress,
 		"addressLocality": "Bonito Oriental",
 		"addressRegion": "Colón",
 		"addressCountry": "HN"

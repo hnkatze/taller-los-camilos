@@ -7,6 +7,8 @@ export const whatsappNumber = "50499505549"; // wa.me path segment (country code
 
 export const defaultWhatsappMessage = "Hola, vi su página y quiero más información.";
 
+export const streetAddress = "Calle Central Este, entre 11 y 12 avenida";
+
 export const mapsLink = "https://maps.app.goo.gl/MNTXCdLWBbNa4rNr5";
 
 // Canonical Google Business Profile place (CID from the owner's embed). Crawlers resolve this, not the shortener.

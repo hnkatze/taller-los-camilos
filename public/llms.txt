@@ -4,7 +4,7 @@
 
 ## Datos del negocio
 - Nombre: Taller Los Camilos (Taller de soldadura Los Camilos)
-- Ubicación: Bonito Oriental, Colón, Honduras (15.74455, -85.72867)
+- Dirección: Calle Central Este, entre 11 y 12 avenida, Bonito Oriental, Colón, Honduras (15.74455, -85.72867)
 - Mapa (Google): https://www.google.com/maps?cid=9844488410120699632
 - Teléfono y WhatsApp: +504 9950-5549
 - Horario: lunes a viernes 7:00-12:00 y 13:00-16:00; sábados 7:00-12:00

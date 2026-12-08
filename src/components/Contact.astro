@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { phoneTel, phoneDisplay, whatsappLink, mapsLink, mapsEmbed } from '../config/business';
+import { phoneTel, phoneDisplay, whatsappLink, mapsLink, mapsEmbed, streetAddress } from '../config/business';
 
 const waLink = whatsappLink();
 const phoneLink = `tel:${phoneTel}`;
@@ -56,6 +56,7 @@ const phoneLink = `tel:${phoneTel}`;
 			<div data-contact-reveal class="grid gap-2 border-t border-smoke/15 py-5 sm:grid-cols-[8rem_1fr] sm:gap-6 lg:py-6">
 				<dt class="font-body text-sm font-medium uppercase tracking-wider text-ash">Ubicación</dt>
 				<dd class="min-w-0 font-body text-lg text-smoke">
+					<span class="block">{streetAddress}</span>
 					<span class="block">Bonito Oriental, Colón, Honduras</span>
 					<a
 						href={mapsLink}

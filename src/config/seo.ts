@@ -77,7 +77,7 @@ export interface Faq {
 export const faqs: Faq[] = [
 	{
 		q: '¿Dónde está Taller Los Camilos?',
-		a: 'En Bonito Oriental, departamento de Colón, Honduras. En la sección de contacto encuentra el mapa con la ubicación exacta.',
+		a: 'En Calle Central Este, entre 11 y 12 avenida, Bonito Oriental, departamento de Colón, Honduras. En la sección de contacto encuentra el mapa con la ubicación exacta.',
 	},
 	{
 		q: '¿Qué horario tiene el taller?',
