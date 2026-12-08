@@ -94,7 +94,7 @@ const fullImages = await Promise.all(
 		</div>
 
 		<div
-			class="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:justify-end lg:overflow-visible lg:px-0 lg:pb-0"
+			class="flex flex-wrap gap-2 lg:justify-end"
 			role="group"
 			aria-label="Filtrar trabajos por categoría"
 		>
@@ -103,7 +103,7 @@ const fullImages = await Promise.all(
 					type="button"
 					data-gallery-filter={filter.id}
 					aria-pressed={index === 0 ? 'true' : 'false'}
-					class="inline-flex min-h-11 shrink-0 snap-start items-center rounded-full border border-line px-[18px] font-body text-[0.9375rem] font-semibold text-ink transition-colors duration-150 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none [@media(hover:hover)]:hover:border-ink"
+					class="inline-flex min-h-11 items-center rounded-full border border-line px-[18px] font-body text-[0.9375rem] font-semibold text-ink transition-colors duration-150 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none [@media(hover:hover)]:hover:border-ink"
 				>
 					{filter.label}
 				</button>
