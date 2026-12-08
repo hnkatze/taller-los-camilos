@@ -186,8 +186,8 @@ const schemaData = {
 		<meta name="twitter:image" content={ogImage} />
 
 		<!-- Theme Color -->
-		<meta name="theme-color" content="#1C1C1C" />
-		<meta name="msapplication-TileColor" content="#1C1C1C" />
+		<meta name="theme-color" content="#F3EFE6" />
+		<meta name="msapplication-TileColor" content="#F3EFE6" />
 
 
 		<!-- Generator -->
@@ -201,15 +201,6 @@ const schemaData = {
 			<slot />
 		</main>
 		<MobileActionBar />
-		<script>
-			// GSAP fallback: if GSAP fails to load or initialize within 3 seconds,
-			// reveal all .gsap-hidden elements so content is never permanently invisible
-			setTimeout(() => {
-				document.querySelectorAll('.gsap-hidden').forEach(el => {
-					el.classList.remove('gsap-hidden');
-				});
-			}, 3000);
-		</script>
 	</body>
 </html>
 
