@@ -11,13 +11,15 @@ Branch: `feat/seo-geo`. Delivery: `ask-on-risk`. TDD: off (no runner); checks = 
 - S6 Performance guardrails: check CWV risks flagged (GSAP weight, mobile hero LCP).
 
 ## Tasks
-- T1 S2,S5 Schema graph refactor + geo meta (inline)
-- T2 S3 Crawl layer (llms.txt, robots, 404, icons, manifest) (inline)
-- T3 S4 Service pages + internal linking + breadcrumbs (inline)
-- T4 S4,S2 FAQ block + FAQPage + alt rewrite (inline)
-- T5 S6 CWV check and fixes (inline)
-- T6 Build + dist validation
+- [x] T1 S2,S5 Schema graph refactor + geo meta (ea4d153, 34e2f81)
+- [x] T2 S3 Crawl layer (34e2f81)
+- [x] T3 S4 Service pages + footer links + breadcrumbs (34e2f81)
+- [x] T4 S4,S2 FAQ block + FAQPage + alts with location (34e2f81)
+- [ ] T5 S6 CWV check (Lighthouse on deployed URL; GSAP weight, mobile hero LCP) pending
+- [x] T6 Build OK, 7 pages, JSON-LD parses, 404 noindex, sitemap lists 6 URLs
 
 ## Log
 - L1 (2026-12-08) user: "seo y geo, a full con todos lo miquis"
 - Audit by explorer: single page only, no FAQ/llms.txt/404, schema has no @id/sameAs/priceRange, address locality-only, apple-touch-icon is SVG.
+- Owner: no social networks exist (sameAs omitted on purpose). Real GBP coords/CID from owner embed; previous coords were ~450 m off.
+- Slice boundary: ~570 lines over 2 commits; one PR slice. No streetAddress/postalCode/priceRange/aggregateRating: no data, not invented.
