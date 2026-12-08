@@ -1,58 +1,38 @@
 ---
-import { phoneTel, phoneDisplay, whatsappLink } from '../config/business';
+import { phoneTel, phoneDisplay } from '../config/business';
 import { services } from '../config/seo';
 
 const currentYear = new Date().getFullYear();
-const waLink = whatsappLink();
 const phoneLink = `tel:${phoneTel}`;
 
-const navLinks = [
-	{ href: "/#servicios", label: "Servicios" },
-	{ href: "/#galeria", label: "Trabajos" },
-	{ href: "/#contacto", label: "Contacto" },
-];
+const linkClass =
+	'inline-flex min-h-11 items-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forge motion-reduce:transition-none [@media(hover:hover)]:hover:text-cream';
 ---
 
-<footer class="border-t border-smoke/10 bg-charcoal px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
-	<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-		<a href="/" class="inline-flex h-11 items-center font-heading text-xl font-black uppercase tracking-wide text-smoke">
-			Los Camilos
-		</a>
+<div class="pb-[calc(var(--action-bar-h)+env(safe-area-inset-bottom))] md:pb-0">
+	<footer class="m-3 overflow-hidden rounded-[28px] bg-slate pt-14">
+		<div
+			class="mx-auto flex w-full max-w-[1320px] flex-col gap-x-8 gap-y-2 px-6 text-[15px] leading-[1.5] text-dim lg:flex-row lg:justify-between"
+		>
+			<nav aria-label="Servicios" class="flex flex-wrap gap-x-6">
+				{services.map((service) => (
+					<a href={`/servicios/${service.slug}/`} class={linkClass}>{service.name}</a>
+				))}
+			</nav>
 
-		<nav aria-label="Enlaces del pie de página" class="flex flex-wrap gap-x-8 gap-y-3">
-			{navLinks.map((link) => (
-				<a
-					href={link.href}
-					class="inline-flex h-11 items-center font-body text-sm font-medium uppercase tracking-wider text-ash hover:text-smoke"
-				>
-					{link.label}
-				</a>
-			))}
-		</nav>
-
-		<nav aria-label="Servicios" class="flex flex-wrap gap-x-6 gap-y-1 lg:max-w-md">
-			{services.map((s) => (
-				<a href={`/servicios/${s.slug}/`} class="inline-flex h-11 items-center font-body text-sm text-ash hover:text-smoke">{s.name}</a>
-			))}
-		</nav>
-
-		<div class="flex items-center gap-6">
-			<a href={phoneLink} class="inline-flex h-11 items-center font-heading text-2xl font-extrabold text-smoke hover:text-welding-orange">
-				{phoneDisplay}
-			</a>
-			<a
-				href={waLink}
-				target="_blank"
-				rel="noopener"
-				class="inline-flex h-11 items-center font-body text-sm font-medium uppercase tracking-wider text-[#25D366]"
-			>
-				WhatsApp
-			</a>
+			<div class="flex flex-col gap-x-6 sm:flex-row sm:flex-wrap">
+				<a href={phoneLink} class={`${linkClass} text-forge`}>{phoneDisplay}</a>
+				<span class="inline-flex min-h-11 items-center">
+					© {currentYear} Taller Los Camilos · Bonito Oriental, Colón, Honduras
+				</span>
+			</div>
 		</div>
-	</div>
 
-	<div class="mt-8 flex flex-col gap-2 border-t border-smoke/10 pt-6 font-body text-sm text-ash sm:flex-row sm:justify-between">
-		<p>&copy; {currentYear} Taller Los Camilos</p>
-		<p>Bonito Oriental, Colón, Honduras</p>
-	</div>
-</footer>
+		<p
+			aria-hidden="true"
+			class="-mb-[0.18em] mt-6 text-center font-heading text-[clamp(80px,19vw,290px)] font-black uppercase leading-none text-[#949CA4]"
+		>
+			Los Camilos
+		</p>
+	</footer>
+</div>

@@ -21,6 +21,7 @@
   --color-rust: #B4530A;       /* accent: links, numbers, emphasis */
   --color-rust-deep: #8A3F08;  /* accent hover */
   --color-forge: #F2B705;      /* yellow: ticker, phone on dark, call button */
+  --color-forge-light: #FFD24A; /* same yellow, readable on slate cards (5.5:1) */
   --color-slate: #3A4148;      /* contact + footer surface */
   --color-slate-deep: #2C3238; /* map placeholder */
   --color-slate-soft: #4A525A; /* cards on slate, footer wordmark */

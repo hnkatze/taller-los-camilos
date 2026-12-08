@@ -14,13 +14,14 @@ Branch: `feat/design-v3` (off `feat/seo-geo`). Delivery: `ask-on-risk`. TDD: off
 
 ## Tasks
 - [x] T1 tokens + global.css + Layout cleanup (parent)
-- [ ] T2 Header (floating pills, static variant) + Hero + Ticker (writer 1)
-- [ ] T3 Services bento + Why/team (writer 2)
-- [ ] T4 Gallery (filters+lightbox) + FAQ (writer 3)
-- [ ] T5 Contact + Footer + MobileActionBar (writer 4)
-- [ ] T6 index.astro wiring, service pages, 404, DESIGN.md update, remove gsap (parent)
-- [ ] T7 Build, Lighthouse, screenshots 390/1440
+- [x] T2 Header (floating pills, static variant) + Hero + Ticker (writer 1)
+- [x] T3 Services bento + Why/team (writer 2)
+- [x] T4 Gallery (filters+lightbox) + FAQ (writer 3)
+- [x] T5 Contact + Footer + MobileActionBar (writer 4)
+- [x] T6 index.astro wiring, service pages, 404, DESIGN.md update, remove gsap (parent)
+- [x] T7 Build, Lighthouse, screenshots 390/1440
 
 ## Log
 - L1 (2026-12-08) user: "este desing vamos a usar mira" + file taller-los-camilos-v3.html (copied to docs/design/).
 - Route: T2-T5 delegated, 4 parallel writers with disjoint surfaces (context backstop + parallel units). Writers do not build (other units mid-edit would break it); parent integrates.
+- Evidence: build 7 pages; Lighthouse mobile 96-98 perf / 100 a11y / 100 bp / 100 seo, desktop 100; observed LCP 146ms (simulated 2.5s at 4G lantern); total 838 KiB. Fixed along the way: rust-on-sand contrast (3.86 -> use rust-deep 5.77), forge link on slate (-> forge-light 5.5), footer wordmark contrast, map button aria-label/content mismatch, hero AVIF (247KB -> 33/76/120KB), section photo quality 58, CSS inlined.

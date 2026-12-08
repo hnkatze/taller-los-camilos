@@ -1,108 +1,91 @@
 ---
-// Manifesto band: one full-width statement, then four reasons as plain text columns.
-// Deliberately type-only: it changes material after the list + photo of Services.
 import { Image } from 'astro:assets';
 import { teamPhoto } from '../config/media';
 
-const reasons = [
+// "Por qué elegirnos" (design v3): team photo with the manifesto panel
+// overlapping bottom-left on desktop, then four stat cards. Copy is the
+// approved manifesto; nothing here is invented.
+const stats = [
 	{
-		title: 'Más de 15 años con la comunidad',
+		figure: '15+',
+		title: 'Más de 15 años con la comunidad.',
 		description:
 			'Don Héctor y su familia llevan más de 15 años sirviendo a Bonito Oriental. No somos un taller nuevo, somos sus vecinos de toda la vida.',
 	},
 	{
-		title: 'Cada soldadura se prueba',
+		figure: '100%',
+		title: 'Cada soldadura se prueba.',
 		description: 'Usamos materiales de primera y revisamos cada unión antes de entregar.',
 	},
 	{
-		title: 'Cotización gratis, sin sorpresas',
+		figure: 'Gratis',
+		title: 'Cotización gratis, sin sorpresas.',
 		description:
 			'Le damos precio antes de empezar y ese es el precio final. Sin costos ocultos ni cobros de última hora.',
 	},
 	{
-		title: 'Trato directo con el dueño',
+		figure: '1 a 1',
+		title: 'Trato directo con el dueño.',
 		description:
 			'Usted habla directamente con Don Héctor. Sin intermediarios ni demoras: la confianza de un trato personal.',
 	},
 ];
+
+const chipClass =
+	'inline-flex items-center self-start rounded-full bg-sand px-3.5 py-2 text-rust-deep text-[13px] font-semibold uppercase tracking-[0.06em] text-rust';
+const statementClass =
+	'font-heading text-[2.1rem] font-extrabold uppercase leading-none lg:text-[50px]';
 ---
 
-<section id="por-que-elegirnos" class="scroll-mt-(--header-h) bg-iron px-5 py-16 sm:px-8 lg:px-10 lg:py-28" aria-labelledby="why-title">
-	<h2 id="why-title" class="sr-only">Por qué confiar en nosotros</h2>
+<section
+	id="por-que-elegirnos"
+	class="scroll-mt-24 bg-cream pb-20 lg:pb-[120px]"
+	aria-labelledby="why-title"
+>
+	<div class="mx-auto flex max-w-[1320px] flex-col gap-3 px-6">
+		<div class="relative">
+			<div
+				class="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-tan lg:aspect-auto lg:h-[680px]"
+			>
+				<Image
+					src={teamPhoto.src}
+					width={teamPhoto.width}
+					height={teamPhoto.height}
+					alt={teamPhoto.alt}
+					widths={[480, 768, 1024]}
+					sizes="(min-width: 1320px) 1272px, 100vw"
+					format="webp"
+					quality={58}
+					loading="lazy"
+					decoding="async"
+					class="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
+				/>
+			</div>
 
-	<!-- Manifesto: prose, so sentence case in the body face; emphasis carried by color, not weight -->
-	<p class="font-body text-[clamp(1.75rem,4.4vw,4rem)] font-semibold leading-[1.12] text-smoke text-balance" data-why-statement>
-		Un taller de <span class="text-welding-orange">familia</span> donde usted habla con el
-		<span class="text-welding-orange">dueño</span>, le damos precio antes de empezar y cada unión se
-		<span class="text-welding-orange">revisa</span> antes de salir.
-	</p>
-
-	<figure class="mt-12 lg:mt-16" data-why-reason>
-		<Image
-			src={teamPhoto.src}
-			width={teamPhoto.width}
-			height={teamPhoto.height}
-			alt={teamPhoto.alt}
-			widths={[640, 960, 1280]}
-			sizes="(min-width: 1024px) calc(100vw - 5rem), 100vw"
-			loading="lazy"
-			class="aspect-[4/3] w-full object-cover sm:aspect-[16/9] sm:object-[50%_40%]"
-		/>
-		<figcaption class="mt-3 font-body text-sm text-ash">El equipo de Taller Los Camilos, Bonito Oriental, Colón.</figcaption>
-	</figure>
-
-	<ul class="mt-12 grid gap-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-10" aria-label="Razones para confiar en el taller">
-		{reasons.map((reason) => (
-			<li class="border-t border-smoke/15 pt-5" data-why-reason>
-				<h3 class="font-heading text-2xl font-extrabold uppercase leading-none text-smoke lg:text-3xl">
-					{reason.title}
-				</h3>
-				<p class="mt-3 font-body text-base leading-relaxed text-smoke/75">
-					{reason.description}
+			<!-- Mobile: normal flow under the photo. Desktop: overlapping cream panel,
+			     flush with the tile's left edge as in v3 (padding 36px 44px 8px 0). -->
+			<div
+				class="mt-6 flex flex-col gap-[18px] bg-cream lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[760px] lg:rounded-tr-[28px] lg:pt-9 lg:pr-11 lg:pb-2"
+			>
+				<h2 id="why-title" class={chipClass}>Por qué elegirnos</h2>
+				<p class={statementClass}>
+					Un taller de <span class="text-rust">familia</span> donde usted habla con el <span class="text-rust">dueño</span>, le damos precio antes de empezar y cada unión se <span class="text-rust">revisa</span> antes de salir.
 				</p>
-			</li>
-		))}
-	</ul>
-</section>
+			</div>
+		</div>
 
-<script>
-	import { gsap, isReducedMotion, EASE } from '../scripts/gsap-init';
-
-	function initWhyAnimation() {
-		const section = document.getElementById('por-que-elegirnos');
-		const statement = section?.querySelector<HTMLElement>('[data-why-statement]');
-		const reasons = Array.from(section?.querySelectorAll<HTMLElement>('[data-why-reason]') ?? []);
-		if (!section || !statement) return;
-
-		const targets = [statement, ...reasons];
-		const forceVisible = () => gsap.set(targets, { clearProps: 'all' });
-
-		if (isReducedMotion()) return;
-
-		try {
-			gsap.from(statement, {
-				y: 32,
-				opacity: 0,
-				duration: 0.6,
-				ease: 'expo.out',
-				scrollTrigger: { trigger: section, start: 'top 75%', once: true },
-			});
-
-			if (reasons.length) {
-				gsap.from(reasons, {
-					y: 24,
-					opacity: 0,
-					duration: 0.6,
-					stagger: 0.08,
-					ease: EASE.entrance,
-					scrollTrigger: { trigger: reasons[0], start: 'top 85%', once: true },
-					onComplete: forceVisible,
-				});
+		<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Razones para elegir el taller">
+			{
+				stats.map((stat) => (
+					<li class="flex flex-col gap-2.5 rounded-[20px] bg-sand p-7">
+						<span class="font-heading text-[3.5rem] font-black leading-[0.9] text-rust lg:text-[72px]">
+							{stat.figure}
+						</span>
+						<h3 class="text-[18px] font-bold leading-snug text-ink">{stat.title}</h3>
+						<p class="text-[15px] text-muted">{stat.description}</p>
+					</li>
+				))
 			}
-		} catch {
-			forceVisible();
-		}
-	}
-
-	initWhyAnimation();
-</script>
+		</ul>
+	</div>
+</section>

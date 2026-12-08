@@ -1,0 +1,55 @@
+---
+// Yellow service marquee (design v3). There is no separate config for these
+// names, so they are copied verbatim from the v3 file / services bento order.
+const services = [
+	'Pailas ganaderas',
+	'Maquinaria agrícola',
+	'Soldadura de arco',
+	'Techados metálicos',
+	'Básculas y romanas',
+];
+---
+
+<div
+	class="mx-3 overflow-hidden rounded-[20px] bg-forge py-3.5 text-ink lg:py-[18px]"
+	aria-hidden="true"
+>
+	<!--
+		Two identical groups inside .ticker-track (global.css animates it to
+		translateX(-50%), paused for reduced motion). Each group carries the same
+		trailing padding so the loop is seamless. The whole marquee is decorative:
+		the duplicate group is marked aria-hidden and the sr-only list below is the
+		accessible copy of the five services.
+	-->
+	<div class="ticker-track flex w-max">
+		<ul role="list" class="flex shrink-0 items-center gap-10 pr-10">
+			{services.map((service) => (
+				<li
+					class="whitespace-nowrap font-heading text-[24px] font-black uppercase leading-none tracking-[0.005em] sm:text-[30px] lg:text-[40px]"
+				>
+					{service}{' '}
+					<span aria-hidden="true">✦</span>
+				</li>
+			))}
+		</ul>
+		<ul role="list" class="flex shrink-0 items-center gap-10 pr-10" aria-hidden="true">
+			{services.map((service) => (
+				<li
+					class="whitespace-nowrap font-heading text-[24px] font-black uppercase leading-none tracking-[0.005em] sm:text-[30px] lg:text-[40px]"
+				>
+					{service}{' '}
+					<span>✦</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</div>
+
+<div class="sr-only">
+	<p>Servicios del taller:</p>
+	<ul role="list">
+		{services.map((service) => (
+			<li>{service}</li>
+		))}
+	</ul>
+</div>

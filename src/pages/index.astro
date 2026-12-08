@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
+import Ticker from '../components/Ticker.astro';
 import Hero from '../components/Hero.astro';
 import WhyChooseUs from '../components/WhyChooseUs.astro';
 import Services from '../components/Services.astro';
@@ -33,12 +33,14 @@ const jsonLd = [
 ---
 
 <Layout jsonLd={jsonLd}>
-	<Header />
-	<Hero />
-	<Services />
-	<WhyChooseUs />
-	<Gallery />
-	<Faq />
-	<Contact />
+	<main>
+		<Hero />
+		<Ticker />
+		<Services />
+		<WhyChooseUs />
+		<Gallery />
+		<Faq />
+		<Contact />
+	</main>
 	<Footer />
 </Layout>

@@ -12,6 +12,9 @@ export default defineConfig({
   // adjacent inline elements across line breaks (e.g. "años en<span>Bonito").
   // Keep the Astro 6 behavior so inline spacing renders as authored.
   compressHTML: true,
+  // Inline the (single, ~40 kB) Tailwind bundle so the first paint never waits
+  // on a render-blocking CSS request.
+  build: { inlineStylesheets: 'always' },
   integrations: [icon(), sitemap()],
   image: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.flujoo.dev' }]

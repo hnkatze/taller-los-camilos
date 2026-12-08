@@ -2,260 +2,229 @@
 import { Icon } from 'astro-icon/components';
 import { whatsappLink } from '../config/business';
 
+interface Props {
+	/**
+	 * overlay: floats over the hero photo (home page, absolutely positioned inside the hero tile).
+	 * static: same pills in normal flow on the cream surface (sub-pages, 404).
+	 */
+	variant?: 'overlay' | 'static';
+}
+
+const { variant = 'overlay' } = Astro.props;
+
 const navLinks = [
-	{ href: "/#servicios", label: "Servicios", section: "servicios" },
-	{ href: "/#galeria", label: "Trabajos", section: "galeria" },
-	{ href: "/#contacto", label: "Contacto", section: "contacto" },
+	{ href: '/#servicios', label: 'Servicios' },
+	{ href: '/#galeria', label: 'Trabajos' },
+	{ href: '/#por-que-elegirnos', label: 'El taller' },
+	{ href: '/#contacto', label: 'Contacto' },
 ];
 
-const waLink = whatsappLink();
+// v3 links to wa.me without a prefilled message. An empty message keeps the
+// number in src/config/business.ts and returns the bare wa.me URL.
+const waLink = whatsappLink('');
+
+const frame = variant === 'overlay' ? 'absolute inset-x-4 top-4 z-30' : 'relative z-30 mx-3 mt-3';
+
+const pillFocus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
 ---
 
-<header
-	id="site-header"
-	class="fixed top-0 left-0 right-0 z-50 h-(--header-h) border-b border-smoke/10 bg-charcoal/95 backdrop-blur-md"
->
-	<nav class="flex h-full items-center justify-between px-4 sm:px-6 lg:px-10" aria-label="Navegación principal">
-		<!-- Logo -->
-		<a href="/" class="group flex items-center gap-2 no-underline" aria-label="Taller Los Camilos - Inicio">
-			<svg class="h-6 w-6 shrink-0 text-welding-orange transition-transform duration-300 group-hover:scale-110" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-				<line x1="16" y1="28" x2="16" y2="12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-				<circle cx="16" cy="10" r="3" fill="currentColor" opacity="0.9" />
-				<line x1="16" y1="6" x2="16" y2="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-				<line x1="16" y1="10" x2="10" y2="4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-				<line x1="16" y1="10" x2="22" y2="4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-				<line x1="16" y1="10" x2="8" y2="8" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.7" />
-				<line x1="16" y1="10" x2="24" y2="8" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.7" />
-				<circle cx="12" cy="5" r="1" fill="currentColor" opacity="0.6" />
-				<circle cx="21" cy="3" r="0.8" fill="currentColor" opacity="0.5" />
-			</svg>
-			<span class="font-heading text-xl font-black uppercase tracking-wide text-smoke transition-colors duration-200 group-hover:text-welding-orange">Los Camilos</span>
-		</a>
+<header class:list={['flex items-center justify-between gap-2 sm:gap-4', frame]}>
+	<!-- Logo pill -->
+	<a
+		href="/"
+		class:list={[
+			'inline-flex h-14 items-center gap-2.5 rounded-full bg-paper px-4 text-ink transition-colors duration-150 hover:text-rust sm:px-[22px]',
+			pillFocus,
+		]}
+	>
+		<svg class="h-6 w-5 shrink-0 text-rust" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+			<path
+				d="M11 1c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5 0-5-1-8 1-12z"
+				fill="currentColor"></path>
+		</svg>
+		<span class="whitespace-nowrap font-heading text-2xl font-black uppercase leading-none tracking-[0.005em]">
+			Los Camilos
+		</span>
+	</a>
 
-		<!-- Desktop nav -->
-		<div class="hidden items-center gap-8 md:flex">
-			<ul class="flex items-center gap-8" role="list">
+	<!-- Desktop nav pill -->
+	<nav
+		class="hidden items-center gap-1 rounded-full bg-paper p-1.5 lg:flex"
+		aria-label="Navegación principal"
+	>
+		{navLinks.map((link) => (
+			<a
+				href={link.href}
+				class:list={[
+					'inline-flex min-h-11 items-center rounded-full px-[18px] font-body text-[17px] font-medium text-ink transition-colors duration-150 hover:bg-sand hover:text-ink',
+					pillFocus,
+				]}
+			>
+				{link.label}
+			</a>
+		))}
+	</nav>
+
+	<!-- WhatsApp pill: full label on desktop, short label on phones, icon only on the narrowest screens -->
+	<a
+		href={waLink}
+		target="_blank"
+		rel="noopener noreferrer"
+		class:list={[
+			'inline-flex h-12 items-center gap-2 rounded-full bg-wa px-4 font-body font-bold text-wa-ink transition-colors duration-150 hover:bg-wa-hover sm:h-14 sm:px-[26px] sm:text-[17px]',
+			pillFocus,
+		]}
+	>
+		<Icon name="lucide:message-circle" class="h-5 w-5 lg:hidden" aria-hidden="true" />
+		<span class="hidden sm:inline lg:hidden">WhatsApp</span>
+		<span class="hidden lg:inline">WhatsApp 9950-5549</span>
+		<span class="sr-only sm:hidden">WhatsApp 9950-5549</span>
+	</a>
+
+	<!-- Mobile menu button -->
+	<button
+		type="button"
+		data-menu-toggle
+		class:list={[
+			'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-colors duration-150 hover:text-rust sm:h-14 sm:w-14 lg:hidden',
+			pillFocus,
+		]}
+		aria-expanded="false"
+		aria-controls="mobile-menu"
+		aria-label="Abrir menú"
+	>
+		<svg
+			class="h-6 w-6"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			aria-hidden="true"
+		>
+			<line x1="3" y1="6" x2="21" y2="6"></line>
+			<line x1="3" y1="12" x2="21" y2="12"></line>
+			<line x1="3" y1="18" x2="21" y2="18"></line>
+		</svg>
+	</button>
+</header>
+
+<!--
+	Full-screen mobile menu. Kept OUTSIDE <header> so it is never clipped by the
+	header row, and above MobileActionBar (z-1100) while open.
+-->
+<div
+	id="mobile-menu"
+	data-menu-panel
+	class="fixed inset-0 z-[1200] hidden bg-cream lg:hidden"
+	aria-hidden="true"
+>
+	<div class="flex h-full flex-col px-5 pb-8 pt-4">
+		<div class="flex justify-end">
+			<button
+				type="button"
+				data-menu-close
+				class:list={[
+					'inline-flex h-12 w-12 items-center justify-center rounded-full bg-paper text-ink transition-colors duration-150 hover:text-rust',
+					pillFocus,
+				]}
+				aria-label="Cerrar menú"
+			>
+				<svg
+					class="h-6 w-6"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<line x1="18" y1="6" x2="6" y2="18"></line>
+					<line x1="6" y1="6" x2="18" y2="18"></line>
+				</svg>
+			</button>
+		</div>
+
+		<nav class="mt-4" aria-label="Navegación móvil">
+			<ul role="list" class="flex flex-col border-t border-line">
 				{navLinks.map((link) => (
 					<li>
 						<a
 							href={link.href}
-							data-section={link.section}
-							class="nav-link relative py-1 font-body text-sm font-medium uppercase tracking-wider text-ash transition-colors duration-200 hover:text-smoke"
+							class:list={[
+								'flex min-h-16 items-center border-b border-line font-heading text-4xl font-black uppercase leading-none tracking-[0.005em] text-ink transition-colors duration-150 hover:text-rust',
+								pillFocus,
+							]}
 						>
 							{link.label}
-							<span class="nav-underline absolute left-0 -bottom-1 h-[2px] w-full origin-left scale-x-0 bg-welding-orange transition-transform duration-300 ease-out"></span>
 						</a>
 					</li>
 				))}
 			</ul>
-			<a
-				href={waLink}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex h-9 items-center gap-2 rounded bg-[#25D366] px-4 font-heading text-sm font-extrabold uppercase text-charcoal transition-colors duration-200 hover:bg-[#1da851]"
-			>
-				<Icon name="lucide:message-circle" class="h-4 w-4" aria-hidden="true" />
-				WhatsApp
-			</a>
-		</div>
+		</nav>
 
-		<!-- Mobile hamburger -->
-		<button
-			id="menu-toggle"
-			type="button"
-			class="flex h-10 w-10 items-center justify-center text-smoke md:hidden"
-			aria-label="Menú"
-			aria-expanded="false"
-		>
-			<svg id="icon-open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-				<line x1="3" y1="6" x2="21" y2="6" />
-				<line x1="3" y1="12" x2="21" y2="12" />
-				<line x1="3" y1="18" x2="21" y2="18" />
-			</svg>
-			<svg id="icon-close" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:none;">
-				<line x1="18" y1="6" x2="6" y2="18" />
-				<line x1="6" y1="6" x2="18" y2="18" />
-			</svg>
-		</button>
-	</nav>
-</header>
-
-<!-- Mobile full-screen panel — rendered OUTSIDE <header> on purpose. The header uses
-     backdrop-blur (backdrop-filter), which makes it the containing block for any
-     position:fixed descendant and would clip this panel to the header's height. As a
-     sibling with z-40 (below the z-50 header), it covers the full viewport while the
-     header's close button stays clickable above it. -->
-<div
-	id="mobile-menu"
-	class="fixed inset-0 z-40 bg-charcoal md:hidden"
-	style="display:none;"
-	aria-hidden="true"
->
-	<nav class="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-24" aria-label="Navegación móvil">
-		<ul role="list">
-			{navLinks.map((link) => (
-				<li>
-					<a
-						href={link.href}
-						data-section={link.section}
-						class="mobile-nav-link block border-b border-white/10 py-5 font-heading text-5xl font-black uppercase tracking-tight text-smoke transition-colors hover:text-welding-orange"
-					>
-						{link.label}
-					</a>
-				</li>
-			))}
-		</ul>
 		<a
 			href={waLink}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="mt-auto flex w-full items-center justify-center gap-2 rounded bg-[#25D366] py-4 font-heading font-extrabold uppercase tracking-wide text-charcoal transition-colors hover:bg-[#1da851]"
+			class:list={[
+				'mt-auto inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-wa px-6 font-body text-[17px] font-bold text-wa-ink transition-colors duration-150 hover:bg-wa-hover',
+				pillFocus,
+			]}
 		>
 			<Icon name="lucide:message-circle" class="h-5 w-5" aria-hidden="true" />
-			Contactar por WhatsApp
+			WhatsApp 9950-5549
 		</a>
-	</nav>
+	</div>
 </div>
 
-<style>
-	.nav-link:hover .nav-underline,
-	.nav-link.active .nav-underline {
-		transform: scaleX(1);
-	}
-	.nav-link.active {
-		color: var(--color-welding-orange);
-	}
-	.mobile-nav-link.active {
-		color: var(--color-welding-orange);
-	}
-
-	/* Mobile panel open/close transition */
-	#mobile-menu {
-		opacity: 0;
-		transform: translateY(-8px);
-		transition: opacity 0.25s ease, transform 0.25s ease;
-	}
-	#mobile-menu.is-open {
-		opacity: 1;
-		transform: translateY(0);
-	}
-	@media (prefers-reduced-motion: reduce) {
-		#mobile-menu {
-			transition: none;
-			transform: none;
-		}
-	}
-</style>
-
 <script>
-	const menuToggle = document.getElementById('menu-toggle')!;
-	const mobileMenu = document.getElementById('mobile-menu')!;
-	const iconOpen = document.getElementById('icon-open')!;
-	const iconClose = document.getElementById('icon-close')!;
-	const header = document.getElementById('site-header')!;
+	const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+	const menuPanel = document.querySelector<HTMLElement>('[data-menu-panel]');
+	const menuClose = menuPanel?.querySelector<HTMLButtonElement>('[data-menu-close]');
 
-	const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (menuToggle && menuPanel) {
+		const toggleButton = menuToggle;
+		const panel = menuPanel;
+		let isOpen = false;
 
-	let isOpen = false;
-	let closeTimer: number | undefined;
+		const setOpen = (open: boolean) => {
+			isOpen = open;
+			panel.classList.toggle('hidden', !open);
+			panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+			toggleButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+			toggleButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+			document.body.style.overflow = open ? 'hidden' : '';
 
-	// All focusable elements inside the panel (for the focus trap)
-	function getFocusable(): HTMLElement[] {
-		return Array.from(
-			mobileMenu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
-		).filter((el) => el.offsetParent !== null || el === mobileMenu);
-	}
-
-	function openMenu() {
-		isOpen = true;
-		if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = undefined; }
-		mobileMenu.style.display = 'block';
-		mobileMenu.setAttribute('aria-hidden', 'false');
-		menuToggle.setAttribute('aria-expanded', 'true');
-		iconOpen.style.display = 'none';
-		iconClose.style.display = 'block';
-		document.body.style.overflow = 'hidden';
-		header.style.backgroundColor = '#1C1C1C';
-		// Trigger the open transition on the next frame
-		requestAnimationFrame(() => mobileMenu.classList.add('is-open'));
-		// Move focus into the panel
-		const focusable = getFocusable();
-		if (focusable.length) focusable[0].focus();
-	}
-
-	function closeMenu() {
-		isOpen = false;
-		mobileMenu.classList.remove('is-open');
-		mobileMenu.setAttribute('aria-hidden', 'true');
-		menuToggle.setAttribute('aria-expanded', 'false');
-		iconOpen.style.display = 'block';
-		iconClose.style.display = 'none';
-		document.body.style.overflow = '';
-		header.style.backgroundColor = '';
-		// Restore focus to the toggle
-		menuToggle.focus();
-		// Hide after the transition completes
-		const hide = () => { if (!isOpen) mobileMenu.style.display = 'none'; };
-		if (prefersReducedMotion) {
-			hide();
-		} else {
-			closeTimer = window.setTimeout(hide, 260);
-		}
-	}
-
-	function toggle() {
-		if (isOpen) closeMenu();
-		else openMenu();
-	}
-
-	menuToggle.addEventListener('click', toggle);
-
-	// Close on nav link click
-	mobileMenu.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((link) => {
-		link.addEventListener('click', () => { if (isOpen) closeMenu(); });
-	});
-
-	// Keyboard handling: Escape closes, Tab is trapped within the panel
-	document.addEventListener('keydown', (e) => {
-		if (!isOpen) return;
-		if (e.key === 'Escape') {
-			closeMenu();
-			return;
-		}
-		if (e.key === 'Tab') {
-			const focusable = getFocusable();
-			if (!focusable.length) return;
-			const first = focusable[0];
-			const last = focusable[focusable.length - 1];
-			const active = document.activeElement;
-			if (e.shiftKey && active === first) {
-				e.preventDefault();
-				last.focus();
-			} else if (!e.shiftKey && active === last) {
-				e.preventDefault();
-				first.focus();
-			} else if (!mobileMenu.contains(active)) {
-				e.preventDefault();
-				first.focus();
+			if (open) {
+				const first = panel.querySelector<HTMLElement>('a[href], button');
+				first?.focus();
+			} else {
+				// Focus always returns to the button that opened the panel.
+				toggleButton.focus();
 			}
-		}
-	});
+		};
 
-	// Scroll-spy: highlight the nav link for the section currently in view
-	const sectionIds = ['servicios', 'galeria', 'contacto'];
-	const allNavLinks = document.querySelectorAll<HTMLAnchorElement>('[data-section]');
-	const visible = new Map<string, boolean>();
+		toggleButton.addEventListener('click', () => setOpen(!isOpen));
+		menuClose?.addEventListener('click', () => setOpen(false));
 
-	const obs = new IntersectionObserver((entries) => {
-		entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
-		const activeId = sectionIds.find((id) => visible.get(id)) || null;
-		allNavLinks.forEach((link) => {
-			link.classList.toggle('active', link.dataset.section === activeId);
+		panel.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+			link.addEventListener('click', () => {
+				if (isOpen) setOpen(false);
+			});
 		});
-	}, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
 
-	sectionIds.forEach((id) => {
-		const el = document.getElementById(id);
-		if (el) obs.observe(el);
-	});
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && isOpen) {
+				event.preventDefault();
+				setOpen(false);
+			}
+		});
+
+		// Crossing into the desktop layout must not leave the page scroll-locked.
+		const desktop = window.matchMedia('(min-width: 1024px)');
+		desktop.addEventListener('change', (event) => {
+			if (event.matches && isOpen) setOpen(false);
+		});
+	}
 </script>

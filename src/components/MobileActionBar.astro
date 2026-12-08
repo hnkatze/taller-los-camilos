@@ -3,20 +3,23 @@ import { Icon } from 'astro-icon/components';
 import { phoneTel, whatsappLink } from '../config/business';
 
 const waLink = whatsappLink();
+
+const actionClass =
+	'flex flex-1 items-center justify-center gap-2.5 px-4 font-heading text-base font-bold uppercase tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forge motion-reduce:transition-none';
 ---
 
 <div
-	class="mobile-action-bar md:hidden fixed bottom-0 left-0 right-0 z-[1100] flex"
+	class="mobile-action-bar fixed inset-x-0 bottom-0 z-[1100] flex md:hidden"
 	role="navigation"
 	aria-label="Acciones de contacto"
 >
 	<!-- Llamar -->
 	<a
 		href={`tel:${phoneTel}`}
-		class="flex flex-1 items-center justify-center gap-2.5 bg-steel text-smoke font-heading font-bold text-base uppercase tracking-wide active:bg-charcoal transition-colors"
+		class={`${actionClass} bg-ink text-cream active:bg-slate`}
 		aria-label="Llamar por teléfono"
 	>
-		<Icon name="lucide:phone" class="w-6 h-6 text-welding-orange" aria-hidden="true" />
+		<Icon name="lucide:phone" class="h-6 w-6 text-forge" aria-hidden="true" />
 		Llamar
 	</a>
 
@@ -25,18 +28,20 @@ const waLink = whatsappLink();
 		href={waLink}
 		target="_blank"
 		rel="noopener"
-		class="flex flex-1 items-center justify-center gap-2.5 bg-[#25D366] text-charcoal font-heading font-bold text-base uppercase tracking-wide active:bg-[#1da851] transition-colors"
+		class={`${actionClass} bg-wa text-wa-ink active:bg-wa-hover`}
 		aria-label="Escribir por WhatsApp"
 	>
-		<Icon name="lucide:message-circle" class="w-6 h-6" aria-hidden="true" />
+		<Icon name="lucide:message-circle" class="h-6 w-6" aria-hidden="true" />
 		WhatsApp
 	</a>
 </div>
 
 <style>
-	.mobile-action-bar a {
-		min-height: 52px;
-		/* Respect device safe area (notch / home indicator) */
+	/* Height comes from the shared token so page spacers stay in sync; the safe
+	   area is added on top of it (content-box) so notched devices keep 56px. */
+	.mobile-action-bar {
+		box-sizing: content-box;
+		height: var(--action-bar-h);
 		padding-bottom: env(safe-area-inset-bottom);
 	}
 </style>
