@@ -1,14 +1,15 @@
 ---
 import { phoneTel, phoneDisplay, whatsappLink } from '../config/business';
+import { services } from '../config/seo';
 
 const currentYear = new Date().getFullYear();
 const waLink = whatsappLink();
 const phoneLink = `tel:${phoneTel}`;
 
 const navLinks = [
-	{ href: "#servicios", label: "Servicios" },
-	{ href: "#galeria", label: "Trabajos" },
-	{ href: "#contacto", label: "Contacto" },
+	{ href: "/#servicios", label: "Servicios" },
+	{ href: "/#galeria", label: "Trabajos" },
+	{ href: "/#contacto", label: "Contacto" },
 ];
 ---
 
@@ -26,6 +27,12 @@ const navLinks = [
 				>
 					{link.label}
 				</a>
+			))}
+		</nav>
+
+		<nav aria-label="Servicios" class="flex flex-wrap gap-x-6 gap-y-1 lg:max-w-md">
+			{services.map((s) => (
+				<a href={`/servicios/${s.slug}/`} class="inline-flex h-11 items-center font-body text-sm text-ash hover:text-smoke">{s.name}</a>
 			))}
 		</nav>
 

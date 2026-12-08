@@ -3,9 +3,9 @@ import { Icon } from 'astro-icon/components';
 import { whatsappLink } from '../config/business';
 
 const navLinks = [
-	{ href: "#servicios", label: "Servicios", section: "servicios" },
-	{ href: "#galeria", label: "Trabajos", section: "galeria" },
-	{ href: "#contacto", label: "Contacto", section: "contacto" },
+	{ href: "/#servicios", label: "Servicios", section: "servicios" },
+	{ href: "/#galeria", label: "Trabajos", section: "galeria" },
+	{ href: "/#contacto", label: "Contacto", section: "contacto" },
 ];
 
 const waLink = whatsappLink();
@@ -211,7 +211,7 @@ const waLink = whatsappLink();
 	menuToggle.addEventListener('click', toggle);
 
 	// Close on nav link click
-	mobileMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+	mobileMenu.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((link) => {
 		link.addEventListener('click', () => { if (isOpen) closeMenu(); });
 	});
 

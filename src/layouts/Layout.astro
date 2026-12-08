@@ -4,20 +4,25 @@ import MobileActionBar from '../components/MobileActionBar.astro';
 import { getImage } from 'astro:assets';
 import { phoneTel, phoneDisplay, mapsLink, mapsCidLink, geo } from '../config/business';
 import { heroPhoto, photos } from '../config/media';
+import { siteName as brand, services, serviceUrl, ids } from '../config/seo';
 
 interface Props {
 	title?: string;
 	description?: string;
+	jsonLd?: Record<string, unknown>[];
+	noindex?: boolean;
 }
 
 const {
 	title = "Taller Los Camilos - Soldadura Profesional en Bonito Oriental, Honduras",
-	description = "Taller de soldadura en Bonito Oriental, Colón: pailas ganaderas, techados metálicos, maquinaria agrícola y básculas. Escríbanos por WhatsApp."
+	description = "Taller de soldadura en Bonito Oriental, Colón: pailas ganaderas, techados metálicos, maquinaria agrícola y básculas. Escríbanos por WhatsApp.",
+	jsonLd = [],
+	noindex = false
 } = Astro.props;
 
 // SEO Data
 const siteUrl = Astro.site!.href.replace(/\/$/, '');
-const siteName = "Taller Los Camilos";
+const siteName = brand;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 
 // Social preview: same photo as the hero, resized for OG (1200x630, JPEG for crawler compatibility)
@@ -41,14 +46,17 @@ const [pailaCamionLargoImage, techoImage, basculaImage] = await Promise.all([
 	getImage({ src: photos.bascula.src, width: 1200, height: proportionalHeight(photos.bascula, 1200), format: "jpg" })
 ]);
 
-// Schema.org LocalBusiness JSON-LD
-const schemaData = {
-	"@context": "https://schema.org",
-	"@type": "LocalBusiness",
+// Schema.org graph: one stable @id per entity so pages and AI engines can join them.
+const graphIds = ids(siteUrl);
+const business = {
+	"@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+	"@id": graphIds.business,
 	"name": siteName,
-	"description": description,
+	"alternateName": "Taller de soldadura Los Camilos",
+	"description": "Taller de soldadura en Bonito Oriental, Colón: pailas ganaderas, techados metálicos, maquinaria agrícola y básculas.",
 	"url": `${siteUrl}/`,
 	"telephone": phoneTel,
+	"logo": new URL("/icon-512.png", siteUrl).href,
 	"address": {
 		"@type": "PostalAddress",
 		"addressLocality": "Bonito Oriental",
@@ -82,11 +90,10 @@ const schemaData = {
 	],
 	"hasMap": mapsCidLink,
 	"areaServed": [
-		{
-			"@type": "AdministrativeArea",
-			"name": "Colón, Honduras"
-		}
+		{ "@type": "AdministrativeArea", "name": "Colón, Honduras" },
+		{ "@type": "City", "name": "Bonito Oriental" }
 	],
+	"knowsLanguage": "es",
 	"image": [
 		ogImage,
 		new URL(pailaCamionLargoImage.src, siteUrl).href,
@@ -101,52 +108,28 @@ const schemaData = {
 			"availableLanguage": "es"
 		}
 	],
-	"hasOfferCatalog": {
-		"@type": "OfferCatalog",
-		"name": "Servicios de Soldadura",
-		"itemListElement": [
-			{
-				"@type": "Offer",
-				"itemOffered": {
-					"@type": "Service",
-					"name": "Pailas Ganaderas",
-					"description": "Fabricación de pailas ganaderas a la medida para carros y camiones"
-				}
-			},
-			{
-				"@type": "Offer",
-				"itemOffered": {
-					"@type": "Service",
-					"name": "Reparación de Maquinaria Agrícola",
-					"description": "Reparación de picadoras, forrajeras y equipo agrícola"
-				}
-			},
-			{
-				"@type": "Offer",
-				"itemOffered": {
-					"@type": "Service",
-					"name": "Soldadura de Arco Eléctrico",
-					"description": "Soldadura profesional en hierro y acero"
-				}
-			},
-			{
-				"@type": "Offer",
-				"itemOffered": {
-					"@type": "Service",
-					"name": "Techados Metálicos",
-					"description": "Construcción y reparación de techos metálicos"
-				}
-			},
-			{
-				"@type": "Offer",
-				"itemOffered": {
-					"@type": "Service",
-					"name": "Reparación de Básculas",
-					"description": "Reparación y calibración de básculas y romanas"
-				}
-			}
-		]
-	}
+	"makesOffer": services.map((svc) => ({ "@id": `${serviceUrl(siteUrl, svc.slug)}#service` }))
+};
+const website = {
+	"@type": "WebSite",
+	"@id": graphIds.website,
+	"url": `${siteUrl}/`,
+	"name": siteName,
+	"inLanguage": "es-HN",
+	"publisher": { "@id": graphIds.business }
+};
+const serviceNodes = services.map((svc) => ({
+	"@type": "Service",
+	"@id": `${serviceUrl(siteUrl, svc.slug)}#service`,
+	"name": svc.name,
+	"description": svc.summary,
+	"url": serviceUrl(siteUrl, svc.slug),
+	"provider": { "@id": graphIds.business },
+	"areaServed": { "@type": "AdministrativeArea", "name": "Colón, Honduras" }
+}));
+const schemaData = {
+	"@context": "https://schema.org",
+	"@graph": [business, website, ...serviceNodes, ...jsonLd]
 };
 ---
 <!doctype html>
@@ -160,12 +143,14 @@ const schemaData = {
 
 		<!-- Favicon -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="apple-touch-icon" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 
 		<!-- Primary Meta Tags -->
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
 		<meta name="geo.region" content="HN-CL" />
 		<meta name="geo.placename" content="Bonito Oriental" />
 		<meta name="geo.position" content={`${geo.latitude};${geo.longitude}`} />

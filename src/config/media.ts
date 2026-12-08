@@ -86,7 +86,7 @@ function toPhoto(seed: PhotoSeed): Photo {
 		width: seed.width,
 		height: seed.height,
 		caption: seed.caption,
-		alt: `${seed.caption}, trabajo de Taller Los Camilos`,
+		alt: `${seed.caption}, trabajo de Taller Los Camilos en Bonito Oriental, Colón`,
 	};
 }
 
